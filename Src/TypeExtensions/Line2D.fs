@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open Euclid.UtilEuclid
@@ -1168,6 +1168,30 @@ module AutoOpenLine2D =
                 c*tx - s*ty + cx,
                 s*tx + c*ty + cy)
 
+    /// <summary>Rotate a Line2D counter-clockwise around a given center point by a Rotation2D.
+    /// The resulting line has the same length as the input.</summary>
+    /// <param name="cen">The center point of the rotation.</param>
+    /// <param name="r">The rotation to apply.</param>
+    /// <param name="ln">The 2D line to rotate.</param>
+    /// <returns>The rotated 2D line.</returns>
+    static member inline rotateAround (cen:Pt) (r:Rotation2D) (ln:Line2D) : Line2D =
+        let cx = cen.X
+        let cy = cen.Y
+        let fx = ln.FromX - cx
+        let fy = ln.FromY - cy
+        let tx = ln.ToX - cx
+        let ty = ln.ToY - cy
+        let c = r.Cos
+        let s = r.Sin
+        Line2D( c*fx - s*fy + cx,
+                s*fx + c*fy + cy,
+                c*tx - s*ty + cx,
+                s*tx + c*ty + cy)
+
+
+    // #endregion
+    // #region Static members
+
     /// <summary>Rotate the Line2D counter-clockwise around a given center point by an angle in degrees.</summary>
     /// <param name="cen">The center point of the rotation.</param>
     /// <param name="angDegree">The rotation angle in degrees.</param>
@@ -1197,30 +1221,6 @@ module AutoOpenLine2D =
     /// <returns>The rotated 2D line.</returns>
     static member inline rotateRadiansAround (cen:Pt) (angRadians:float) (ln:Line2D) : Line2D =
         ln.RotateAround cen (Rotation2D.createFromRadians angRadians)
-
-    /// <summary>Rotate a Line2D counter-clockwise around a given center point by a Rotation2D.
-    /// The resulting line has the same length as the input.</summary>
-    /// <param name="cen">The center point of the rotation.</param>
-    /// <param name="r">The rotation to apply.</param>
-    /// <param name="ln">The 2D line to rotate.</param>
-    /// <returns>The rotated 2D line.</returns>
-    static member inline rotateAround (cen:Pt) (r:Rotation2D) (ln:Line2D) : Line2D =
-        let cx = cen.X
-        let cy = cen.Y
-        let fx = ln.FromX - cx
-        let fy = ln.FromY - cy
-        let tx = ln.ToX - cx
-        let ty = ln.ToY - cy
-        let c = r.Cos
-        let s = r.Sin
-        Line2D( c*fx - s*fy + cx,
-                s*fx + c*fy + cy,
-                c*tx - s*ty + cx,
-                s*tx + c*ty + cy)
-
-
-    // #endregion
-    // #region Static members
 
     /// Checks if two 2D lines are equal within tolerance.
     /// Identical Lines in opposite directions are not considered equal.
@@ -1816,7 +1816,6 @@ module AutoOpenLine2D =
     // #endregion
     // #region Intersection
 
-
     /// <summary> Intersects two infinite 2D lines. Fails if they are parallel.</summary>
     /// <param name="lnA"> The first line.</param>
     /// <param name="lnB"> The second line.</param>
@@ -1978,3 +1977,4 @@ module AutoOpenLine2D =
         )
 
     // #endregion
+

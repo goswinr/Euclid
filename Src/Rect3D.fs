@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open System.Runtime.CompilerServices // for [<IsByRefLike; IsReadOnly>] see https://learn.microsoft.com/en-us/dotnet/api/system.type.isbyreflike
@@ -110,6 +110,10 @@ type Rect3D =
     member r.YAxis : Vec =
         Vec(r.YAxisX, r.YAxisY, r.YAxisZ)
 
+    /// Creates a 3D Vector from r.YAxisX, r.YAxisY and r.YAxisZ
+    static member inline yAxis (r:Rect3D) : Vec =
+        r.YAxis
+
     /// Creates a 3D Vector from r.XAxisX, r.XAxisY and r.XAxisZ
     member r.XAxis : Vec =
         Vec(r.XAxisX, r.XAxisY, r.XAxisZ)
@@ -117,10 +121,6 @@ type Rect3D =
     /// Creates a 3D Vector from r.XAxisX, r.XAxisY and r.XAxisZ
     static member inline xAxis (r:Rect3D) : Vec =
         r.XAxis
-
-    /// Creates a 3D Vector from r.YAxisX, r.YAxisY and r.YAxisZ
-    static member inline yAxis (r:Rect3D) : Vec =
-        r.YAxis
 
     /// The size in X direction
     member inline r.SizeX : float =
@@ -162,7 +162,6 @@ type Rect3D =
         let xAxis = $"X={Format.float r.XAxisX}|Y={Format.float r.XAxisY}|Z={Format.float r.XAxisZ}"
         let yAxis = $"X={Format.float r.YAxisX}|Y={Format.float r.YAxisY}|Z={Format.float r.YAxisZ}"
         $"Euclid.Rect3D {sizeX} x {sizeY} (Origin:{origin}| X-ax:{xAxis}|Y-ax:{yAxis})"
-
 
     /// Format the 3D-rectangle into string with nice floating point number formatting of X and Y size only.
     /// But without type name as in v.ToString()
@@ -664,7 +663,6 @@ type Rect3D =
     /// Gets the Plane that this 3D-rectangle is based on.
     static member inline plane (r:Rect3D) : PPlane =
         r.Plane
-
 
     /// <summary>Returns the corner diagonally opposite of corner from Origin (point 2).
     /// <code>
@@ -1596,7 +1594,6 @@ type Rect3D =
     // #endregion
     // #region create
 
-
     /// Create a 3D-rectangle from an x-edge, an y-edge and the origin point.
     /// Fails if x and y are not perpendicular.
     /// Fails on vectors shorter than 1e-6.
@@ -1745,7 +1742,6 @@ type Rect3D =
             refRect.OriginZ + xZ*minX + yZ*minY,
             xX*sizeX, xY*sizeX, xZ*sizeX,
             yX*sizeY, yY*sizeY, yZ*sizeY)
-
 
     /// <summary>Fits a rectangle to the projections of interleaved XYZ points onto the reference plane.
     /// Keeps the reference plane and axis orientations; excludes the reference corners.
@@ -1959,7 +1955,6 @@ type Rect3D =
             r.OriginY + (r.XAxisY - xY)*0.5 + (r.YAxisY - yY)*0.5,
             r.OriginZ + (r.XAxisZ - xZ)*0.5 + (r.YAxisZ - yZ)*0.5,
             xX, xY, xZ, yX, yY, yZ)
-
 
     /// Translate along the local X-axis of the 3D-rectangle.
     static member moveAlongLocalX (distX:float) (r:Rect3D) : Rect3D =
@@ -2342,7 +2337,6 @@ type Rect3D =
         let yCount = 2 + int (yLen / (yMaxLen*1.00001))
         Rect3D.grid xCount yCount rect
 
-
     /// Returns the line parameter.
     /// The parameter is the intersection point of the ray with the infinitely extended Rect3D.
     /// The intersection point lies on the line segment itself only if the parameter is within the range 0.0 to 1.0.
@@ -2388,7 +2382,6 @@ type Rect3D =
         match Rect3D.tryIntersectRay ln r with
         | ValueSome t -> t
         | ValueNone -> fail $"Rect3D.intersectRay: the line is parallel to the rectangle or too short:{nl}{ln}{nl}{r}"
-
 
     /// Returns intersection point of a Line3D with Rect3D.
     /// Returns ValueNone if the intersection point is outside their bounds.
@@ -2436,6 +2429,7 @@ type Rect3D =
 
 
 #if !FABLE_COMPILER
+
 /// Serializes a Rect3D as its origin and axis components with System.Text.Json.
 and internal Rect3DJsonConverter() =
     inherit JsonConverter<Rect3D>()
@@ -2467,3 +2461,4 @@ and internal Rect3DJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Rect3D"
         Rect3D.createFromVecs (Vec(xAxisX, xAxisY, xAxisZ)) (Vec(yAxisX, yAxisY, yAxisZ)) (Pnt(originX, originY, originZ))
 #endif
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -250,7 +250,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     static member inline getY(pointIndex:int) (p:Polyline3D) : float =
         p.GetY pointIndex
 
-
     /// Gets the z coordinate of the 3D point at the given pointIndex in the list of points.
     /// (this gets XYZs.[pointIndex * 3 + 2] from the internal flat list of x, y, and z coordinates )
     member _.GetZ (pointIndex:int) : float =
@@ -264,7 +263,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     static member inline getZ (pointIndex:int) (p:Polyline3D) : float =
         p.GetZ pointIndex
 
-
     /// Gets the 3D point at the given pointIndex in the list of points.
     /// (this gets Pnt(XYZs.[pointIndex * 3], XYZs.[pointIndex * 3 + 1], XYZs.[pointIndex * 3 + 2]) from the internal flat list of x, y, and z coordinates )
     member p.GetPoint (pointIndex:int) : Pnt =
@@ -277,7 +275,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     /// (this gets Pnt(XYZs.[pointIndex * 3], XYZs.[pointIndex * 3 + 1], XYZs.[pointIndex * 3 + 2]) from the internal flat list of x, y, and z coordinates )
     static member inline getPoint (pointIndex:int) (p:Polyline3D) : Pnt =
         p.GetPoint pointIndex
-
 
     /// Sets the 3D point at the given pointIndex in the list of points.
     /// (this sets XYZs.[pointIndex * 3], XYZs.[pointIndex * 3 + 1], and XYZs.[pointIndex * 3 + 2] in the internal flat list of x, y, and z coordinates )
@@ -468,7 +465,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     // #endregion
     // #region ToString
 
-
     /// Nicely formatted string representation of the Polyline3D including its length.
     override p.ToString() : string =
         let pc = p.PointCount
@@ -504,9 +500,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     /// Format a 3D polyline into an F# code string that can be used to recreate the polyline.
     static member inline asFSharpCode (pl:Polyline3D) : string =
         pl.AsFSharpCode
-
-
-
 
     /// Creates a copy of the Polyline3D
     /// Same as polyline.Clone()
@@ -770,7 +763,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     /// The length of the list is one less than the point count.
     static member inline segmentVectors (pl:Polyline3D) : ResizeArray<Vec> =
         pl.SegmentVectors
-
 
     /// Returns the line vectors of all segments of the Polyline3D as a flat list of x, y, and z components.
     /// The length of the list is 3 less than the xyzs count, so one less vector than points in the polyline.
@@ -1595,7 +1587,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
             xyzs.[i + 2] <- z' * sc
             i <- i + 3
 
-
     /// Returns a new Polyline3D transformed by a 4x4 transformation matrix. The input Polyline3D is not changed.
     static member transform (m:Matrix) (pl:Polyline3D) : Polyline3D =
         let res = pl.Duplicate()
@@ -1733,7 +1724,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     // #endregion
     // #region Static members
 
-
     /// Tests if the Polyline3D is Clockwise when projected in 2D (Z values are ignored).
     /// If not, reverses the Polyline3D in place.
     /// Raises an error if the area of the Polyline3D in 2D is zero.
@@ -1782,7 +1772,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
             cs.Add pnt.Z
             i <- i + 3
         Polyline3D cs
-
 
     /// <summary>Apply a mapping function to each point in the Polyline3D with the pointIndex (not the index into the flat coordinate array). Returns new Polyline3D.</summary>
     /// <param name="mapping">A function that takes the pointIndex of the point ( = array index/3) and the point itself, and returns a new point.
@@ -1879,7 +1868,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     //     while i < len do
     //         action (Pnt(xyzs.[i], xyzs.[i + 1], xyzs.[i + 2]))
     //         i <- i + 3
-
 
     /// <summary>Iterate over each point in the Polyline3D with index.</summary>
     /// <param name="action">A function that takes the index of the X coordinate (in the flat coordinate array) and the X, Y and Z coordinates of a point.</param>
@@ -2090,8 +2078,6 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
     /// going to x, then x+y, then y and back to origin.
     static member createFromRect3D (r:Rect3D)  : Polyline3D =
         Polyline3D.createFromXYZs r.PointsXYZLooped
-
-
 
     /// Returns new Polyline3D from point at Parameter a to point at Parameter b.
     /// If 'a' is bigger than 'b' then the new Polyline3D is in opposite direction.
@@ -2940,6 +2926,7 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
 
 
 #if !FABLE_COMPILER
+
 /// Serializes a Polyline3D as its interleaved XYZ coordinate buffer with System.Text.Json.
 and internal Polyline3DJsonConverter() =
     inherit JsonConverter<Polyline3D>()

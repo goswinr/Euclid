@@ -1,6 +1,6 @@
-﻿#r "nuget: Str,  0.23.0"
+﻿#r "nuget: Str,  0.25.1"
 #r "nuget: Fesher, 0.5.0"
-#r "nuget: ResizeArrayT,  0.26.0"
+#r "nuget: ResizeArrayT,  0.31.0"
 
 open Str 
 open System
@@ -43,7 +43,7 @@ let files =
     "TypeExtensions/Line2D.fs"
     "TypeExtensions/Line3D.fs"
 
-    "BRect.fs"
+    "BRect.fs"  
     "BBox.fs"
     "NPlane.fs"
     "Rect2D.fs"
@@ -212,7 +212,7 @@ let resort(mems: ResizeArray<Member>, file: string) =
                 | None ->
                     Printfn.gray $" no static for .{t.name}"
 
-    any <- false // for dry run
+    any <- true  // for dry run
     if any then
         mems
         |> ResizeArray.sortBy (fun m -> m.desiredPos)

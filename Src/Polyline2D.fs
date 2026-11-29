@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -1397,6 +1397,16 @@ type Polyline2D private (xys: ResizeArray<float>) =
             xys.[i + 1] <- cy + sin * x + cos * y
             i <- i + 2
 
+    /// <summary>Returns a new Polyline2D rotated counter-clockwise around a given center point by a Rotation2D.</summary>
+    /// <param name="cen">The center point of the rotation.</param>
+    /// <param name="r">The rotation to apply.</param>
+    /// <param name="pl">The Polyline2D to rotate. It is not changed.</param>
+    /// <returns>A new Polyline2D. Use p.RotateAround to rotate in place.</returns>
+    static member rotateAround (cen:Pt) (r:Rotation2D) (pl:Polyline2D) : Polyline2D =
+        let res = pl.Duplicate()
+        res.RotateAround cen r
+        res
+
     /// <summary>Rotates the Polyline2D in place counter-clockwise around a given center point by an angle in degrees.</summary>
     /// <param name="cen">The center point of the rotation.</param>
     /// <param name="angDegree">The rotation angle in degrees.</param>
@@ -1425,19 +1435,8 @@ type Polyline2D private (xys: ResizeArray<float>) =
     static member rotateRadiansAround (cen:Pt) (angRadians:float) (pl:Polyline2D) : Polyline2D =
         Polyline2D.rotateAround cen (Rotation2D.createFromRadians angRadians) pl
 
-    /// <summary>Returns a new Polyline2D rotated counter-clockwise around a given center point by a Rotation2D.</summary>
-    /// <param name="cen">The center point of the rotation.</param>
-    /// <param name="r">The rotation to apply.</param>
-    /// <param name="pl">The Polyline2D to rotate. It is not changed.</param>
-    /// <returns>A new Polyline2D. Use p.RotateAround to rotate in place.</returns>
-    static member rotateAround (cen:Pt) (r:Rotation2D) (pl:Polyline2D) : Polyline2D =
-        let res = pl.Duplicate()
-        res.RotateAround cen r
-        res
-
     // #endregion
     // #region LablePoint
-
 
     /// Finds a point inside a closed Polyline2D that is the farthest away from the edges of the Polyline2D.
     /// Uses the Polylabel algorithm from Mapbox. It is a highly optimized algorithm specifically designed to find the
@@ -1814,7 +1813,6 @@ type Polyline2D private (xys: ResizeArray<float>) =
     /// <param name="pl">The Polyline2D to iterate over.</param>
     static member inline iterLineSegments (action: Line2D -> unit) (pl:Polyline2D) : unit =
         pl |> Polyline2D.iterSegments (fun x1 y1 x2 y2 -> action (Line2D(x1, y1, x2, y2)))
-
 
     /// <summary>Tests if two Polyline2D have the same point count and if their corresponding points are equal within a given tolerance.
     /// The tolerance applies to the X and Y coordinates of each point separately, not to the Euclidean distance between the points.
@@ -2578,6 +2576,7 @@ type Polyline2D private (xys: ResizeArray<float>) =
     // #endregion
 
 #if !FABLE_COMPILER
+
 /// Serializes a Polyline2D as its interleaved XY coordinate buffer with System.Text.Json.
 and internal Polyline2DJsonConverter() =
     inherit JsonConverter<Polyline2D>()
@@ -2593,3 +2592,4 @@ and internal Polyline2DJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Polyline2D"
         Polyline2D.createFromXYs xys
 #endif
+

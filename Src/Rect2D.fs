@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open System.Runtime.CompilerServices // for [<IsByRefLike; IsReadOnly>] see https://learn.microsoft.com/en-us/dotnet/api/system.type.isbyreflike
@@ -104,6 +104,10 @@ type Rect2D =
     member r.YAxis : Vc =
         Vc(r.YAxisX, r.YAxisY)
 
+    /// Creates a 2D Vector from r.YAxisX and r.YAxisY
+    static member inline yAxis (r:Rect2D) : Vc =
+        r.YAxis
+
     /// Creates a 2D Vector from r.XAxisX and r.XAxisY
     member r.XAxis : Vc =
         Vc(r.XAxisX, r.XAxisY)
@@ -111,10 +115,6 @@ type Rect2D =
     /// Creates a 2D Vector from r.XAxisX and r.XAxisY
     static member inline xAxis (r:Rect2D) : Vc =
         r.XAxis
-
-    /// Creates a 2D Vector from r.YAxisX and r.YAxisY
-    static member inline yAxis (r:Rect2D) : Vc =
-        r.YAxis
 
     /// The size in X direction
     member inline r.SizeX : float =
@@ -156,7 +156,6 @@ type Rect2D =
         let xAxis = $"X={Format.float r.XAxisX}|Y={Format.float r.XAxisY}"
         let yAxis = $"X={Format.float r.YAxisX}|Y={Format.float r.YAxisY}"
         $"Euclid.Rect2D {sizeX} x {sizeY} (Origin:{origin}| X-ax:{xAxis}|Y-ax:{yAxis})"
-
 
     /// Format the 2D rectangle into string with nice floating point number formatting of X and Y size only.
     /// But without type name as in v.ToString()
@@ -912,12 +911,12 @@ type Rect2D =
         let f = distY / len
         Rect2D.createUnchecked(r.OriginX + r.YAxisX*f, r.OriginY + r.YAxisY*f, r.XAxisX, r.XAxisY, r.YAxisX, r.YAxisY)
 
-    /// Translate by a 2D vector in world space. (Same as Rect2D.Move)
-    static member move (v:Vc) (r:Rect2D)  : Rect2D =
-        Rect2D.createUnchecked(r.OriginX + v.X, r.OriginY + v.Y, r.XAxisX, r.XAxisY, r.YAxisX, r.YAxisY)
-
     /// Returns a 2D rectangle moved by a vector in world space. Same as Rect2D.move.
     member inline r.Move (v:Vc) : Rect2D =
+        Rect2D.createUnchecked(r.OriginX + v.X, r.OriginY + v.Y, r.XAxisX, r.XAxisY, r.YAxisX, r.YAxisY)
+
+    /// Translate by a 2D vector in world space. (Same as Rect2D.Move)
+    static member move (v:Vc) (r:Rect2D)  : Rect2D =
         Rect2D.createUnchecked(r.OriginX + v.X, r.OriginY + v.Y, r.XAxisX, r.XAxisY, r.YAxisX, r.YAxisY)
 
     /// Returns a 2D rectangle moved by a given distance along the world X-axis.
@@ -940,6 +939,10 @@ type Rect2D =
     static member inline moveY (distance:float) (r:Rect2D) : Rect2D =
         Rect2D.createUnchecked(r.OriginX, r.OriginY + distance, r.XAxisX, r.XAxisY, r.YAxisX, r.YAxisY)
 
+    /// Rotates the 2D rectangle around the World Origin. Same as Rect2D.rotate.
+    member inline r.Rotate (rot:Rotation2D) : Rect2D =
+        Rect2D.rotate rot r
+
     /// Rotation of a Rect2D.
     static member rotate (rot:Rotation2D) (rect:Rect2D) : Rect2D =
         Rect2D.createUnchecked(
@@ -949,26 +952,6 @@ type Rect2D =
             rot.Sin*rect.XAxisX + rot.Cos*rect.XAxisY,
             rot.Cos*rect.YAxisX - rot.Sin*rect.YAxisY,
             rot.Sin*rect.YAxisX + rot.Cos*rect.YAxisY)
-
-    /// <summary>Rotates a 2D rectangle counter-clockwise around a given center point by a Rotation2D.</summary>
-    /// <param name="cen">The center point of the rotation.</param>
-    /// <param name="rot">The rotation to apply.</param>
-    /// <param name="rect">The 2D rectangle to rotate.</param>
-    /// <returns>The rotated 2D rectangle.</returns>
-    static member rotateAround (cen:Pt) (rot:Rotation2D) (rect:Rect2D) : Rect2D =
-        let ox = rect.OriginX - cen.X
-        let oy = rect.OriginY - cen.Y
-        Rect2D.createUnchecked(
-            rot.Cos*ox - rot.Sin*oy + cen.X,
-            rot.Sin*ox + rot.Cos*oy + cen.Y,
-            rot.Cos*rect.XAxisX - rot.Sin*rect.XAxisY,
-            rot.Sin*rect.XAxisX + rot.Cos*rect.XAxisY,
-            rot.Cos*rect.YAxisX - rot.Sin*rect.YAxisY,
-            rot.Sin*rect.YAxisX + rot.Cos*rect.YAxisY)
-
-    /// Rotates the 2D rectangle around the World Origin. Same as Rect2D.rotate.
-    member inline r.Rotate (rot:Rotation2D) : Rect2D =
-        Rect2D.rotate rot r
 
     /// <summary>Rotates the 2D rectangle counter-clockwise around the World Origin by an angle in degrees.</summary>
     /// <param name="angDegree">The rotation angle in degrees.</param>
@@ -1007,6 +990,22 @@ type Rect2D =
     member inline r.RotateAround (cen:Pt) (rot:Rotation2D) : Rect2D =
         Rect2D.rotateAround cen rot r
 
+    /// <summary>Rotates a 2D rectangle counter-clockwise around a given center point by a Rotation2D.</summary>
+    /// <param name="cen">The center point of the rotation.</param>
+    /// <param name="rot">The rotation to apply.</param>
+    /// <param name="rect">The 2D rectangle to rotate.</param>
+    /// <returns>The rotated 2D rectangle.</returns>
+    static member rotateAround (cen:Pt) (rot:Rotation2D) (rect:Rect2D) : Rect2D =
+        let ox = rect.OriginX - cen.X
+        let oy = rect.OriginY - cen.Y
+        Rect2D.createUnchecked(
+            rot.Cos*ox - rot.Sin*oy + cen.X,
+            rot.Sin*ox + rot.Cos*oy + cen.Y,
+            rot.Cos*rect.XAxisX - rot.Sin*rect.XAxisY,
+            rot.Sin*rect.XAxisX + rot.Cos*rect.XAxisY,
+            rot.Cos*rect.YAxisX - rot.Sin*rect.YAxisY,
+            rot.Sin*rect.YAxisX + rot.Cos*rect.YAxisY)
+
     /// <summary>Rotates the 2D rectangle counter-clockwise around a given center point by an angle in degrees.</summary>
     /// <param name="cen">The center point of the rotation.</param>
     /// <param name="angDegree">The rotation angle in degrees.</param>
@@ -1036,7 +1035,6 @@ type Rect2D =
     /// <returns>The rotated 2D rectangle.</returns>
     static member inline rotateRadiansAround (cen:Pt) (angRadians:float) (r:Rect2D) : Rect2D =
         Rect2D.rotateAround cen (Rotation2D.createFromRadians angRadians) r
-
 
     /// <summary>Intersects an infinite ray (Line2D extended infinitely in both directions) with a 2D rectangle.
     /// Uses the slab intersection method in the rectangle's local coordinate system.
@@ -1682,8 +1680,6 @@ type Rect2D =
     static member inline pt3 (r:Rect2D) : Pt =
         r.Pt3
 
-
-
     /// <summary>Returns the 4 corners of the 2D rectangle in counter-clockwise order, starting at Origin.
     /// Returns an array of 4 Points: point 0 then 1, 2 and 3.
     /// <code>
@@ -2268,7 +2264,6 @@ type Rect2D =
     static member inline rotateOrientation90CCW (r:Rect2D) : Rect2D =
         r.RotatedOrientation90CCW
 
-
     /// <summary>Returns the 4 Edges of the 2D rectangle in counter-clockwise order, starting at Origin.
     /// Returns an array of 4 Lines: from point 0 to 1, 1 to 2 to 3 and 3 to 0.
     /// <code>
@@ -2339,6 +2334,7 @@ type Rect2D =
     #nowarn "44"
 
 #if !FABLE_COMPILER
+
 /// Serializes a Rect2D as its origin and axis components with System.Text.Json.
 and internal Rect2DJsonConverter() =
     inherit JsonConverter<Rect2D>()
@@ -2364,3 +2360,4 @@ and internal Rect2DJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Rect2D"
         Rect2D.createFromVcs (Vc(xAxisX, xAxisY)) (Vc(yAxisX, yAxisY)) (Pt(originX, originY))
 #endif
+

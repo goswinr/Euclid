@@ -273,8 +273,6 @@ type RigidMatrix =
     // #endregion
     // #region Static members
 
-
-
     /// <summary>Checks if two Matrices are equal within tolerance.
     /// By comparing the fields M11 to Z43 each with the given tolerance.
     /// Use RigidMatrix.equalsExact to check for an exact match.</summary>
@@ -884,7 +882,6 @@ type RigidMatrix =
     // operators for matrix multiplication:
     // ----------------------------------------------
 
-
     /// <summary>Multiplies (or applies) a RigidMatrix to a 3D point.</summary>
     /// <param name="x">The X component of the 3D point to transform.</param>
     /// <param name="y">The Y component of the 3D point to transform.</param>
@@ -908,7 +905,6 @@ type RigidMatrix =
             , m.M12*x + m.M22*y + m.M32*z // + m.Y42
             , m.M13*x + m.M23*y + m.M33*z // + m.Z43
             )
-
 
     /// <summary>Multiplies (or applies) a RigidMatrix to a 3D vector.
     /// Since a 3D vector represents a direction or translation in space, but not a location,
@@ -952,6 +948,7 @@ type RigidMatrix =
             )
 
 #if !FABLE_COMPILER
+
 /// Serializes a RigidMatrix as its 12 elements with System.Text.Json.
 and internal RigidMatrixJsonConverter() =
     inherit JsonConverter<RigidMatrix>()
@@ -992,3 +989,4 @@ and internal RigidMatrixJsonConverter() =
             m12, m22, m32, y42,
             m13, m23, m33, z43)
 #endif
+

@@ -181,7 +181,6 @@ type Quaternion =
     static member inline withAngleInDegrees (angleInDegrees:float) (q:Quaternion) : Quaternion =
         q.WithAngleInRadians (toRadians angleInDegrees)
 
-
     /// <summary>Scales the encoded rotation angle in [0, 360] degrees, preserving the encoded axis.
     /// This is basically `slerp` (spherical linear interpolation) with the identity quaternion as the start and the same axis as the target.
     /// Negative factors reverse the rotation; factors above one extend it. The factor is not clamped.
@@ -320,8 +319,6 @@ type Quaternion =
     // #endregion
     // #region Static members
 
-
-
     /// Checks if two Quaternion are equal within tolerance.
     /// The tolerance applies to each of the X, Y, Z and W components separately.
     /// Use Quaternion.equalsExact to check for an exact match.
@@ -383,8 +380,6 @@ type Quaternion =
     /// <returns>A new Quaternion that rotates like q followed by next.</returns>
     static member inline andThen (next:Quaternion) (q:Quaternion) : Quaternion =
         q.Then next
-
-
 
     /// The identity quaternion that does not do any rotation.
     /// This is Quaternion(x=0, y=0, z=0, w=1)
@@ -703,7 +698,6 @@ type Quaternion =
     // operators for Quaternion multiplication:
     // ----------------------------------------------
 
-
     /// Rotate by Quaternion around Origin.
     /// Multiplies (or applies) a Quaternion to a 3D vector.
     static member inline ( *** ) ( v:Vec, q:Quaternion) : Vec =
@@ -771,6 +765,7 @@ type Quaternion =
     // #endregion
 
 #if !FABLE_COMPILER
+
 /// Serializes a Quaternion as its X, Y, Z, and W components with System.Text.Json.
 and internal QuaternionJsonConverter() =
     inherit JsonConverter<Quaternion>()
@@ -792,3 +787,4 @@ and internal QuaternionJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Quaternion"
         Quaternion.create(x, y, z, w)
 #endif
+

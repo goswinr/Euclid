@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes:
 // The struct types in this file only have the constructors, ToString override and operators defined in this file.
@@ -122,7 +122,6 @@ type PPlane =
                                   yAxis.X, yAxis.Y, yAxis.Z,
                                   zAxis.X, zAxis.Y, zAxis.Z)
 
-
     /// Creates a PPlane from three unit-length, mutually perpendicular, right-handed axes and an origin.
     /// Fails if the axes do not form a valid orthonormal frame.
     static member create (xAxis:UnitVec) (yAxis:UnitVec) (zAxis:UnitVec) (origin:Pnt) : PPlane =
@@ -135,7 +134,6 @@ type PPlane =
             xAxis.X, xAxis.Y, xAxis.Z,
             yAxis.X, yAxis.Y, yAxis.Z,
             zAxis.X, zAxis.Y, zAxis.Z)
-
 
     /// Creates a 3D point from the Origin coordinates of this PPlane.
     member inline pl.Origin : Pnt =
@@ -152,7 +150,6 @@ type PPlane =
     /// Creates the local Z-axis unit vector of this PPlane.
     member inline pl.ZAxis : UnitVec =
         UnitVec.createUnchecked(pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
-
 
     /// Format PPlane into string with nicely formatted floating point numbers.
     override pl.ToString() : string =
@@ -189,6 +186,7 @@ type PPlane =
     // see extension members in folder 'TypeExtensions/PPlane.fs'
 
 #if !FABLE_COMPILER
+
 /// Serializes a PPlane as its origin and axis components with System.Text.Json.
 and internal PPlaneJsonConverter() =
     inherit JsonConverter<PPlane>()
@@ -229,3 +227,4 @@ and internal PPlaneJsonConverter() =
         let zAxis = UnitVec.createWithErrorMessage "Z axis of PPlane" zAxisX zAxisY zAxisZ
         PPlane.create xAxis yAxis zAxis (Pnt(originX, originY, originZ))
 #endif
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open System.Runtime.CompilerServices // for [<IsByRefLike; IsReadOnly>] see https://learn.microsoft.com/en-us/dotnet/api/system.type.isbyreflike
@@ -553,7 +553,6 @@ type FreeBox private (xyzs:float[]) =
     /// Format FreeBox into an F# code string that can be used to recreate the box.
     static member inline asFSharpCode (b:FreeBox) : string = b.AsFSharpCode
 
-
     /// Get the x coordinate of the point at the given point index. The index must be between 0 and 7.
     /// (this gets XYZs.[pointIndex * 3] from the internal flat array of x, y, and z coordinates)
     member _.GetX (pointIndex:int) : float =
@@ -957,7 +956,6 @@ type FreeBox private (xyzs:float[]) =
         setCoordXYZ 7 d.X d.Y zMax xyzs
         FreeBox xyzs
 
-
     /// <summary>Returns the 12 box edges.
     /// Pairs in this order:
     /// 0-1, 1-2, 3-2, 0-3, 0-4, 1-5, 2-6, 3-7, 4-5, 5-6, 7-6, 4-7
@@ -985,8 +983,6 @@ type FreeBox private (xyzs:float[]) =
     /// Returns the 12 box edges.
     static member inline edges (b:FreeBox) : Line3D[] =
         b.Edges
-
-
 
     /// Returns the edge between point 0 and point 1.
     member _.Edge01 :Line3D =
@@ -1218,6 +1214,7 @@ type FreeBox private (xyzs:float[]) =
 
 
 #if !FABLE_COMPILER
+
 /// Serializes a FreeBox as its interleaved XYZ coordinate array with System.Text.Json.
 and internal FreeBoxJsonConverter() =
     inherit JsonConverter<FreeBox>()
@@ -1233,3 +1230,4 @@ and internal FreeBoxJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.FreeBox"
         FreeBox.createFromXYZs xyzs
 #endif
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open Euclid.UtilEuclid
@@ -36,7 +36,6 @@ module AutoOpenLine3D =
     /// Returns the line direction vector with the same length as the Line3D.
     static member inline vector (ln:Line3D) : Vec =
         ln.Vector
-
 
     /// Checks if 3D line is parallel to the world X-axis. Ignoring orientation.
     /// The absolute deviation tolerance along the Y and Z axes is 1e-9 (axisAlignmentTolerance).
@@ -1460,7 +1459,6 @@ module AutoOpenLine3D =
         let sc'' = 1.0 / w''
         Line3D(x' * sc, y'* sc, z'* sc, x'' * sc'', y'' * sc'', z'' * sc'')
 
-
     /// Applies or multiplies a 4x4 transformation matrix to a 3D line.
     static member inline transform (m:Matrix) (ln:Line3D) : Line3D =
         ln.Transform m
@@ -1798,7 +1796,6 @@ module AutoOpenLine3D =
         let t = XYZ.dot x y z dx dy dz
         t / l
 
-
     /// Finds point at given distance from line start.
     /// Fails on lines shorter than UtilEuclid.zeroLengthTolerance (1e-12).
     static member inline pointAtDistance dist (ln:Line3D) : Pnt =
@@ -2112,9 +2109,6 @@ module AutoOpenLine3D =
         | ValueSome ts -> ts
         | ValueNone -> fail $"Line3D.intersectCone: the ray does not intersect the cone with radius {coneRadius}, base Z {coneBaseZ} and tip Z {coneTipZ}:{nl}{ray}"
 
-
-
-
     /// Project a 3D line onto another line considered infinite in both directions.
     /// Returns the start and end parameters of the projected line on the target line.
     /// Fails on lines shorter than UtilEuclid.zeroLengthTolerance (1e-12).
@@ -2425,3 +2419,4 @@ module AutoOpenLine3D =
 
 
     // #endregion
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open System.Runtime.CompilerServices // for [<IsByRefLike; IsReadOnly>] see https://learn.microsoft.com/en-us/dotnet/api/system.type.isbyreflike
@@ -223,7 +223,6 @@ type Rotation2D =
     // #endregion
     // #region Static members
 
-
     /// Checks if two 2D Rotations are equal within tolerance.
     /// By comparing the fields Sin and Cos each with the given tolerance.
     /// The range of these fields is -1.0 to +1.0
@@ -295,6 +294,7 @@ type Rotation2D =
         Rotation2D.createUnchecked (cross, dot)
 
 #if !FABLE_COMPILER
+
 /// Serializes a Rotation2D as its sine and cosine components with System.Text.Json.
 and internal Rotation2DJsonConverter() =
     inherit JsonConverter<Rotation2D>()
@@ -312,3 +312,4 @@ and internal Rotation2DJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Rotation2D"
         Rotation2D.create sine cosine
 #endif
+

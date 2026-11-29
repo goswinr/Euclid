@@ -109,6 +109,7 @@ type Line2D =
     // static member inline ( *** ) (ln:Line2D, r:Rotation2D) =  ln.Rotate(r)
 
 #if !FABLE_COMPILER
+
 /// Serializes a Line2D as its start and end coordinates with System.Text.Json.
 and internal Line2DJsonConverter() =
     inherit JsonConverter<Line2D>()
@@ -130,3 +131,4 @@ and internal Line2DJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Line2D"
         Line2D(fromX, fromY, toX, toY)
 #endif
+

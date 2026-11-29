@@ -253,11 +253,22 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
     member inline pl.Move (v:Vec) : NPlane =
         NPlane.createUnchecked(pl.OriginX + v.X, pl.OriginY + v.Y, pl.OriginZ + v.Z, pl.NormalX, pl.NormalY, pl.NormalZ)
 
+    /// Move plane origin by vector.
+    static member inline move (translation:Vec) (pl:NPlane)  : NPlane =
+        NPlane.createUnchecked(pl.OriginX + translation.X, pl.OriginY + translation.Y, pl.OriginZ + translation.Z, pl.NormalX, pl.NormalY, pl.NormalZ)
+
     /// <summary>Moves the origin of the plane along the world X-axis. The normal stays the same.</summary>
     /// <param name="distance">The distance to move by.</param>
     /// <returns>A new moved plane.</returns>
     member inline pl.MoveX (distance:float) : NPlane =
         NPlane.createUnchecked(pl.OriginX + distance, pl.OriginY, pl.OriginZ, pl.NormalX, pl.NormalY, pl.NormalZ)
+
+    /// <summary>Moves the origin of the plane along the world X-axis. The normal stays the same.</summary>
+    /// <param name="distance">The distance to move by.</param>
+    /// <param name="pl">The plane to move.</param>
+    /// <returns>A new moved plane.</returns>
+    static member inline moveX (distance:float) (pl:NPlane) : NPlane =
+        pl.MoveX distance
 
     /// <summary>Moves the origin of the plane along the world Y-axis. The normal stays the same.</summary>
     /// <param name="distance">The distance to move by.</param>
@@ -265,16 +276,34 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
     member inline pl.MoveY (distance:float) : NPlane =
         NPlane.createUnchecked(pl.OriginX, pl.OriginY + distance, pl.OriginZ, pl.NormalX, pl.NormalY, pl.NormalZ)
 
+    /// <summary>Moves the origin of the plane along the world Y-axis. The normal stays the same.</summary>
+    /// <param name="distance">The distance to move by.</param>
+    /// <param name="pl">The plane to move.</param>
+    /// <returns>A new moved plane.</returns>
+    static member inline moveY (distance:float) (pl:NPlane) : NPlane =
+        pl.MoveY distance
+
     /// <summary>Moves the origin of the plane along the world Z-axis. The normal stays the same.</summary>
     /// <param name="distance">The distance to move by.</param>
     /// <returns>A new moved plane.</returns>
     member inline pl.MoveZ (distance:float) : NPlane =
         NPlane.createUnchecked(pl.OriginX, pl.OriginY, pl.OriginZ + distance, pl.NormalX, pl.NormalY, pl.NormalZ)
 
+    /// <summary>Moves the origin of the plane along the world Z-axis. The normal stays the same.</summary>
+    /// <param name="distance">The distance to move by.</param>
+    /// <param name="pl">The plane to move.</param>
+    /// <returns>A new moved plane.</returns>
+    static member inline moveZ (distance:float) (pl:NPlane) : NPlane =
+        pl.MoveZ distance
+
     /// <summary>Scales the origin of the plane by a factor from the world origin. The normal stays the same.</summary>
     /// <param name="factor">The scale factor.</param>
     /// <returns>A new scaled plane.</returns>
     member inline pl.Scale (factor:float) : NPlane =
+        NPlane.createUnchecked(pl.OriginX * factor, pl.OriginY * factor, pl.OriginZ * factor, pl.NormalX, pl.NormalY, pl.NormalZ)
+
+    /// Scales the plane's origin by a given factor from the world origin. The normal remains unchanged.
+    static member inline scale (factor:float) (pl:NPlane) : NPlane =
         NPlane.createUnchecked(pl.OriginX * factor, pl.OriginY * factor, pl.OriginZ * factor, pl.NormalX, pl.NormalY, pl.NormalZ)
 
     /// <summary>Scales the origin of the plane by a factor from a center point. The normal stays the same.</summary>
@@ -287,6 +316,14 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
             cen.Y + (pl.OriginY - cen.Y) * factor,
             cen.Z + (pl.OriginZ - cen.Z) * factor,
             pl.NormalX, pl.NormalY, pl.NormalZ)
+
+    /// <summary>Scales the origin of the plane by a factor from a center point. The normal stays the same.</summary>
+    /// <param name="cen">The center point of the scaling.</param>
+    /// <param name="factor">The scale factor.</param>
+    /// <param name="pl">The plane to scale.</param>
+    /// <returns>A new scaled plane.</returns>
+    static member inline scaleOn (cen:Pnt) (factor:float) (pl:NPlane) : NPlane =
+        pl.ScaleOn cen factor
 
     /// <summary>Rotates the plane by a Quaternion around the world origin.
     /// The origin and the normal are both rotated.</summary>
@@ -317,6 +354,14 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
             x + qw * tx + qy * tz - qz * ty,
             y + qw * ty + qz * tx - qx * tz,
             z + qw * tz + qx * ty - qy * tx)
+
+    /// <summary>Rotates the plane by a Quaternion around the world origin.
+    /// The origin and the normal are both rotated.</summary>
+    /// <param name="q">The rotation to apply.</param>
+    /// <param name="pl">The plane to rotate.</param>
+    /// <returns>A new rotated plane.</returns>
+    static member inline rotate (q:Quaternion) (pl:NPlane) : NPlane =
+        pl.Rotate q
 
     /// <summary>Rotates the plane by a Quaternion around a given center point.
     /// The origin and the normal are both rotated.</summary>
@@ -349,6 +394,15 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
             y + qw * ty + qz * tx - qx * tz,
             z + qw * tz + qx * ty - qy * tx)
 
+    /// <summary>Rotates the plane by a Quaternion around a given center point.
+    /// The origin and the normal are both rotated.</summary>
+    /// <param name="cen">The center point of the rotation.</param>
+    /// <param name="q">The rotation to apply.</param>
+    /// <param name="pl">The plane to rotate.</param>
+    /// <returns>A new rotated plane.</returns>
+    static member inline rotateAround (cen:Pnt) (q:Quaternion) (pl:NPlane) : NPlane =
+        pl.RotateAround cen q
+
     /// <summary>Transforms the plane by a RigidMatrix.
     /// The origin is rotated and moved, the normal is only rotated.</summary>
     /// <param name="m">The rigid transformation to apply.</param>
@@ -371,6 +425,16 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
 
     // #endregion
     // #region Static members
+
+    /// <summary>Transforms the plane by a RigidMatrix.
+    /// The origin is rotated and moved, the normal is only rotated.</summary>
+    /// <param name="m">The rigid transformation to apply.</param>
+    /// <param name="pl">The plane to transform.</param>
+    /// <returns>A new transformed plane.</returns>
+    static member inline transformRigid (m:RigidMatrix) (pl:NPlane) : NPlane =
+        pl.TransformRigid m
+
+#if !FABLE_COMPILER
 
     /// Checks if two 3D planes are equal within tolerance.
     /// The tolerance applies to each coordinate of the origin and of the normal separately, not to the Euclidean distance between them.
@@ -475,7 +539,6 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
         | ValueSome ln -> ln
         | ValueNone -> fail $"NPlane.intersect: the planes are parallel or coincident:{nl}{a}{nl}{b}"
 
-
     /// Returns the intersection parameter of an infinite line / ray with the plane.
     /// Or ValueNone if they are parallel.
     static member tryIntersectRay (ln:Line3D) (pl:NPlane) : float voption =
@@ -543,69 +606,6 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
         else
             NPlane.createUnchecked(pl.OriginX - pl.NormalX*dist, pl.OriginY - pl.NormalY*dist, pl.OriginZ - pl.NormalZ*dist, pl.NormalX, pl.NormalY, pl.NormalZ)
 
-    /// Scales the plane's origin by a given factor from the world origin. The normal remains unchanged.
-    static member inline scale (factor:float) (pl:NPlane) : NPlane =
-        NPlane.createUnchecked(pl.OriginX * factor, pl.OriginY * factor, pl.OriginZ * factor, pl.NormalX, pl.NormalY, pl.NormalZ)
-
-    /// Move plane origin by vector.
-    static member inline move (translation:Vec) (pl:NPlane)  : NPlane =
-        NPlane.createUnchecked(pl.OriginX + translation.X, pl.OriginY + translation.Y, pl.OriginZ + translation.Z, pl.NormalX, pl.NormalY, pl.NormalZ)
-
-    /// <summary>Moves the origin of the plane along the world X-axis. The normal stays the same.</summary>
-    /// <param name="distance">The distance to move by.</param>
-    /// <param name="pl">The plane to move.</param>
-    /// <returns>A new moved plane.</returns>
-    static member inline moveX (distance:float) (pl:NPlane) : NPlane =
-        pl.MoveX distance
-
-    /// <summary>Moves the origin of the plane along the world Y-axis. The normal stays the same.</summary>
-    /// <param name="distance">The distance to move by.</param>
-    /// <param name="pl">The plane to move.</param>
-    /// <returns>A new moved plane.</returns>
-    static member inline moveY (distance:float) (pl:NPlane) : NPlane =
-        pl.MoveY distance
-
-    /// <summary>Moves the origin of the plane along the world Z-axis. The normal stays the same.</summary>
-    /// <param name="distance">The distance to move by.</param>
-    /// <param name="pl">The plane to move.</param>
-    /// <returns>A new moved plane.</returns>
-    static member inline moveZ (distance:float) (pl:NPlane) : NPlane =
-        pl.MoveZ distance
-
-    /// <summary>Scales the origin of the plane by a factor from a center point. The normal stays the same.</summary>
-    /// <param name="cen">The center point of the scaling.</param>
-    /// <param name="factor">The scale factor.</param>
-    /// <param name="pl">The plane to scale.</param>
-    /// <returns>A new scaled plane.</returns>
-    static member inline scaleOn (cen:Pnt) (factor:float) (pl:NPlane) : NPlane =
-        pl.ScaleOn cen factor
-
-    /// <summary>Rotates the plane by a Quaternion around the world origin.
-    /// The origin and the normal are both rotated.</summary>
-    /// <param name="q">The rotation to apply.</param>
-    /// <param name="pl">The plane to rotate.</param>
-    /// <returns>A new rotated plane.</returns>
-    static member inline rotate (q:Quaternion) (pl:NPlane) : NPlane =
-        pl.Rotate q
-
-    /// <summary>Rotates the plane by a Quaternion around a given center point.
-    /// The origin and the normal are both rotated.</summary>
-    /// <param name="cen">The center point of the rotation.</param>
-    /// <param name="q">The rotation to apply.</param>
-    /// <param name="pl">The plane to rotate.</param>
-    /// <returns>A new rotated plane.</returns>
-    static member inline rotateAround (cen:Pnt) (q:Quaternion) (pl:NPlane) : NPlane =
-        pl.RotateAround cen q
-
-    /// <summary>Transforms the plane by a RigidMatrix.
-    /// The origin is rotated and moved, the normal is only rotated.</summary>
-    /// <param name="m">The rigid transformation to apply.</param>
-    /// <param name="pl">The plane to transform.</param>
-    /// <returns>A new transformed plane.</returns>
-    static member inline transformRigid (m:RigidMatrix) (pl:NPlane) : NPlane =
-        pl.TransformRigid m
-
-#if !FABLE_COMPILER
 /// Serializes an NPlane as its origin and normal components with System.Text.Json.
 and internal NPlaneJsonConverter() =
     inherit JsonConverter<NPlane>()
@@ -631,3 +631,4 @@ and internal NPlaneJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.NPlane"
         NPlane.createFromNormal (Vec(normalX, normalY, normalZ)) (Pnt(originX, originY, originZ))
 #endif
+

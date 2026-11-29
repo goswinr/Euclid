@@ -1153,7 +1153,6 @@ type Matrix =
                 m.M13,  m.M23,  m.M33,  m.Z43 + z,
                 m.M14,  m.M24,  m.M34,  m.M44)
 
-
     /// <summary>Multiplies (or applies) a Matrix to a 3D vector.
     /// Since a 3D vector represents a direction or translation in space, but not a location,
     /// the implicit 4th dimension is 0.0, so that all translations are ignored. (Homogeneous Vector)
@@ -1193,8 +1192,6 @@ type Matrix =
         let w' = m.M14*x + m.M24*y + m.M34*z + m.M44 // * w
         let sc = 1.0 / w'
         Pnt(x' * sc, y'* sc, z'* sc)
-
-
 
     /// <summary>Multiplies (or applies) a Matrix to a 3D point (with an implicit 1.0 in the 4th dimension,
     /// so that it also works correctly for projections.)</summary>
@@ -1320,6 +1317,7 @@ type Matrix =
         view *** Matrix.createPerspectiveAlongNegZ(width, height, nearPlaneDistance, farPlaneDistance)
 
 #if !FABLE_COMPILER
+
 /// Serializes a Matrix as its 16 elements with System.Text.Json.
 and internal MatrixJsonConverter() =
     inherit JsonConverter<Matrix>()
@@ -1369,3 +1367,4 @@ and internal MatrixJsonConverter() =
             m13, m23, m33, z43,
             m14, m24, m34, m44)
 #endif
+

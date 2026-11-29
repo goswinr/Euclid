@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open Euclid.UtilEuclid
@@ -43,8 +43,6 @@ module AutoOpenPPlane =
         /// Returns absolute distance of point to plane.
         static member inline distanceToPnt pnt (pl:PPlane) : float =
             pl.DistanceToPnt pnt
-
-
 
         /// Returns the X, Y and Z parameters of a point with regards to the plane.
         member inline pl.PointParameters (pnt:Pnt) : float * float * float =
@@ -169,7 +167,6 @@ module AutoOpenPPlane =
         static member inline areCoincident distanceTolerance minCosine (a:PPlane) (b:PPlane) : bool =
             a.IsCoincidentTo(b, distanceTolerance, minCosine)
 
-
         /// Returns the X and Y parameters of the closest point on the PPlane to a given point.
         member pl.ClosestParameters (p:Pnt) : float*float =
             let vx = p.X - pl.OriginX
@@ -182,7 +179,6 @@ module AutoOpenPPlane =
         /// Returns the X and Y parameters of the closest point on the PPlane to a given point.
         static member inline closestParameters (p:Pnt) (pl:PPlane) : float*float =
             pl.ClosestParameters(p)
-
 
         /// Returns the closest point on the plane from a test point.
         member inline pl.ClosestPoint (pnt:Pnt) : Pnt =
@@ -451,18 +447,6 @@ module AutoOpenPPlane =
         static member inline withOriginZ (z:float) (pl:PPlane) : PPlane =
             PPlane.createUnchecked(pl.OriginX, pl.OriginY, z, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
 
-        /// Returns a new plane with Origin translated in World X direction.
-        static member inline moveX (x:float) (pl:PPlane) : PPlane =
-            PPlane.createUnchecked(pl.OriginX + x, pl.OriginY, pl.OriginZ, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
-
-        /// Returns a new plane with Origin translated in World Y direction.
-        static member inline moveY (y:float) (pl:PPlane) : PPlane =
-            PPlane.createUnchecked(pl.OriginX, pl.OriginY + y, pl.OriginZ, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
-
-        /// Returns a new plane with Origin translated in World Z direction.
-        static member inline moveZ (z:float) (pl:PPlane) : PPlane =
-            PPlane.createUnchecked(pl.OriginX, pl.OriginY, pl.OriginZ + z, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
-
         /// <summary>Rotates the plane about its own Z-axis by an angle in degrees. The origin stays the same.
         /// Positive angles rotate counter-clockwise in top view (for the WorldXY plane).</summary>
         /// <param name="angDegree">The rotation angle in degrees.</param>
@@ -537,29 +521,10 @@ module AutoOpenPPlane =
         static member inline rotateOnLocalZ180 (pl:PPlane) : PPlane =
             PPlane.createUnchecked(pl.OriginX, pl.OriginY, pl.OriginZ, -pl.XAxisX, -pl.XAxisY, -pl.XAxisZ, -pl.YAxisX, -pl.YAxisY, -pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
 
-        /// Transforms the plane by the given RigidMatrix.
-        /// The returned PPlane has orthogonal unit-vectors.
-        static member transformRigid (m:RigidMatrix) (pl:PPlane) : PPlane =
-            let ox = m.M11*pl.OriginX + m.M21*pl.OriginY + m.M31*pl.OriginZ + m.X41
-            let oy = m.M12*pl.OriginX + m.M22*pl.OriginY + m.M32*pl.OriginZ + m.Y42
-            let oz = m.M13*pl.OriginX + m.M23*pl.OriginY + m.M33*pl.OriginZ + m.Z43
-            let xx = m.M11*pl.XAxisX + m.M21*pl.XAxisY + m.M31*pl.XAxisZ
-            let xy = m.M12*pl.XAxisX + m.M22*pl.XAxisY + m.M32*pl.XAxisZ
-            let xz = m.M13*pl.XAxisX + m.M23*pl.XAxisY + m.M33*pl.XAxisZ
-            let yx = m.M11*pl.YAxisX + m.M21*pl.YAxisY + m.M31*pl.YAxisZ
-            let yy = m.M12*pl.YAxisX + m.M22*pl.YAxisY + m.M32*pl.YAxisZ
-            let yz = m.M13*pl.YAxisX + m.M23*pl.YAxisY + m.M33*pl.YAxisZ
-            let zx = m.M11*pl.ZAxisX + m.M21*pl.ZAxisY + m.M31*pl.ZAxisZ
-            let zy = m.M12*pl.ZAxisX + m.M22*pl.ZAxisY + m.M32*pl.ZAxisZ
-            let zz = m.M13*pl.ZAxisX + m.M23*pl.ZAxisY + m.M33*pl.ZAxisZ
-            PPlane.createUnchecked(ox, oy, oz, xx, xy, xz, yx, yy, yz, zx, zy, zz)
-
         /// Rotate Plane 180 degrees around Z-axis if the Y-axis orientation does not match World Y (pl.Yax.Y < 0.0)
         /// To ensure that Y is always positive. For example for showing Text.
         static member inline rotateOnLocalZ180IfYNegative (pl:PPlane) : PPlane =
             if pl.YAxisY < 0.0 then PPlane.rotateOnLocalZ180 pl else pl
-
-
 
         /// Returns the line of intersection between two planes.
         /// Returns ValueNone if they are parallel or coincident.
@@ -613,7 +578,6 @@ module AutoOpenPPlane =
             match PPlane.tryIntersectRay ln pl with
             | ValueSome t -> t
             | ValueNone -> fail $"PPlane.intersectRay: the line is parallel to the plane or too short:{nl}{ln}{nl}{pl}"
-
 
         /// Returns the line parameter and the X and Y parameters on the Plane. as tuple (pLn, pPlX, pPlY).
         /// The parameters is the intersection point of the infinite ray with the PPlane.
@@ -681,20 +645,15 @@ module AutoOpenPPlane =
                 let t = dot / nenner // if nenner is 0.0 then 't' is Infinity
                 0. <= t && t <= 1.
 
-        /// Scales the PPlane's origin position by a given factor from the world origin (0,0,0).
-        /// The axes directions remain unchanged.
-        static member inline scale (factor:float) (pl:PPlane) : PPlane =
-            PPlane.createUnchecked(pl.OriginX * factor, pl.OriginY * factor, pl.OriginZ * factor, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
-
-        /// Move plane origin by vector in world space.
-        static member inline move (translation:Vec) (pl:PPlane)  : PPlane =
-            PPlane.createUnchecked(pl.OriginX + translation.X, pl.OriginY + translation.Y, pl.OriginZ + translation.Z, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
-
         /// <summary>Moves the origin of the plane by a vector in world space. The axes stay the same.</summary>
         /// <param name="v">The vector to move by.</param>
         /// <returns>A new moved plane.</returns>
         member inline pl.Move (v:Vec) : PPlane =
             PPlane.move v pl
+
+        /// Move plane origin by vector in world space.
+        static member inline move (translation:Vec) (pl:PPlane)  : PPlane =
+            PPlane.createUnchecked(pl.OriginX + translation.X, pl.OriginY + translation.Y, pl.OriginZ + translation.Z, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
 
         /// <summary>Moves the origin of the plane along the world X-axis. The axes stay the same.</summary>
         /// <param name="distance">The distance to move by.</param>
@@ -702,11 +661,19 @@ module AutoOpenPPlane =
         member inline pl.MoveX (distance:float) : PPlane =
             PPlane.moveX distance pl
 
+        /// Returns a new plane with Origin translated in World X direction.
+        static member inline moveX (x:float) (pl:PPlane) : PPlane =
+            PPlane.createUnchecked(pl.OriginX + x, pl.OriginY, pl.OriginZ, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
+
         /// <summary>Moves the origin of the plane along the world Y-axis. The axes stay the same.</summary>
         /// <param name="distance">The distance to move by.</param>
         /// <returns>A new moved plane.</returns>
         member inline pl.MoveY (distance:float) : PPlane =
             PPlane.moveY distance pl
+
+        /// Returns a new plane with Origin translated in World Y direction.
+        static member inline moveY (y:float) (pl:PPlane) : PPlane =
+            PPlane.createUnchecked(pl.OriginX, pl.OriginY + y, pl.OriginZ, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
 
         /// <summary>Moves the origin of the plane along the world Z-axis. The axes stay the same.</summary>
         /// <param name="distance">The distance to move by.</param>
@@ -714,11 +681,20 @@ module AutoOpenPPlane =
         member inline pl.MoveZ (distance:float) : PPlane =
             PPlane.moveZ distance pl
 
+        /// Returns a new plane with Origin translated in World Z direction.
+        static member inline moveZ (z:float) (pl:PPlane) : PPlane =
+            PPlane.createUnchecked(pl.OriginX, pl.OriginY, pl.OriginZ + z, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
+
         /// <summary>Scales the origin of the plane by a factor from the world origin. The axes stay the same.</summary>
         /// <param name="factor">The scale factor.</param>
         /// <returns>A new scaled plane.</returns>
         member inline pl.Scale (factor:float) : PPlane =
             PPlane.scale factor pl
+
+        /// Scales the PPlane's origin position by a given factor from the world origin (0,0,0).
+        /// The axes directions remain unchanged.
+        static member inline scale (factor:float) (pl:PPlane) : PPlane =
+            PPlane.createUnchecked(pl.OriginX * factor, pl.OriginY * factor, pl.OriginZ * factor, pl.XAxisX, pl.XAxisY, pl.XAxisZ, pl.YAxisX, pl.YAxisY, pl.YAxisZ, pl.ZAxisX, pl.ZAxisY, pl.ZAxisZ)
 
         /// <summary>Scales the origin of the plane by a factor from a center point. The axes stay the same.</summary>
         /// <param name="cen">The center point of the scaling.</param>
@@ -817,3 +793,21 @@ module AutoOpenPPlane =
         /// <returns>A new transformed plane.</returns>
         member inline pl.TransformRigid (m:RigidMatrix) : PPlane =
             PPlane.transformRigid m pl
+
+        /// Transforms the plane by the given RigidMatrix.
+        /// The returned PPlane has orthogonal unit-vectors.
+        static member transformRigid (m:RigidMatrix) (pl:PPlane) : PPlane =
+            let ox = m.M11*pl.OriginX + m.M21*pl.OriginY + m.M31*pl.OriginZ + m.X41
+            let oy = m.M12*pl.OriginX + m.M22*pl.OriginY + m.M32*pl.OriginZ + m.Y42
+            let oz = m.M13*pl.OriginX + m.M23*pl.OriginY + m.M33*pl.OriginZ + m.Z43
+            let xx = m.M11*pl.XAxisX + m.M21*pl.XAxisY + m.M31*pl.XAxisZ
+            let xy = m.M12*pl.XAxisX + m.M22*pl.XAxisY + m.M32*pl.XAxisZ
+            let xz = m.M13*pl.XAxisX + m.M23*pl.XAxisY + m.M33*pl.XAxisZ
+            let yx = m.M11*pl.YAxisX + m.M21*pl.YAxisY + m.M31*pl.YAxisZ
+            let yy = m.M12*pl.YAxisX + m.M22*pl.YAxisY + m.M32*pl.YAxisZ
+            let yz = m.M13*pl.YAxisX + m.M23*pl.YAxisY + m.M33*pl.YAxisZ
+            let zx = m.M11*pl.ZAxisX + m.M21*pl.ZAxisY + m.M31*pl.ZAxisZ
+            let zy = m.M12*pl.ZAxisX + m.M22*pl.ZAxisY + m.M32*pl.ZAxisZ
+            let zz = m.M13*pl.ZAxisX + m.M23*pl.ZAxisY + m.M33*pl.ZAxisZ
+            PPlane.createUnchecked(ox, oy, oz, xx, xy, xz, yx, yy, yz, zx, zy, zz)
+

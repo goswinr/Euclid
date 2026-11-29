@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open System.Runtime.CompilerServices // for [<IsByRefLike; IsReadOnly>] see https://learn.microsoft.com/en-us/dotnet/api/system.type.isbyreflike
@@ -84,7 +84,6 @@ type BRect =
         let atY = Format.float r.MinY
         $"Euclid.BRect: sizeX=%s{sizeX}| sizeY=%s{sizeY}| at X=%s{atX}|Y=%s{atY}"
 
-
     /// Format bounding rectangle into string with nice floating point number formatting of size and position.
     /// But without full type name as in rect.ToString()
     member r.AsString : string =
@@ -160,6 +159,11 @@ type BRect =
     /// Returns a 2D rectangle representation of this bounding rectangle.
     member r.AsRect2D : Rect2D =
         Rect2D.createUnchecked(r.MinX, r.MinY, r.SizeX, 0.0, 0.0, r.SizeY)
+
+    /// <summary>Converts the bounds to an axis-aligned rectangle.</summary>
+    /// <param name="r">The bounding rectangle.</param>
+    /// <returns>The corresponding Rect2D.</returns>
+    static member inline asRect2D (r:BRect) : Rect2D = r.AsRect2D
 
     /// Returns a bounding rectangle expanded by distance.
     /// Does check for underflow if distance is negative and raises EuclidException.
@@ -353,7 +357,6 @@ type BRect =
     ///    6 : this.MaxZ touches other.MinZ
     static member inline touchingSide (other:BRect) (tolerance:float) (this:BRect) : int =
         this.TouchingSide(other, tolerance)
-
 
     /// Returns TRUE if the point is inside or exactly on this bounding rectangle.
     member inline r.ContainsXY (x:float, y:float) : bool =
@@ -1043,11 +1046,6 @@ type BRect =
     static member inline getLine startPointIndex endPointIndex (r:BRect) : Line2D =
         r.GetLine(startPointIndex, endPointIndex)
 
-    /// <summary>Converts the bounds to an axis-aligned rectangle.</summary>
-    /// <param name="r">The bounding rectangle.</param>
-    /// <returns>The corresponding Rect2D.</returns>
-    static member inline asRect2D (r:BRect) : Rect2D = r.AsRect2D
-
     /// Finds min and max values for x and y.
     static member inline create (a:Pt) (b:Pt) : BRect =
         BRect.createUnchecked(
@@ -1238,6 +1236,7 @@ type BRect =
     //         b.MinZ >= a.MinZ && b.MaxZ <= a.MaxZ    )
 
 #if !FABLE_COMPILER
+
 /// Serializes a BRect as its minimum and maximum coordinates with System.Text.Json.
 and internal BRectJsonConverter() =
     inherit JsonConverter<BRect>()
@@ -1259,3 +1258,4 @@ and internal BRectJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.BRect"
         BRect.create (Pt(minX, minY)) (Pt(maxX, maxY))
 #endif
+

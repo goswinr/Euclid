@@ -63,14 +63,12 @@ type Line3D =
         let z = ln.VectorZ
         sqrt(x*x + y*y + z*z)
 
-
     /// Returns the squared length of the line.
     member inline ln.LengthSq : float =
         let x = ln.VectorX
         let y = ln.VectorY
         let z = ln.VectorZ
         x*x + y*y + z*z
-
 
     /// Format 3D line into string including type name, X, Y and Z for start and end points, and Length.
     /// Using nice floating point number formatting.
@@ -105,16 +103,13 @@ type Line3D =
     member inline ln.From : Pnt =
         Pnt(ln.FromX, ln.FromY, ln.FromZ)
 
-
     /// The start point of the Line3D. Same as ln.From.
     member inline ln.Start : Pnt =
         Pnt(ln.FromX, ln.FromY, ln.FromZ)
 
-
     /// The end point of the Line3D. Same as ln.To.
     member inline ln.End : Pnt =
         Pnt(ln.ToX, ln.ToY, ln.ToZ)
-
 
     /// The end point of the Line3D. Same as ln.End.
     member inline ln.To : Pnt =
@@ -126,6 +121,7 @@ type Line3D =
         Vec(ln.VectorX, ln.VectorY, ln.VectorZ)
 
 #if !FABLE_COMPILER
+
 /// Serializes a Line3D as its start and end coordinates with System.Text.Json.
 and internal Line3DJsonConverter() =
     inherit JsonConverter<Line3D>()
@@ -151,3 +147,4 @@ and internal Line3DJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Line3D"
         Line3D(fromX, fromY, fromZ, toX, toY, toZ)
 #endif
+

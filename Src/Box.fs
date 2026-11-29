@@ -194,21 +194,21 @@ type Box =
     member b.XAxis : Vec =
         Vec(b.XAxisX, b.XAxisY, b.XAxisZ)
 
-    /// Creates a 3D Vector from b.YAxisX, b.YAxisY and b.YAxisZ
-    member b.YAxis : Vec =
-        Vec(b.YAxisX, b.YAxisY, b.YAxisZ)
-
-    /// Creates a 3D Vector from b.ZAxisX, b.ZAxisY and b.ZAxisZ
-    member b.ZAxis : Vec =
-        Vec(b.ZAxisX, b.ZAxisY, b.ZAxisZ)
-
     /// Creates a 3D Vector from b.XAxisX, b.XAxisY and b.XAxisZ
     static member inline xAxis (b:Box) : Vec =
         b.XAxis
 
     /// Creates a 3D Vector from b.YAxisX, b.YAxisY and b.YAxisZ
+    member b.YAxis : Vec =
+        Vec(b.YAxisX, b.YAxisY, b.YAxisZ)
+
+    /// Creates a 3D Vector from b.YAxisX, b.YAxisY and b.YAxisZ
     static member inline yAxis (b:Box) : Vec =
         b.YAxis
+
+    /// Creates a 3D Vector from b.ZAxisX, b.ZAxisY and b.ZAxisZ
+    member b.ZAxis : Vec =
+        Vec(b.ZAxisX, b.ZAxisY, b.ZAxisZ)
 
     /// Creates a 3D Vector from b.ZAxisX, b.ZAxisY and b.ZAxisZ
     static member inline zAxis (b:Box) : Vec =
@@ -272,7 +272,6 @@ type Box =
         let yAxis = $"X={Format.float b.YAxisX}|Y={Format.float b.YAxisY}|Z={Format.float b.YAxisZ}"
         let zAxis = $"X={Format.float b.ZAxisX}|Y={Format.float b.ZAxisY}|Z={Format.float b.ZAxisZ}"
         $"Euclid.Box %s{sizeX} x %s{sizeY} x %s{sizeZ} (Origin:%s{origin}| X-ax:%s{xAxis}|Y-ax:%s{yAxis}|Z-ax:%s{zAxis})"
-
 
     /// Format box into string with nice floating point number formatting of X, Y and Z size only.
     /// But without type name as in v.ToString()
@@ -782,8 +781,6 @@ type Box =
     /// A point exactly on the edge of the box is considered inside.
     static member inline containsPnt (p:Pnt) (b:Box)  : bool =
         b.ContainsPnt p
-
-
 
     /// Returns the Area of the biggest face of the box.
     /// This is the biggest of the three faces X*Y, X*Z and Y*Z.
@@ -1431,8 +1428,6 @@ type Box =
     static member inline intersectPlane (pl:NPlane) (b:Box) : ResizeArray<Pnt> =
         b.IntersectPlane pl
 
-
-
     /// Checks if the axes of both boxes are aligned, meaning they are parallel and have the same orientation
     static member areAligned (minCosine:float<Cosine.cosine>) (a:Box) (b:Box) : bool =
         // same as Vec.areParallelAndOriented on the axis vectors, but without building them
@@ -1454,7 +1449,6 @@ type Box =
         let y = anglePiOfVecs "Box.getBoxesAlignment" a.YAxisX a.YAxisY a.YAxisZ b.YAxisX b.YAxisY b.YAxisZ |> toDegrees
         let z = anglePiOfVecs "Box.getBoxesAlignment" a.ZAxisX a.ZAxisY a.ZAxisZ b.ZAxisX b.ZAxisY b.ZAxisZ |> toDegrees
         max x (max y z)
-
 
     /// when used in F# pipe returns the box before the pipe operator.
     static member failIfNotAlignedTo (a:Box) (msg:string) (b:Box) : Box =
@@ -1573,14 +1567,12 @@ type Box =
                         result <- tryCreate no nx ny nz
         result
 
-
     /// Gets the space between two boxes, Boxes need to have aligned and parallel axes. Fails if not
     /// The resulting box is touching both input boxes and has the same orientation as them.
     static member getBoxBetween (a:Box) (b:Box) : Box =
         match Box.tryGetBoxBetween a b with
         | ValueSome box -> box
         | ValueNone -> fail $"Box.getBoxBetween: Boxes are overlapping or too far apart:\n%A{a}\n%A{b}"
-
 
     /// Returns a new Box with the same orientation and origin as the input box, but with the specified size in X direction
     static member withSizeX (sizeX:float) (b:Box) : Box =
@@ -1885,57 +1877,73 @@ type Box =
 
     /// Returns the X coordinate of point 0 of the box, same as b.OriginX.
     member inline b.Pnt0X : float = b.OriginX
+
     /// Returns the Y coordinate of point 0 of the box, same as b.OriginY.
     member inline b.Pnt0Y : float = b.OriginY
+
     /// Returns the Z coordinate of point 0 of the box, same as b.OriginZ.
     member inline b.Pnt0Z : float = b.OriginZ
 
     /// Returns the X coordinate of point 1 of the box, without allocating a point.
     member inline b.Pnt1X : float = b.OriginX + b.XAxisX
+
     /// Returns the Y coordinate of point 1 of the box, without allocating a point.
     member inline b.Pnt1Y : float = b.OriginY + b.XAxisY
+
     /// Returns the Z coordinate of point 1 of the box, without allocating a point.
     member inline b.Pnt1Z : float = b.OriginZ + b.XAxisZ
 
     /// Returns the X coordinate of point 2 of the box, without allocating a point.
     member inline b.Pnt2X : float = b.OriginX + b.XAxisX + b.YAxisX
+
     /// Returns the Y coordinate of point 2 of the box, without allocating a point.
     member inline b.Pnt2Y : float = b.OriginY + b.XAxisY + b.YAxisY
+
     /// Returns the Z coordinate of point 2 of the box, without allocating a point.
     member inline b.Pnt2Z : float = b.OriginZ + b.XAxisZ + b.YAxisZ
 
     /// Returns the X coordinate of point 3 of the box, without allocating a point.
     member inline b.Pnt3X : float = b.OriginX + b.YAxisX
+
     /// Returns the Y coordinate of point 3 of the box, without allocating a point.
     member inline b.Pnt3Y : float = b.OriginY + b.YAxisY
+
     /// Returns the Z coordinate of point 3 of the box, without allocating a point.
     member inline b.Pnt3Z : float = b.OriginZ + b.YAxisZ
 
     /// Returns the X coordinate of point 4 of the box, without allocating a point.
     member inline b.Pnt4X : float = b.OriginX + b.ZAxisX
+
     /// Returns the Y coordinate of point 4 of the box, without allocating a point.
     member inline b.Pnt4Y : float = b.OriginY + b.ZAxisY
+
     /// Returns the Z coordinate of point 4 of the box, without allocating a point.
     member inline b.Pnt4Z : float = b.OriginZ + b.ZAxisZ
 
     /// Returns the X coordinate of point 5 of the box, without allocating a point.
     member inline b.Pnt5X : float = b.OriginX + b.XAxisX + b.ZAxisX
+
     /// Returns the Y coordinate of point 5 of the box, without allocating a point.
     member inline b.Pnt5Y : float = b.OriginY + b.XAxisY + b.ZAxisY
+
     /// Returns the Z coordinate of point 5 of the box, without allocating a point.
     member inline b.Pnt5Z : float = b.OriginZ + b.XAxisZ + b.ZAxisZ
 
     /// Returns the X coordinate of point 6 of the box, without allocating a point.
     member inline b.Pnt6X : float = b.OriginX + b.XAxisX + b.YAxisX + b.ZAxisX
+
     /// Returns the Y coordinate of point 6 of the box, without allocating a point.
     member inline b.Pnt6Y : float = b.OriginY + b.XAxisY + b.YAxisY + b.ZAxisY
+
     /// Returns the Z coordinate of point 6 of the box, without allocating a point.
     member inline b.Pnt6Z : float = b.OriginZ + b.XAxisZ + b.YAxisZ + b.ZAxisZ
 
     /// Returns the X coordinate of point 7 of the box, without allocating a point.
     member inline b.Pnt7X : float = b.OriginX + b.YAxisX + b.ZAxisX
+
     /// Returns the Y coordinate of point 7 of the box, without allocating a point.
     member inline b.Pnt7Y : float = b.OriginY + b.YAxisY + b.ZAxisY
+
     /// Returns the Z coordinate of point 7 of the box, without allocating a point.
     member inline b.Pnt7Z : float = b.OriginZ + b.YAxisZ + b.ZAxisZ
 
@@ -1979,8 +1987,6 @@ type Box =
 
     // #endregion
     // #region Faces
-
-
 
     /// <summary>Returns the top face of the box in counter-clockwise order, looking from above.
     /// Returns Origin at point 4, X-axis to point 5, Y-axis to point 7.
@@ -2174,7 +2180,6 @@ type Box =
     static member inline leftFace (b:Box) : Rect3D =
         b.LeftFace
 
-
     /// <summary>Returns the six faces of the box.
     /// The normals of the Rect3Ds are oriented with the X-axis, Y-axis, or Z-axis.
     /// The order of the Rect3D is: BottomFace, FrontFace, RightFace, BackFace, LeftFace, TopFace.
@@ -2279,7 +2284,6 @@ type Box =
 
     // #endregion
     // #region Edges
-
 
     /// <summary>Returns the X-aligned edge from point 0 to 1.
     /// <code>
@@ -2893,7 +2897,6 @@ type Box =
     static member inline edge73 (b:Box) : Line3D =
         b.Edge73
 
-
     /// <summary>Returns the edge of the box at the specified index.
     /// The order of the edges is: 0-1, 1-2, 3-2, 0-3, 0-4, 1-5, 2-6, 3-7, 4-5, 5-6, 7-6, 4-7
     /// <code>
@@ -2934,7 +2937,6 @@ type Box =
     /// Returns the edge of the box at the specified index.
     static member inline getEdge (edgeIndex:int) (b:Box): Line3D =
         b.GetEdge(edgeIndex)
-
 
     /// <summary>Returns the line from the corner point at the start index to the corner point at the end index.
     /// Any two different indices from 0 to 7 are valid, so besides the 12 edges this also returns face diagonals and space diagonals.
@@ -2980,7 +2982,6 @@ type Box =
     static member inline getLine (startPointIndex:int) (endPointIndex:int) (b:Box) : Line3D =
         b.GetLine(startPointIndex, endPointIndex)
 
-
     /// <summary>Returns the 12 edges of this box as an array of 12 Lines.
     /// Pairs in this order:
     /// 0-1, 1-2, 3-2, 0-3, 0-4, 1-5, 2-6, 3-7, 4-5, 5-6, 7-6, 4-7
@@ -3016,6 +3017,7 @@ type Box =
 
 
 #if !FABLE_COMPILER
+
 /// Serializes a Box as its origin and axis components with System.Text.Json.
 and internal BoxJsonConverter() =
     inherit JsonConverter<Box>()
@@ -3057,3 +3059,4 @@ and internal BoxJsonConverter() =
             (Vec(zAxisX, zAxisY, zAxisZ))
             (Pnt(originX, originY, originZ))
 #endif
+

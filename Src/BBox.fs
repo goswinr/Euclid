@@ -110,7 +110,6 @@ type BBox =
         let minZ = Format.float b.MinZ
         $"Euclid.BBox: Size: x=%s{sizeX}|y=%s{sizeY}|z=%s{sizeZ} (at X=%s{minX}|Y=%s{minY}|Z=%s{minZ})"
 
-
     /// Format bounding box into string with nice floating point number formatting of size and position.
     /// But without full type name as in bbox.ToString()
     member b.AsString : string =
@@ -207,7 +206,6 @@ type BBox =
     static member inline asBox (b:BBox) : Box =
         b.AsBox
 
-
     /// Returns a 3D bounding box expanded by distance.
     /// Does check for underflow if distance is negative and raises EuclidException.
     member inline b.Expand(dist) : BBox =
@@ -263,6 +261,13 @@ type BBox =
             maxZCh <- mid
         BBox.createUnchecked(minXCh, minYCh, minZCh, maxXCh, maxYCh, maxZCh)
 
+    /// Returns a 3D bounding box expanded by separate distances in X, Y and Z, clamped so that it does not shrink past its center.
+    /// If expansion is negative it shrinks the box without causing underflow.
+    /// When the negative expansion is bigger than the size on any axis, both Min and Max values
+    /// on that axis will be set to the midpoint of their original values (the box collapses to a plane or line on that axis).
+    static member inline expandClampedXYZ xDist yDist zDist (b:BBox) : BBox =
+        b.ExpandClampedXYZ(xDist, yDist, zDist)
+
     /// Returns a 3D bounding box expanded by a distance.
     /// If expansion is negative it shrinks the box without causing underflow.
     /// When the negative expansion is bigger than the size on any axis, both Min and Max values
@@ -276,13 +281,6 @@ type BBox =
     /// on that axis will be set to the midpoint of their original values (the box collapses to a plane or line on that axis).
     static member expandClamped dist (b:BBox)  : BBox =
         b.ExpandClamped dist
-
-    /// Returns a 3D bounding box expanded by separate distances in X, Y and Z, clamped so that it does not shrink past its center.
-    /// If expansion is negative it shrinks the box without causing underflow.
-    /// When the negative expansion is bigger than the size on any axis, both Min and Max values
-    /// on that axis will be set to the midpoint of their original values (the box collapses to a plane or line on that axis).
-    static member inline expandClampedXYZ xDist yDist zDist (b:BBox) : BBox =
-        b.ExpandClampedXYZ(xDist, yDist, zDist)
 
     /// Returns a 3D bounding box expanded only in X direction by different distances for start(minX) and end (maxX).
     /// Does check for underflow if distance is negative and raises EuclidException.
@@ -1090,7 +1088,6 @@ type BBox =
     static member inline points (b:BBox) : Pnt[] =
         b.Points
 
-
     /// <summary>Returns the point of the box at the specified index.
     /// The order of the points is: Pnt0, Pnt1, Pnt2, Pnt3, Pnt4, Pnt5, Pnt6, Pnt7.
     /// <code>
@@ -1126,7 +1123,6 @@ type BBox =
     /// Returns the point of the box at the specified index.
     static member inline getPoint (pointIndex:int) (b:BBox) : Pnt =
         b.GetPoint pointIndex
-
 
     /// <summary>Returns the bottom of the box as a counter-clockwise array of 4 Points.
     /// Starting at MinPnt. Points 0, 1, 2, and 3.
@@ -1465,7 +1461,6 @@ type BBox =
     static member inline edges (b:BBox) : Line3D[] =
         b.Edges
 
-
     /// <summary>Returns the edge of this 3D bounding box at the specified index. Valid indices are 0 through 11.
     /// Edges use this order:
     /// 0-1, 1-2, 3-2, 0-3, 0-4, 1-5, 2-6, 3-7, 4-5, 5-6, 7-6, 4-7.
@@ -1506,7 +1501,6 @@ type BBox =
     /// Returns the edge of the BBox at the specified index.
     static member inline getEdge (edgeIndex:int) (b:BBox): Line3D =
         b.GetEdge(edgeIndex)
-
 
     /// <summary>Returns the line from the corner point at the start index to the corner point at the end index.
     /// Any two different indices from 0 to 7 are valid, so besides the 12 edges this also returns face diagonals and space diagonals.
@@ -1555,8 +1549,6 @@ type BBox =
 
     // #endregion
     // #region Faces
-
-
 
     /// <summary>Returns the top face of the bounding box , looking from above.
     /// Returns Origin at point 4, X-axis to point 5, Y-axis to point 7.
@@ -1762,7 +1754,6 @@ type BBox =
     static member inline leftFace (b:BBox) : Rect3D =
         b.LeftFace
 
-
     /// <summary>Returns the six faces of the bounding box.
     /// The normals of the Rect3Ds are oriented with the X-axis, Y-axis, or Z-axis.
     /// The order of the Rect3D is: BottomFace, FrontFace, RightFace, BackFace, LeftFace, TopFace.
@@ -1966,7 +1957,6 @@ type BBox =
             fail $"BBox.createFromBRect: minZ > maxZ: {minZ} > {maxZ}"
         BBox.createUnchecked(r.MinX, r.MinY, minZ, r.MaxX, r.MaxY, maxZ)
 
-
     /// Creates a 3D bounding box from a Rect3D.
     static member createFromRect3D (r:Rect3D)  : BBox =
         let minX = r.OriginX + min 0. r.XAxisX + min 0. r.YAxisX
@@ -1976,7 +1966,6 @@ type BBox =
         let maxY = r.OriginY + max 0. r.XAxisY + max 0. r.YAxisY
         let maxZ = r.OriginZ + max 0. r.XAxisZ + max 0. r.YAxisZ
         BBox.createUnchecked(minX, minY, minZ, maxX, maxY, maxZ)
-
 
     /// Gets the world axis aligned 3D BoundingBox of the Box.
     static member createFromBox (b:Box) : BBox =
@@ -2120,6 +2109,7 @@ type BBox =
     //         b.MinZ >= a.MinZ && b.MaxZ <= a.MaxZ    )
 
 #if !FABLE_COMPILER
+
 /// Serializes a BBox as its minimum and maximum coordinates with System.Text.Json.
 and internal BBoxJsonConverter() =
     inherit JsonConverter<BBox>()
@@ -2145,3 +2135,4 @@ and internal BBoxJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.BBox"
         BBox.create (Pnt(minX, minY, minZ)) (Pnt(maxX, maxY, maxZ))
 #endif
+
