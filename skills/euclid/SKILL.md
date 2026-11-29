@@ -26,11 +26,11 @@ The 2D and 3D tables have thousands of rows. Search them instead of reading them
 - Every type starts with a heading like `## Polyline3D` or `## module Offset3D`.
   Read from there to the next `## ` heading to see all members of one type.
 - Every member is one table row: `` | `name` | `signature` | ``.
-  Instance members and properties start with a dot, like `.DistanceTo`. Static members carry their type name, like `Pnt.distance`.
+  Instance members, properties and fields start with `_.`, like `_.DistanceTo`. Static members carry their type name, like `Pnt.distance`.
 - So search for `` `Pnt.distance` `` to find one static member, or for `` `Polyline3D.offset `` to find a family of related members.
 - A static member is listed right below the instance member of the same name.
   The static members without an instance counterpart, mostly factories, follow the bold row **Other static members** near the end of a table.
-- In a signature, `?name` marks an optional parameter, like `?minCosine` in `` | `.IsParallelTo` | `other: Vc * ?minCosine: float<cosine> -> bool` | ``.
+- In a signature, `?name` marks an optional parameter, like `?minCosine` in `` | `_.IsParallelTo` | `other: Vc * ?minCosine: float<cosine> -> bool` | ``.
   Leave it out to use its default, `a.IsParallelTo b`, or pass it by name without the `?`, `a.IsParallelTo(b, minCosine = Cosine.``1.0``)`.
   The doc comment of the member gives the default value.
 

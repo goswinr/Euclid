@@ -3,9 +3,9 @@
 All public 3D geometry types of Euclid, with their members and functions.
 The general utilities and helper types are in [ApiTableGeneral.md](ApiTableGeneral.md). [ApiTableCompare2D-3D.md](https://github.com/goswinr/Euclid/blob/main/API-Table/ApiTableCompare2D-3D.md) lists 2D and 3D side by side.
 
-- Instance members and fields start with `.`, e.g. `.DistanceTo`.
+- Instance members and fields start with `_.`, e.g. `_.DistanceTo`.
 - Static members are qualified with their type name. They are listed right below their instance counterpart,
-  also when its name differs, like `Vc.areParallel` below `.IsParallelTo`.
+  also when its name differs, like `Vc.areParallel` below `_.IsParallelTo`.
   The static members without an instance counterpart follow at the end of each table.
 - A property shows only its type. `with get, set` marks a property that can be set. `?name` marks an optional parameter.
 
@@ -50,107 +50,107 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | Vec | Signature |
 |:--|:--|
 | `new` | `x: float * y: float * z: float -> Vec` |
-| `.X` | `float` |
-| `.Y` | `float` |
-| `.Z` | `float` |
-| `.AngleDiamondInXYTo` | `b: Vec -> float` |
-| `.AsFSharpCode` | `string` |
-| `.AsPnt` | `Pnt` |
+| `_.X` | `float` |
+| `_.Y` | `float` |
+| `_.Z` | `float` |
+| `_.AngleDiamondInXYTo` | `b: Vec -> float` |
+| `_.AsFSharpCode` | `string` |
+| `_.AsPnt` | `Pnt` |
 | `Vec.asPnt` | `v: Vec -> Pnt` |
-| `.AsPt` | `Pt` |
+| `_.AsPt` | `Pt` |
 | `Vec.asPt` | `v: Vec -> Pt` |
-| `.AsString` | `string` |
-| `.AsVc` | `Vc` |
+| `_.AsString` | `string` |
+| `_.AsVc` | `Vc` |
 | `Vec.asVc` | `v: Vec -> Vc` |
-| `.Cross` | `b: UnitVec -> Vec` |
-| `.Cross` | `b: Vec -> Vec` |
+| `_.Cross` | `b: UnitVec -> Vec` |
+| `_.Cross` | `b: Vec -> Vec` |
 | `Vec.cross` | `a: Vec * b: Vec -> Vec` |
 | `Vec.cross` | `a: Vec * b: UnitVec -> Vec` |
 | `Vec.cross` | `a: UnitVec * b: Vec -> Vec` |
-| `.Direction180InXY` | `float` |
+| `_.Direction180InXY` | `float` |
 | `Vec.direction180InXY` | `v: Vec -> float` |
-| `.Direction2PiInXY` | `float` |
+| `_.Direction2PiInXY` | `float` |
 | `Vec.direction2PiInXY` | `v: Vec -> float` |
-| `.Direction360InXY` | `float` |
+| `_.Direction360InXY` | `float` |
 | `Vec.direction360InXY` | `v: Vec -> float` |
-| `.DirectionDiamondInXY` | `float` |
+| `_.DirectionDiamondInXY` | `float` |
 | `Vec.directionDiamondInXY` | `v: Vec -> float` |
-| `.DirectionPiInXY` | `float` |
+| `_.DirectionPiInXY` | `float` |
 | `Vec.directionPiInXY` | `v: Vec -> float` |
-| `.Dot` | `b: Vec -> float` |
-| `.Dot` | `b: UnitVec -> float` |
+| `_.Dot` | `b: Vec -> float` |
+| `_.Dot` | `b: UnitVec -> float` |
 | `Vec.dot` | `a: Vec -> b: Vec -> float` |
-| `.Half` | `Vec` |
+| `_.Half` | `Vec` |
 | `Vec.half` | `v: Vec -> Vec` |
-| `.IsHorizontal` | `bool` |
+| `_.IsHorizontal` | `bool` |
 | `Vec.isHorizontal` | `v: Vec -> bool` |
-| `.IsNotZero` | `bool` |
+| `_.IsNotZero` | `bool` |
 | `Vec.isNotZero` | `v: Vec -> bool` |
-| `.IsOppositeOrientation` | `other: Vec -> bool` |
-| `.IsOppositeOrientation` | `other: UnitVec -> bool` |
+| `_.IsOppositeOrientation` | `other: Vec -> bool` |
+| `_.IsOppositeOrientation` | `other: UnitVec -> bool` |
 | `Vec.isOppositeOrientation` | `v: Vec -> other: Vec -> bool` |
-| `.IsParallelAndOrientedTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
-| `.IsParallelAndOrientedTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
 | `Vec.areParallelAndOriented` | `minCosine: float<cosine> -> a: Vec -> b: Vec -> bool` |
 | `Vec.isParallelAndOrientedToUnitVec` | `minCosine: float<cosine> -> b: UnitVec -> a: Vec -> bool` |
-| `.IsParallelTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
-| `.IsParallelTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
 | `Vec.areParallel` | `minCosine: float<cosine> -> a: Vec -> b: Vec -> bool` |
 | `Vec.isParallelToUnitVec` | `minCosine: float<cosine> -> b: UnitVec -> a: Vec -> bool` |
-| `.IsPerpendicularTo` | `other: Vec * ?maxCosine: float<cosine> -> bool` |
-| `.IsPerpendicularTo` | `other: UnitVec * ?maxCosine: float<cosine> -> bool` |
+| `_.IsPerpendicularTo` | `other: Vec * ?maxCosine: float<cosine> -> bool` |
+| `_.IsPerpendicularTo` | `other: UnitVec * ?maxCosine: float<cosine> -> bool` |
 | `Vec.arePerpendicular` | `maxCosine: float<cosine> -> a: Vec -> b: Vec -> bool` |
 | `Vec.isPerpendicularToUnitVec` | `maxCosine: float<cosine> -> b: UnitVec -> a: Vec -> bool` |
-| `.IsTiny` | `tol: float -> bool` |
+| `_.IsTiny` | `tol: float -> bool` |
 | `Vec.isTiny` | `tol: float -> v: Vec -> bool` |
-| `.IsTinySq` | `tol: float -> bool` |
+| `_.IsTinySq` | `tol: float -> bool` |
 | `Vec.isTinySq` | `tol: float -> v: Vec -> bool` |
-| `.IsUnit` | `bool` |
+| `_.IsUnit` | `bool` |
 | `Vec.isUnit` | `v: Vec -> bool` |
-| `.IsVertical` | `bool` |
+| `_.IsVertical` | `bool` |
 | `Vec.isVertical` | `v: Vec -> bool` |
-| `.IsXAligned` | `bool` |
+| `_.IsXAligned` | `bool` |
 | `Vec.isXAligned` | `v: Vec -> bool` |
-| `.IsYAligned` | `bool` |
+| `_.IsYAligned` | `bool` |
 | `Vec.isYAligned` | `v: Vec -> bool` |
-| `.IsZAligned` | `bool` |
+| `_.IsZAligned` | `bool` |
 | `Vec.isZAligned` | `v: Vec -> bool` |
-| `.IsZero` | `bool` |
+| `_.IsZero` | `bool` |
 | `Vec.isZero` | `v: Vec -> bool` |
-| `.Length` | `float` |
+| `_.Length` | `float` |
 | `Vec.length` | `v: Vec -> float` |
-| `.LengthInXY` | `float` |
+| `_.LengthInXY` | `float` |
 | `Vec.lengthInXY` | `v: Vec -> float` |
-| `.LengthInXYSq` | `float` |
+| `_.LengthInXYSq` | `float` |
 | `Vec.lengthInXYSq` | `v: Vec -> float` |
-| `.LengthSq` | `float` |
+| `_.LengthSq` | `float` |
 | `Vec.lengthSq` | `v: Vec -> float` |
-| `.MatchesOrientation` | `other: Vec -> bool` |
-| `.MatchesOrientation` | `other: UnitVec -> bool` |
+| `_.MatchesOrientation` | `other: Vec -> bool` |
+| `_.MatchesOrientation` | `other: UnitVec -> bool` |
 | `Vec.matchesOrientation` | `v: Vec -> other: Vec -> bool` |
-| `.PerpendicularInXY` | `Vec` |
+| `_.PerpendicularInXY` | `Vec` |
 | `Vec.perpendicularInXY` | `v: Vec -> Vec` |
-| `.Rotate` | `q: Quaternion -> Vec` |
+| `_.Rotate` | `q: Quaternion -> Vec` |
 | `Vec.rotate` | `q: Quaternion -> vec: Vec -> Vec` |
-| `.Rotate2Dby90CCW` | `Vec` |
+| `_.Rotate2Dby90CCW` | `Vec` |
 | `Vec.rotate2Dby90CCW` | `v: Vec -> Vec` |
-| `.Rotate2Dby90CW` | `Vec` |
+| `_.Rotate2Dby90CW` | `Vec` |
 | `Vec.rotate2Dby90CW` | `v: Vec -> Vec` |
-| `.RotateByQuarterCircle` | `numberOfQuarters: int -> Vec` |
+| `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Vec` |
 | `Vec.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Vec -> Vec` |
-| `.ToString` | `unit -> string` |
-| `.Transform` | `m: Matrix -> Vec` |
+| `_.ToString` | `unit -> string` |
+| `_.Transform` | `m: Matrix -> Vec` |
 | `Vec.transform` | `m: Matrix -> v: Vec -> Vec` |
-| `.TransformRigid` | `m: RigidMatrix -> Vec` |
+| `_.TransformRigid` | `m: RigidMatrix -> Vec` |
 | `Vec.transformRigid` | `m: RigidMatrix -> v: Vec -> Vec` |
-| `.Unitized` | `UnitVec` |
-| `.WithLength` | `desiredLength: float -> Vec` |
+| `_.Unitized` | `UnitVec` |
+| `_.WithLength` | `desiredLength: float -> Vec` |
 | `Vec.withLength` | `desiredLength: float -> v: Vec -> Vec` |
-| `.WithX` | `x: float -> Vec` |
+| `_.WithX` | `x: float -> Vec` |
 | `Vec.withX` | `x: float -> v: Vec -> Vec` |
-| `.WithY` | `y: float -> Vec` |
+| `_.WithY` | `y: float -> Vec` |
 | `Vec.withY` | `y: float -> v: Vec -> Vec` |
-| `.WithZ` | `z: float -> Vec` |
+| `_.WithZ` | `z: float -> Vec` |
 | `Vec.withZ` | `z: float -> v: Vec -> Vec` |
 | **Other static members** | |
 | `Vec.add` | `a: Vec -> b: Vec -> Vec` |
@@ -224,89 +224,89 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | UnitVec | Signature |
 |:--|:--|
-| `.X` | `float` |
-| `.Y` | `float` |
-| `.Z` | `float` |
-| `.AngleDiamondInXYTo` | `b: UnitVec -> float` |
-| `.AsFSharpCode` | `string` |
-| `.AsPnt` | `Pnt` |
+| `_.X` | `float` |
+| `_.Y` | `float` |
+| `_.Z` | `float` |
+| `_.AngleDiamondInXYTo` | `b: UnitVec -> float` |
+| `_.AsFSharpCode` | `string` |
+| `_.AsPnt` | `Pnt` |
 | `UnitVec.asPnt` | `v: UnitVec -> Pnt` |
-| `.AsPt` | `Pt` |
+| `_.AsPt` | `Pt` |
 | `UnitVec.asPt` | `v: UnitVec -> Pt` |
-| `.AsString` | `string` |
-| `.AsUnitVc` | `UnitVc` |
+| `_.AsString` | `string` |
+| `_.AsUnitVc` | `UnitVc` |
 | `UnitVec.asUnitVc` | `v: UnitVec -> UnitVc` |
-| `.AsVc` | `Vc` |
+| `_.AsVc` | `Vc` |
 | `UnitVec.asVc` | `v: UnitVec -> Vc` |
-| `.AsVec` | `Vec` |
+| `_.AsVec` | `Vec` |
 | `UnitVec.asVec` | `v: UnitVec -> Vec` |
-| `.Cross` | `b: UnitVec -> Vec` |
-| `.Cross` | `b: Vec -> Vec` |
+| `_.Cross` | `b: UnitVec -> Vec` |
+| `_.Cross` | `b: Vec -> Vec` |
 | `UnitVec.cross` | `a: UnitVec * b: UnitVec -> Vec` |
 | `UnitVec.cross` | `a: UnitVec * b: Vec -> Vec` |
 | `UnitVec.cross` | `a: Vec * b: UnitVec -> Vec` |
-| `.Direction180InXY` | `float` |
+| `_.Direction180InXY` | `float` |
 | `UnitVec.direction180InXY` | `v: UnitVec -> float` |
-| `.Direction2PiInXY` | `float` |
+| `_.Direction2PiInXY` | `float` |
 | `UnitVec.direction2PiInXY` | `v: UnitVec -> float` |
-| `.Direction360InXY` | `float` |
+| `_.Direction360InXY` | `float` |
 | `UnitVec.direction360InXY` | `v: UnitVec -> float` |
-| `.DirectionDiamondInXY` | `float` |
+| `_.DirectionDiamondInXY` | `float` |
 | `UnitVec.directionDiamondInXY` | `v: UnitVec -> float` |
-| `.DirectionPiInXY` | `float` |
+| `_.DirectionPiInXY` | `float` |
 | `UnitVec.directionPiInXY` | `v: UnitVec -> float` |
-| `.Dot` | `b: UnitVec -> float` |
-| `.Dot` | `b: Vec -> float` |
+| `_.Dot` | `b: UnitVec -> float` |
+| `_.Dot` | `b: Vec -> float` |
 | `UnitVec.dot` | `a: UnitVec -> b: UnitVec -> float` |
-| `.DotCosine` | `b: UnitVec -> float<cosine>` |
+| `_.DotCosine` | `b: UnitVec -> float<cosine>` |
 | `UnitVec.dotCosine` | `a: UnitVec -> b: UnitVec -> float<cosine>` |
-| `.IsHorizontal` | `bool` |
+| `_.IsHorizontal` | `bool` |
 | `UnitVec.isHorizontal` | `v: UnitVec -> bool` |
-| `.IsOppositeOrientation` | `other: UnitVec -> bool` |
-| `.IsOppositeOrientation` | `other: Vec -> bool` |
+| `_.IsOppositeOrientation` | `other: UnitVec -> bool` |
+| `_.IsOppositeOrientation` | `other: Vec -> bool` |
 | `UnitVec.isOppositeOrientation` | `other: UnitVec -> v: UnitVec -> bool` |
-| `.IsParallelAndOrientedTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
-| `.IsParallelAndOrientedTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
 | `UnitVec.areParallelAndOriented` | `minCosine: float<cosine> -> a: UnitVec -> b: UnitVec -> bool` |
-| `.IsParallelTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
-| `.IsParallelTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelTo` | `other: UnitVec * ?minCosine: float<cosine> -> bool` |
+| `_.IsParallelTo` | `other: Vec * ?minCosine: float<cosine> -> bool` |
 | `UnitVec.areParallel` | `minCosine: float<cosine> -> a: UnitVec -> b: UnitVec -> bool` |
-| `.IsPerpendicularTo` | `other: UnitVec * ?maxCosine: float<cosine> -> bool` |
-| `.IsPerpendicularTo` | `other: Vec * ?maxCosine: float<cosine> -> bool` |
+| `_.IsPerpendicularTo` | `other: UnitVec * ?maxCosine: float<cosine> -> bool` |
+| `_.IsPerpendicularTo` | `other: Vec * ?maxCosine: float<cosine> -> bool` |
 | `UnitVec.arePerpendicular` | `maxCosine: float<cosine> -> a: UnitVec -> b: UnitVec -> bool` |
-| `.IsVertical` | `bool` |
+| `_.IsVertical` | `bool` |
 | `UnitVec.isVertical` | `v: UnitVec -> bool` |
-| `.IsXAligned` | `bool` |
+| `_.IsXAligned` | `bool` |
 | `UnitVec.isXAligned` | `v: UnitVec -> bool` |
-| `.IsYAligned` | `bool` |
+| `_.IsYAligned` | `bool` |
 | `UnitVec.isYAligned` | `v: UnitVec -> bool` |
-| `.IsZAligned` | `bool` |
+| `_.IsZAligned` | `bool` |
 | `UnitVec.isZAligned` | `v: UnitVec -> bool` |
-| `.LengthInXY` | `float` |
+| `_.LengthInXY` | `float` |
 | `UnitVec.lengthInXY` | `v: UnitVec -> float` |
-| `.LengthInXYSq` | `float` |
+| `_.LengthInXYSq` | `float` |
 | `UnitVec.lengthInXYSq` | `v: UnitVec -> float` |
-| `.MatchesOrientation` | `other: UnitVec -> bool` |
-| `.MatchesOrientation` | `other: Vec -> bool` |
+| `_.MatchesOrientation` | `other: UnitVec -> bool` |
+| `_.MatchesOrientation` | `other: Vec -> bool` |
 | `UnitVec.matchesOrientation` | `other: UnitVec -> v: UnitVec -> bool` |
-| `.PerpendicularInXY` | `Vec` |
+| `_.PerpendicularInXY` | `Vec` |
 | `UnitVec.perpendicularInXY` | `v: UnitVec -> Vec` |
-| `.Rotate` | `q: Quaternion -> UnitVec` |
+| `_.Rotate` | `q: Quaternion -> UnitVec` |
 | `UnitVec.rotate` | `q: Quaternion -> uVec: UnitVec -> UnitVec` |
-| `.Rotate2Dby90CCW` | `UnitVec` |
+| `_.Rotate2Dby90CCW` | `UnitVec` |
 | `UnitVec.rotate2Dby90CCW` | `v: UnitVec -> UnitVec` |
-| `.Rotate2Dby90CW` | `UnitVec` |
+| `_.Rotate2Dby90CW` | `UnitVec` |
 | `UnitVec.rotate2Dby90CW` | `v: UnitVec -> UnitVec` |
-| `.RotateByQuarterCircle` | `numberOfQuarters: int -> UnitVec` |
+| `_.RotateByQuarterCircle` | `numberOfQuarters: int -> UnitVec` |
 | `UnitVec.rotateByQuarterCircle` | `numberOfQuarters: int -> v: UnitVec -> UnitVec` |
-| `.ToString` | `unit -> string` |
-| `.TransformRigid` | `m: RigidMatrix -> UnitVec` |
+| `_.ToString` | `unit -> string` |
+| `_.TransformRigid` | `m: RigidMatrix -> UnitVec` |
 | `UnitVec.transformRigid` | `m: RigidMatrix -> v: UnitVec -> UnitVec` |
-| `.WithX` | `x: float -> Vec` |
+| `_.WithX` | `x: float -> Vec` |
 | `UnitVec.withX` | `x: float -> v: UnitVec -> Vec` |
-| `.WithY` | `y: float -> Vec` |
+| `_.WithY` | `y: float -> Vec` |
 | `UnitVec.withY` | `y: float -> v: UnitVec -> Vec` |
-| `.WithZ` | `z: float -> Vec` |
+| `_.WithZ` | `z: float -> Vec` |
 | `UnitVec.withZ` | `z: float -> v: UnitVec -> Vec` |
 | **Other static members** | |
 | `UnitVec.add` | `a: UnitVec -> b: UnitVec -> Vec` |
@@ -381,79 +381,79 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | Pnt | Signature |
 |:--|:--|
 | `new` | `x: float * y: float * z: float -> Pnt` |
-| `.X` | `float` |
-| `.Y` | `float` |
-| `.Z` | `float` |
-| `.AsFSharpCode` | `string` |
-| `.AsPt` | `Pt` |
+| `_.X` | `float` |
+| `_.Y` | `float` |
+| `_.Z` | `float` |
+| `_.AsFSharpCode` | `string` |
+| `_.AsPt` | `Pt` |
 | `Pnt.asPt` | `pnt: Pnt -> Pt` |
-| `.AsString` | `string` |
-| `.AsVc` | `Vc` |
+| `_.AsString` | `string` |
+| `_.AsVc` | `Vc` |
 | `Pnt.asVc` | `pnt: Pnt -> Vc` |
-| `.AsVec` | `Vec` |
+| `_.AsVec` | `Vec` |
 | `Pnt.asVec` | `pnt: Pnt -> Vec` |
-| `.ClosestPointOnLine` | `ln: Line3D -> Pnt` |
+| `_.ClosestPointOnLine` | `ln: Line3D -> Pnt` |
 | `Pnt.closestPointOnLine` | `ln: Line3D -> testPnt: Pnt -> Pnt` |
-| `.Direction2PiInXYTo` | `o: Pnt -> float` |
+| `_.Direction2PiInXYTo` | `o: Pnt -> float` |
 | `Pnt.direction2PiInXYFromTo` | `fromPnt: Pnt -> toPnt: Pnt -> float` |
-| `.Direction360InXYTo` | `o: Pnt -> float` |
+| `_.Direction360InXYTo` | `o: Pnt -> float` |
 | `Pnt.direction360InXYFromTo` | `fromPnt: Pnt -> toPnt: Pnt -> float` |
-| `.DirectionDiamondInXYTo` | `o: Pnt -> float` |
+| `_.DirectionDiamondInXYTo` | `o: Pnt -> float` |
 | `Pnt.directionDiamondInXYFromTo` | `fromPnt: Pnt -> toPnt: Pnt -> float` |
-| `.DistanceFromOrigin` | `float` |
+| `_.DistanceFromOrigin` | `float` |
 | `Pnt.distanceFromOrigin` | `pnt: Pnt -> float` |
-| `.DistanceFromOriginSq` | `float` |
+| `_.DistanceFromOriginSq` | `float` |
 | `Pnt.distanceFromOriginSq` | `pnt: Pnt -> float` |
-| `.DistanceInXYFromOrigin` | `float` |
+| `_.DistanceInXYFromOrigin` | `float` |
 | `Pnt.distanceInXYFromOrigin` | `pnt: Pnt -> float` |
-| `.DistanceInXYFromOriginSq` | `float` |
+| `_.DistanceInXYFromOriginSq` | `float` |
 | `Pnt.distanceInXYFromOriginSq` | `pnt: Pnt -> float` |
-| `.DistanceTo` | `b: Pnt -> float` |
+| `_.DistanceTo` | `b: Pnt -> float` |
 | `Pnt.distance` | `a: Pnt -> b: Pnt -> float` |
-| `.DistanceToLine` | `ln: Line3D -> float` |
+| `_.DistanceToLine` | `ln: Line3D -> float` |
 | `Pnt.distanceToLine` | `ln: Line3D -> testPnt: Pnt -> float` |
-| `.DistanceToLineSq` | `ln: Line3D -> float` |
+| `_.DistanceToLineSq` | `ln: Line3D -> float` |
 | `Pnt.distanceToLineSq` | `ln: Line3D -> testPnt: Pnt -> float` |
-| `.DistanceToSq` | `b: Pnt -> float` |
+| `_.DistanceToSq` | `b: Pnt -> float` |
 | `Pnt.distanceSq` | `a: Pnt -> b: Pnt -> float` |
-| `.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
 | `Pnt.distanceToXYZ` | `x: float -> y: float -> z: float -> p: Pnt -> float` |
-| `.DistanceToXYZSq` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZSq` | `x: float * y: float * z: float -> float` |
 | `Pnt.distanceToXYZSq` | `x: float -> y: float -> z: float -> p: Pnt -> float` |
-| `.IsAlmostOrigin` | `tol: float -> bool` |
+| `_.IsAlmostOrigin` | `tol: float -> bool` |
 | `Pnt.isAlmostOrigin` | `tol: float -> pnt: Pnt -> bool` |
-| `.IsInvalid` | `bool` |
+| `_.IsInvalid` | `bool` |
 | `Pnt.isInvalid` | `pnt: Pnt -> bool` |
-| `.IsNotOrigin` | `bool` |
+| `_.IsNotOrigin` | `bool` |
 | `Pnt.isNotOrigin` | `pnt: Pnt -> bool` |
-| `.IsOrigin` | `bool` |
+| `_.IsOrigin` | `bool` |
 | `Pnt.isOrigin` | `pnt: Pnt -> bool` |
-| `.IsValid` | `bool` |
+| `_.IsValid` | `bool` |
 | `Pnt.isValid` | `pnt: Pnt -> bool` |
-| `.Rotate` | `q: Quaternion -> Pnt` |
+| `_.Rotate` | `q: Quaternion -> Pnt` |
 | `Pnt.rotate` | `q: Quaternion -> pnt: Pnt -> Pnt` |
-| `.Rotate2Dby90CCW` | `Pnt` |
+| `_.Rotate2Dby90CCW` | `Pnt` |
 | `Pnt.rotate2Dby90CCW` | `pnt: Pnt -> Pnt` |
-| `.Rotate2Dby90CW` | `Pnt` |
+| `_.Rotate2Dby90CW` | `Pnt` |
 | `Pnt.rotate2Dby90CW` | `pnt: Pnt -> Pnt` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> Pnt` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Pnt` |
 | `Pnt.rotateAround` | `cen: Pnt -> q: Quaternion -> pnt: Pnt -> Pnt` |
-| `.RotateByQuarterCircle` | `numberOfQuarters: int -> Pnt` |
+| `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Pnt` |
 | `Pnt.rotateByQuarterCircle` | `numberOfQuarters: int -> pnt: Pnt -> Pnt` |
-| `.ToString` | `unit -> string` |
-| `.Transform` | `m: Matrix -> Pnt` |
+| `_.ToString` | `unit -> string` |
+| `_.Transform` | `m: Matrix -> Pnt` |
 | `Pnt.transform` | `m: Matrix -> p: Pnt -> Pnt` |
-| `.TransformRigid` | `m: RigidMatrix -> Pnt` |
+| `_.TransformRigid` | `m: RigidMatrix -> Pnt` |
 | `Pnt.transformRigid` | `m: RigidMatrix -> p: Pnt -> Pnt` |
-| `.TransformRigidRotateOnly` | `m: RigidMatrix -> Pnt` |
+| `_.TransformRigidRotateOnly` | `m: RigidMatrix -> Pnt` |
 | `Pnt.transformRigidRotateOnly` | `m: RigidMatrix -> p: Pnt -> Pnt` |
-| `.WithDistanceFromOrigin` | `l: float -> Pnt` |
+| `_.WithDistanceFromOrigin` | `l: float -> Pnt` |
 | `Pnt.withDistanceFromOrigin` | `l: float -> pnt: Pnt -> Pnt` |
-| `.WithX` | `x: float -> Pnt` |
+| `_.WithX` | `x: float -> Pnt` |
 | `Pnt.withX` | `x: float -> pnt: Pnt -> Pnt` |
-| `.WithY` | `y: float -> Pnt` |
+| `_.WithY` | `y: float -> Pnt` |
 | `Pnt.withY` | `y: float -> pnt: Pnt -> Pnt` |
-| `.WithZ` | `z: float -> Pnt` |
+| `_.WithZ` | `z: float -> Pnt` |
 | `Pnt.withZ` | `z: float -> pnt: Pnt -> Pnt` |
 | **Other static members** | |
 | `Pnt.add` | `a: Pnt -> b: Pnt -> Pnt` |
@@ -523,39 +523,39 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | Quaternion | Signature |
 |:--|:--|
-| `.X` | `float` |
-| `.Y` | `float` |
-| `.Z` | `float` |
-| `.W` | `float` |
-| `.AngleInDegrees` | `float` |
+| `_.X` | `float` |
+| `_.Y` | `float` |
+| `_.Z` | `float` |
+| `_.W` | `float` |
+| `_.AngleInDegrees` | `float` |
 | `Quaternion.angleInDegrees` | `q: Quaternion -> float` |
-| `.AngleInRadians` | `float` |
+| `_.AngleInRadians` | `float` |
 | `Quaternion.angleInRadians` | `q: Quaternion -> float` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `Quaternion.asFSharpCode` | `q: Quaternion -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `Quaternion.asString` | `q: Quaternion -> string` |
-| `.Axis` | `Vec` |
+| `_.Axis` | `Vec` |
 | `Quaternion.axis` | `q: Quaternion -> Vec` |
-| `.Conjugate` | `Quaternion` |
+| `_.Conjugate` | `Quaternion` |
 | `Quaternion.conjugate` | `q: Quaternion -> Quaternion` |
-| `.Half` | `Quaternion` |
+| `_.Half` | `Quaternion` |
 | `Quaternion.half` | `rotation: Quaternion -> Quaternion` |
-| `.Inverse` | `Quaternion` |
+| `_.Inverse` | `Quaternion` |
 | `Quaternion.inverse` | `q: Quaternion -> Quaternion` |
-| `.Normalize` | `unit -> Quaternion` |
+| `_.Normalize` | `unit -> Quaternion` |
 | `Quaternion.normalize` | `q: Quaternion -> Quaternion` |
-| `.ScaleAngle` | `factor: float -> Quaternion` |
+| `_.ScaleAngle` | `factor: float -> Quaternion` |
 | `Quaternion.scaleAngle` | `factor: float -> rotation: Quaternion -> Quaternion` |
-| `.Slerp` | `finish: Quaternion * factor: float -> Quaternion` |
+| `_.Slerp` | `finish: Quaternion * factor: float -> Quaternion` |
 | `Quaternion.slerp` | `start: Quaternion -> finish: Quaternion -> factor: float -> Quaternion` |
-| `.SlerpEncoded` | `finish: Quaternion * factor: float -> Quaternion` |
+| `_.SlerpEncoded` | `finish: Quaternion * factor: float -> Quaternion` |
 | `Quaternion.slerpEncoded` | `start: Quaternion -> finish: Quaternion -> factor: float -> Quaternion` |
-| `.Then` | `other: Quaternion -> Quaternion` |
-| `.ToString` | `unit -> string` |
-| `.WithAngleInDegrees` | `angleInDegrees: float -> Quaternion` |
+| `_.Then` | `other: Quaternion -> Quaternion` |
+| `_.ToString` | `unit -> string` |
+| `_.WithAngleInDegrees` | `angleInDegrees: float -> Quaternion` |
 | `Quaternion.withAngleInDegrees` | `angleInDegrees: float -> q: Quaternion -> Quaternion` |
-| `.WithAngleInRadians` | `angleInRadians: float -> Quaternion` |
+| `_.WithAngleInRadians` | `angleInRadians: float -> Quaternion` |
 | `Quaternion.withAngleInRadians` | `angleInRadians: float -> q: Quaternion -> Quaternion` |
 | **Other static members** | |
 | `Quaternion.andThen` | `next: Quaternion -> q: Quaternion -> Quaternion` |
@@ -596,74 +596,74 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | PPlane | Signature |
 |:--|:--|
-| `.OriginX` | `float` |
-| `.OriginY` | `float` |
-| `.OriginZ` | `float` |
-| `.XAxisX` | `float` |
-| `.XAxisY` | `float` |
-| `.XAxisZ` | `float` |
-| `.YAxisX` | `float` |
-| `.YAxisY` | `float` |
-| `.YAxisZ` | `float` |
-| `.ZAxisX` | `float` |
-| `.ZAxisY` | `float` |
-| `.ZAxisZ` | `float` |
-| `.Angle90ToLine` | `ln: Line3D -> float` |
+| `_.OriginX` | `float` |
+| `_.OriginY` | `float` |
+| `_.OriginZ` | `float` |
+| `_.XAxisX` | `float` |
+| `_.XAxisY` | `float` |
+| `_.XAxisZ` | `float` |
+| `_.YAxisX` | `float` |
+| `_.YAxisY` | `float` |
+| `_.YAxisZ` | `float` |
+| `_.ZAxisX` | `float` |
+| `_.ZAxisY` | `float` |
+| `_.ZAxisZ` | `float` |
+| `_.Angle90ToLine` | `ln: Line3D -> float` |
 | `PPlane.angle90ToLine` | `ln: Line3D -> pl: PPlane -> float` |
-| `.Angle90ToPlane` | `pl: PPlane -> float` |
+| `_.Angle90ToPlane` | `pl: PPlane -> float` |
 | `PPlane.angle90ToPlane` | `other: PPlane -> pl: PPlane -> float` |
-| `.Angle90ToVec` | `v: Vec -> float` |
-| `.Angle90ToVec` | `v: UnitVec -> float` |
+| `_.Angle90ToVec` | `v: Vec -> float` |
+| `_.Angle90ToVec` | `v: UnitVec -> float` |
 | `PPlane.angle90ToVec` | `v: Vec -> pl: PPlane -> float` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `PPlane.asFSharpCode` | `pl: PPlane -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `PPlane.asString` | `pl: PPlane -> string` |
-| `.ClosestParameters` | `p: Pnt -> float * float` |
+| `_.ClosestParameters` | `p: Pnt -> float * float` |
 | `PPlane.closestParameters` | `p: Pnt -> pl: PPlane -> float * float` |
-| `.ClosestPoint` | `pnt: Pnt -> Pnt` |
+| `_.ClosestPoint` | `pnt: Pnt -> Pnt` |
 | `PPlane.closestPoint` | `pnt: Pnt -> pl: PPlane -> Pnt` |
-| `.DistanceToPnt` | `pnt: Pnt -> float` |
+| `_.DistanceToPnt` | `pnt: Pnt -> float` |
 | `PPlane.distanceToPnt` | `pnt: Pnt -> pl: PPlane -> float` |
-| `.DistanceToPntSigned` | `pnt: Pnt -> float` |
+| `_.DistanceToPntSigned` | `pnt: Pnt -> float` |
 | `PPlane.distanceToPntSigned` | `pnt: Pnt -> pl: PPlane -> float` |
-| `.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
 | `PPlane.distanceToXYZ` | `x: float -> y: float -> z: float -> pl: PPlane -> float` |
-| `.DistanceToXYZSigned` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZSigned` | `x: float * y: float * z: float -> float` |
 | `PPlane.distanceToXYZSigned` | `x: float -> y: float -> z: float -> pl: PPlane -> float` |
-| `.EvaluateAt` | `px: float * py: float -> Pnt` |
+| `_.EvaluateAt` | `px: float * py: float -> Pnt` |
 | `PPlane.evaluateAt` | `px: float -> py: float -> pl: PPlane -> Pnt` |
-| `.EvaluateAtXYZ` | `px: float * py: float * pz: float -> Pnt` |
+| `_.EvaluateAtXYZ` | `px: float * py: float * pz: float -> Pnt` |
 | `PPlane.evaluateAtXYZ` | `px: float -> py: float -> pz: float -> pl: PPlane -> Pnt` |
-| `.IsCoincidentTo` | `other: PPlane * ?distanceTolerance: float * ?minCosine: float<cosine> -> bool` |
+| `_.IsCoincidentTo` | `other: PPlane * ?distanceTolerance: float * ?minCosine: float<cosine> -> bool` |
 | `PPlane.areCoincident` | `distanceTolerance: float -> minCosine: float<cosine> -> a: PPlane -> b: PPlane -> bool` |
-| `.Move` | `v: Vec -> PPlane` |
+| `_.Move` | `v: Vec -> PPlane` |
 | `PPlane.move` | `translation: Vec -> pl: PPlane -> PPlane` |
-| `.MoveX` | `distance: float -> PPlane` |
+| `_.MoveX` | `distance: float -> PPlane` |
 | `PPlane.moveX` | `x: float -> pl: PPlane -> PPlane` |
-| `.MoveY` | `distance: float -> PPlane` |
+| `_.MoveY` | `distance: float -> PPlane` |
 | `PPlane.moveY` | `y: float -> pl: PPlane -> PPlane` |
-| `.MoveZ` | `distance: float -> PPlane` |
+| `_.MoveZ` | `distance: float -> PPlane` |
 | `PPlane.moveZ` | `z: float -> pl: PPlane -> PPlane` |
-| `.Origin` | `Pnt` |
-| `.PlaneAtClosestPnt` | `pnt: Pnt -> PPlane` |
+| `_.Origin` | `Pnt` |
+| `_.PlaneAtClosestPnt` | `pnt: Pnt -> PPlane` |
 | `PPlane.planeAtClosestPnt` | `pnt: Pnt -> pl: PPlane -> PPlane` |
-| `.PointParameters` | `pnt: Pnt -> float * float * float` |
+| `_.PointParameters` | `pnt: Pnt -> float * float * float` |
 | `PPlane.pointParameters` | `pnt: Pnt -> pl: PPlane -> float * float * float` |
-| `.Rotate` | `q: Quaternion -> PPlane` |
+| `_.Rotate` | `q: Quaternion -> PPlane` |
 | `PPlane.rotate` | `q: Quaternion -> pl: PPlane -> PPlane` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> PPlane` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> PPlane` |
 | `PPlane.rotateAround` | `cen: Pnt -> q: Quaternion -> pl: PPlane -> PPlane` |
-| `.Scale` | `factor: float -> PPlane` |
+| `_.Scale` | `factor: float -> PPlane` |
 | `PPlane.scale` | `factor: float -> pl: PPlane -> PPlane` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> PPlane` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> PPlane` |
 | `PPlane.scaleOn` | `cen: Pnt -> factor: float -> pl: PPlane -> PPlane` |
-| `.ToString` | `unit -> string` |
-| `.TransformRigid` | `m: RigidMatrix -> PPlane` |
+| `_.ToString` | `unit -> string` |
+| `_.TransformRigid` | `m: RigidMatrix -> PPlane` |
 | `PPlane.transformRigid` | `m: RigidMatrix -> pl: PPlane -> PPlane` |
-| `.XAxis` | `UnitVec` |
-| `.YAxis` | `UnitVec` |
-| `.ZAxis` | `UnitVec` |
+| `_.XAxis` | `UnitVec` |
+| `_.YAxis` | `UnitVec` |
+| `_.ZAxis` | `UnitVec` |
 | **Other static members** | |
 | `PPlane.angle90ToUnitVec` | `v: UnitVec -> pl: PPlane -> float` |
 | `PPlane.create` | `xAxis: UnitVec -> yAxis: UnitVec -> zAxis: UnitVec -> origin: Pnt -> PPlane` |
@@ -719,67 +719,67 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | Matrix | Signature |
 |:--|:--|
 | `new` | `m11: float * m21: float * m31: float * x41: float * m12: float * m22: float * m32: float * y42: float * m13: float * m23: float * m33: float * z43: float * m14: float * m24: float * m34: float * m44: float -> Matrix` |
-| `.M11` | `float` |
-| `.M21` | `float` |
-| `.M31` | `float` |
-| `.X41` | `float` |
-| `.M12` | `float` |
-| `.M22` | `float` |
-| `.M32` | `float` |
-| `.Y42` | `float` |
-| `.M13` | `float` |
-| `.M23` | `float` |
-| `.M33` | `float` |
-| `.Z43` | `float` |
-| `.M14` | `float` |
-| `.M24` | `float` |
-| `.M34` | `float` |
-| `.M44` | `float` |
-| `.AsFSharpCode` | `string` |
+| `_.M11` | `float` |
+| `_.M21` | `float` |
+| `_.M31` | `float` |
+| `_.X41` | `float` |
+| `_.M12` | `float` |
+| `_.M22` | `float` |
+| `_.M32` | `float` |
+| `_.Y42` | `float` |
+| `_.M13` | `float` |
+| `_.M23` | `float` |
+| `_.M33` | `float` |
+| `_.Z43` | `float` |
+| `_.M14` | `float` |
+| `_.M24` | `float` |
+| `_.M34` | `float` |
+| `_.M44` | `float` |
+| `_.AsFSharpCode` | `string` |
 | `Matrix.asFSharpCode` | `m: Matrix -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `Matrix.asString` | `m: Matrix -> string` |
-| `.ColumnVector1` | `Vec` |
+| `_.ColumnVector1` | `Vec` |
 | `Matrix.columnVector1` | `m: Matrix -> Vec` |
-| `.ColumnVector2` | `Vec` |
+| `_.ColumnVector2` | `Vec` |
 | `Matrix.columnVector2` | `m: Matrix -> Vec` |
-| `.ColumnVector3` | `Vec` |
+| `_.ColumnVector3` | `Vec` |
 | `Matrix.columnVector3` | `m: Matrix -> Vec` |
-| `.Decompose` | `unit -> MatrixDecomposition` |
+| `_.Decompose` | `unit -> MatrixDecomposition` |
 | `Matrix.decompose` | `m: Matrix -> MatrixDecomposition` |
-| `.Determinant` | `float` |
+| `_.Determinant` | `float` |
 | `Matrix.determinant` | `m: Matrix -> float` |
-| `.Interpolate` | `finish: Matrix * factor: float -> Matrix` |
+| `_.Interpolate` | `finish: Matrix * factor: float -> Matrix` |
 | `Matrix.interpolate` | `start: Matrix -> finish: Matrix -> factor: float -> Matrix` |
-| `.Inverse` | `Matrix` |
+| `_.Inverse` | `Matrix` |
 | `Matrix.inverse` | `m: Matrix -> Matrix` |
-| `.IsAffine` | `bool` |
+| `_.IsAffine` | `bool` |
 | `Matrix.isAffine` | `m: Matrix -> bool` |
-| `.IsIdentity` | `bool` |
+| `_.IsIdentity` | `bool` |
 | `Matrix.isIdentity` | `m: Matrix -> bool` |
-| `.IsMirroring` | `bool` |
+| `_.IsMirroring` | `bool` |
 | `Matrix.isMirroring` | `m: Matrix -> bool` |
-| `.IsOnlyTranslating` | `bool` |
+| `_.IsOnlyTranslating` | `bool` |
 | `Matrix.isOnlyTranslating` | `m: Matrix -> bool` |
-| `.IsOrthogonal` | `bool` |
+| `_.IsOrthogonal` | `bool` |
 | `Matrix.isOrthogonal` | `m: Matrix -> bool` |
-| `.IsProjecting` | `bool` |
+| `_.IsProjecting` | `bool` |
 | `Matrix.isProjecting` | `m: Matrix -> bool` |
-| `.IsReflecting` | `bool` |
+| `_.IsReflecting` | `bool` |
 | `Matrix.isReflecting` | `m: Matrix -> bool` |
-| `.IsScaling` | `bool` |
+| `_.IsScaling` | `bool` |
 | `Matrix.isScaling` | `m: Matrix -> bool` |
-| `.IsTranslating` | `bool` |
+| `_.IsTranslating` | `bool` |
 | `Matrix.isTranslating` | `m: Matrix -> bool` |
-| `.Then` | `other: Matrix -> Matrix` |
-| `.ToArrayByColumns` | `float array` |
+| `_.Then` | `other: Matrix -> Matrix` |
+| `_.ToArrayByColumns` | `float array` |
 | `Matrix.toArrayByColumns` | `m: Matrix -> float array` |
-| `.ToArrayByRows` | `float array` |
+| `_.ToArrayByRows` | `float array` |
 | `Matrix.toArrayByRows` | `m: Matrix -> float array` |
-| `.ToString` | `unit -> string` |
-| `.Translation` | `Vec` |
+| `_.ToString` | `unit -> string` |
+| `_.Translation` | `Vec` |
 | `Matrix.translation` | `m: Matrix -> Vec` |
-| `.TryDecompose` | `unit -> MatrixDecomposition voption` |
+| `_.TryDecompose` | `unit -> MatrixDecomposition voption` |
 | `Matrix.tryDecompose` | `m: Matrix -> MatrixDecomposition voption` |
 | **Other static members** | |
 | `Matrix.addTranslation` | `v: Vec -> m: Matrix -> Matrix` |
@@ -834,44 +834,44 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | RigidMatrix | Signature |
 |:--|:--|
-| `.M11` | `float` |
-| `.M21` | `float` |
-| `.M31` | `float` |
-| `.X41` | `float` |
-| `.M12` | `float` |
-| `.M22` | `float` |
-| `.M32` | `float` |
-| `.Y42` | `float` |
-| `.M13` | `float` |
-| `.M23` | `float` |
-| `.M33` | `float` |
-| `.Z43` | `float` |
-| `.AsFSharpCode` | `string` |
+| `_.M11` | `float` |
+| `_.M21` | `float` |
+| `_.M31` | `float` |
+| `_.X41` | `float` |
+| `_.M12` | `float` |
+| `_.M22` | `float` |
+| `_.M32` | `float` |
+| `_.Y42` | `float` |
+| `_.M13` | `float` |
+| `_.M23` | `float` |
+| `_.M33` | `float` |
+| `_.Z43` | `float` |
+| `_.AsFSharpCode` | `string` |
 | `RigidMatrix.asFSharpCode` | `m: RigidMatrix -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `RigidMatrix.asString` | `m: RigidMatrix -> string` |
-| `.ColumnVector1` | `Vec` |
+| `_.ColumnVector1` | `Vec` |
 | `RigidMatrix.columnVector1` | `m: RigidMatrix -> Vec` |
-| `.ColumnVector2` | `Vec` |
+| `_.ColumnVector2` | `Vec` |
 | `RigidMatrix.columnVector2` | `m: RigidMatrix -> Vec` |
-| `.ColumnVector3` | `Vec` |
+| `_.ColumnVector3` | `Vec` |
 | `RigidMatrix.columnVector3` | `m: RigidMatrix -> Vec` |
-| `.Decompose` | `unit -> Quaternion * Vec` |
+| `_.Decompose` | `unit -> Quaternion * Vec` |
 | `RigidMatrix.decompose` | `m: RigidMatrix -> Quaternion * Vec` |
-| `.Interpolate` | `finish: RigidMatrix * factor: float -> RigidMatrix` |
+| `_.Interpolate` | `finish: RigidMatrix * factor: float -> RigidMatrix` |
 | `RigidMatrix.interpolate` | `start: RigidMatrix -> finish: RigidMatrix -> factor: float -> RigidMatrix` |
-| `.Inverse` | `RigidMatrix` |
+| `_.Inverse` | `RigidMatrix` |
 | `RigidMatrix.inverse` | `m: RigidMatrix -> RigidMatrix` |
-| `.IsIdentity` | `bool` |
+| `_.IsIdentity` | `bool` |
 | `RigidMatrix.isIdentity` | `m: RigidMatrix -> bool` |
-| `.Then` | `other: RigidMatrix -> RigidMatrix` |
-| `.ToArrayByColumns` | `float array` |
+| `_.Then` | `other: RigidMatrix -> RigidMatrix` |
+| `_.ToArrayByColumns` | `float array` |
 | `RigidMatrix.toArrayByColumns` | `m: RigidMatrix -> float array` |
-| `.ToArrayByRows` | `float array` |
+| `_.ToArrayByRows` | `float array` |
 | `RigidMatrix.toArrayByRows` | `m: RigidMatrix -> float array` |
-| `.ToMatrix` | `Matrix` |
-| `.ToString` | `unit -> string` |
-| `.Translation` | `Vec` |
+| `_.ToMatrix` | `Matrix` |
+| `_.ToString` | `unit -> string` |
+| `_.Translation` | `Vec` |
 | `RigidMatrix.translation` | `m: RigidMatrix -> Vec` |
 | **Other static members** | |
 | `RigidMatrix.addTranslation` | `v: Vec -> m: RigidMatrix -> RigidMatrix` |
@@ -923,180 +923,180 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 |:--|:--|
 | `new` | `fromPnt: Pnt * toPnt: Pnt -> Line3D` |
 | `new` | `fromX: float * fromY: float * fromZ: float * toX: float * toY: float * toZ: float -> Line3D` |
-| `.FromX` | `float` |
-| `.FromY` | `float` |
-| `.FromZ` | `float` |
-| `.ToX` | `float` |
-| `.ToY` | `float` |
-| `.ToZ` | `float` |
-| `.AsFSharpCode` | `string` |
+| `_.FromX` | `float` |
+| `_.FromY` | `float` |
+| `_.FromZ` | `float` |
+| `_.ToX` | `float` |
+| `_.ToY` | `float` |
+| `_.ToZ` | `float` |
+| `_.AsFSharpCode` | `string` |
 | `Line3D.asFSharpCode` | `ln: Line3D -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `Line3D.asString` | `ln: Line3D -> string` |
-| `.ClosestParameter` | `p: Pnt -> float` |
+| `_.ClosestParameter` | `p: Pnt -> float` |
 | `Line3D.closestParameter` | `p: Pnt -> ln: Line3D -> float` |
-| `.ClosestParameters` | `lnB: Line3D -> float * float` |
+| `_.ClosestParameters` | `lnB: Line3D -> float * float` |
 | `Line3D.closestParameters` | `lnA: Line3D -> lnB: Line3D -> float * float` |
-| `.ClosestParameterXYZ` | `x: float * y: float * z: float -> float` |
+| `_.ClosestParameterXYZ` | `x: float * y: float * z: float -> float` |
 | `Line3D.closestParameterXYZ` | `x: float -> y: float -> z: float -> ln: Line3D -> float` |
-| `.ClosestPoint` | `p: Pnt -> Pnt` |
+| `_.ClosestPoint` | `p: Pnt -> Pnt` |
 | `Line3D.closestPoint` | `p: Pnt -> ln: Line3D -> Pnt` |
-| `.ClosestPoints` | `lnB: Line3D -> Pnt * Pnt` |
+| `_.ClosestPoints` | `lnB: Line3D -> Pnt * Pnt` |
 | `Line3D.closestPoints` | `lnA: Line3D -> lnB: Line3D -> Pnt * Pnt` |
-| `.DistanceRayPoint` | `p: Pnt -> float` |
+| `_.DistanceRayPoint` | `p: Pnt -> float` |
 | `Line3D.distanceRayPoint` | `p: Pnt -> ln: Line3D -> float` |
-| `.DistanceRayPointSq` | `p: Pnt -> float` |
+| `_.DistanceRayPointSq` | `p: Pnt -> float` |
 | `Line3D.distanceRayPointSq` | `p: Pnt -> ln: Line3D -> float` |
-| `.DistanceRayXYZ` | `x: float * y: float * z: float -> float` |
+| `_.DistanceRayXYZ` | `x: float * y: float * z: float -> float` |
 | `Line3D.distanceRayXYZ` | `x: float -> y: float -> z: float -> ln: Line3D -> float` |
-| `.DistanceRayXYZSq` | `x: float * y: float * z: float -> float` |
+| `_.DistanceRayXYZSq` | `x: float * y: float * z: float -> float` |
 | `Line3D.distanceRayXYZSq` | `x: float -> y: float -> z: float -> ln: Line3D -> float` |
-| `.DistanceToPnt` | `p: Pnt -> float` |
+| `_.DistanceToPnt` | `p: Pnt -> float` |
 | `Line3D.distanceToPnt` | `p: Pnt -> ln: Line3D -> float` |
-| `.DistanceToPntSq` | `p: Pnt -> float` |
+| `_.DistanceToPntSq` | `p: Pnt -> float` |
 | `Line3D.distanceToPntSq` | `p: Pnt -> ln: Line3D -> float` |
-| `.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
 | `Line3D.distanceToXYZ` | `x: float -> y: float -> z: float -> ln: Line3D -> float` |
-| `.DistanceToXYZSq` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZSq` | `x: float * y: float * z: float -> float` |
 | `Line3D.distanceToXYZSq` | `x: float -> y: float -> z: float -> ln: Line3D -> float` |
-| `.End` | `Pnt` |
-| `.EvaluateAt` | `p: float -> Pnt` |
+| `_.End` | `Pnt` |
+| `_.EvaluateAt` | `p: float -> Pnt` |
 | `Line3D.evaluateAt` | `t: float -> ln: Line3D -> Pnt` |
-| `.Extend` | `distAtStart: float * distAtEnd: float -> Line3D` |
+| `_.Extend` | `distAtStart: float * distAtEnd: float -> Line3D` |
 | `Line3D.extend` | `distAtStart: float -> distAtEnd: float -> ln: Line3D -> Line3D` |
-| `.ExtendEnd` | `distAtEnd: float -> Line3D` |
+| `_.ExtendEnd` | `distAtEnd: float -> Line3D` |
 | `Line3D.extendEnd` | `distAtEnd: float -> ln: Line3D -> Line3D` |
-| `.ExtendEndRelative` | `relAtEnd: float -> Line3D` |
+| `_.ExtendEndRelative` | `relAtEnd: float -> Line3D` |
 | `Line3D.extendEndRelative` | `relAtEnd: float -> ln: Line3D -> Line3D` |
-| `.ExtendRelative` | `relAtStart: float * relAtEnd: float -> Line3D` |
+| `_.ExtendRelative` | `relAtStart: float * relAtEnd: float -> Line3D` |
 | `Line3D.extendRelative` | `relAtStart: float -> relAtEnd: float -> ln: Line3D -> Line3D` |
-| `.ExtendStart` | `distAtStart: float -> Line3D` |
+| `_.ExtendStart` | `distAtStart: float -> Line3D` |
 | `Line3D.extendStart` | `distAtStart: float -> ln: Line3D -> Line3D` |
-| `.ExtendStartRelative` | `relAtStart: float -> Line3D` |
+| `_.ExtendStartRelative` | `relAtStart: float -> Line3D` |
 | `Line3D.extendStartRelative` | `relAtStart: float -> ln: Line3D -> Line3D` |
-| `.From` | `Pnt` |
+| `_.From` | `Pnt` |
 | `Line3D.from` | `l: Line3D -> Pnt` |
-| `.IsCoincidentAndOpposingToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?maxDotProduct: float -> bool` |
+| `_.IsCoincidentAndOpposingToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?maxDotProduct: float -> bool` |
 | `Line3D.areCoincidentAndOpposingFast` | `squaredParallelogramAreaTolerance: float -> maxDotProduct: float -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsCoincidentAndOrientedToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?minDotProduct: float -> bool` |
+| `_.IsCoincidentAndOrientedToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?minDotProduct: float -> bool` |
 | `Line3D.areCoincidentAndOrientedFast` | `squaredParallelogramAreaTolerance: float -> minDotProduct: float -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsCoincidentTo` | `other: Line3D * ?distanceTolerance: float * ?minTangent: float<tangent> -> bool` |
+| `_.IsCoincidentTo` | `other: Line3D * ?distanceTolerance: float * ?minTangent: float<tangent> -> bool` |
 | `Line3D.areCoincident` | `distanceTolerance: float -> minTangent: float<tangent> -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsCoincidentToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float -> bool` |
+| `_.IsCoincidentToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float -> bool` |
 | `Line3D.areCoincidentFast` | `squaredParallelogramAreaTolerance: float -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsHorizontal` | `bool` |
+| `_.IsHorizontal` | `bool` |
 | `Line3D.isHorizontal` | `l: Line3D -> bool` |
-| `.IsParallelAndOpposingToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?maxDotProduct: float -> bool` |
+| `_.IsParallelAndOpposingToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?maxDotProduct: float -> bool` |
 | `Line3D.areParallelAndOpposingFast` | `squaredParallelogramAreaTolerance: float -> maxDotProduct: float -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsParallelAndOrientedTo` | `other: Line3D * ?minTangent: float<tangent> -> bool` |
-| `.IsParallelAndOrientedTo` | `other: Vec * ?minTangent: float<tangent> -> bool` |
-| `.IsParallelAndOrientedTo` | `other: UnitVec * ?minTangent: float<tangent> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: Line3D * ?minTangent: float<tangent> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: Vec * ?minTangent: float<tangent> -> bool` |
+| `_.IsParallelAndOrientedTo` | `other: UnitVec * ?minTangent: float<tangent> -> bool` |
 | `Line3D.areParallelAndOriented` | `minTangent: float<tangent> -> lnA: Line3D -> lnB: Line3D -> bool` |
 | `Line3D.isParallelAndOrientedToUnitVec` | `minTangent: float<tangent> -> other: UnitVec -> ln: Line3D -> bool` |
 | `Line3D.isParallelAndOrientedToVec` | `minTangent: float<tangent> -> other: Vec -> ln: Line3D -> bool` |
-| `.IsParallelAndOrientedToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?minDotProduct: float -> bool` |
+| `_.IsParallelAndOrientedToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float * ?minDotProduct: float -> bool` |
 | `Line3D.areParallelAndOrientedFast` | `squaredParallelogramAreaTolerance: float -> minDotProduct: float -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsParallelTo` | `other: Line3D * ?minTangent: float<tangent> -> bool` |
-| `.IsParallelTo` | `other: Vec * ?minTangent: float<tangent> -> bool` |
-| `.IsParallelTo` | `other: UnitVec * ?minTangent: float<tangent> -> bool` |
+| `_.IsParallelTo` | `other: Line3D * ?minTangent: float<tangent> -> bool` |
+| `_.IsParallelTo` | `other: Vec * ?minTangent: float<tangent> -> bool` |
+| `_.IsParallelTo` | `other: UnitVec * ?minTangent: float<tangent> -> bool` |
 | `Line3D.areParallel` | `minTangent: float<tangent> -> lnA: Line3D -> lnB: Line3D -> bool` |
 | `Line3D.isParallelToUnitVec` | `minTangent: float<tangent> -> other: UnitVec -> ln: Line3D -> bool` |
 | `Line3D.isParallelToVec` | `minTangent: float<tangent> -> other: Vec -> ln: Line3D -> bool` |
-| `.IsParallelToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float -> bool` |
+| `_.IsParallelToFast` | `other: Line3D * ?squaredParallelogramAreaTolerance: float -> bool` |
 | `Line3D.areParallelFast` | `squaredParallelogramAreaTolerance: float -> lnA: Line3D -> lnB: Line3D -> bool` |
-| `.IsPerpendicularTo` | `other: Line3D * ?maxTangent: float<tangent> -> bool` |
-| `.IsPerpendicularTo` | `other: Vec * ?maxTangent: float<tangent> -> bool` |
-| `.IsPerpendicularTo` | `other: UnitVec * ?maxTangent: float<tangent> -> bool` |
+| `_.IsPerpendicularTo` | `other: Line3D * ?maxTangent: float<tangent> -> bool` |
+| `_.IsPerpendicularTo` | `other: Vec * ?maxTangent: float<tangent> -> bool` |
+| `_.IsPerpendicularTo` | `other: UnitVec * ?maxTangent: float<tangent> -> bool` |
 | `Line3D.arePerpendicular` | `maxTangent: float<tangent> -> lnA: Line3D -> lnB: Line3D -> bool` |
 | `Line3D.isPerpendicularToUnitVec` | `maxTangent: float<tangent> -> other: UnitVec -> ln: Line3D -> bool` |
 | `Line3D.isPerpendicularToVec` | `maxTangent: float<tangent> -> other: Vec -> ln: Line3D -> bool` |
-| `.IsTiny` | `tol: float -> bool` |
+| `_.IsTiny` | `tol: float -> bool` |
 | `Line3D.isTiny` | `tol: float -> l: Line3D -> bool` |
-| `.IsTinySq` | `tol: float -> bool` |
+| `_.IsTinySq` | `tol: float -> bool` |
 | `Line3D.isTinySq` | `tol: float -> l: Line3D -> bool` |
-| `.IsVertical` | `bool` |
+| `_.IsVertical` | `bool` |
 | `Line3D.isVertical` | `l: Line3D -> bool` |
-| `.IsXAligned` | `bool` |
+| `_.IsXAligned` | `bool` |
 | `Line3D.isXAligned` | `l: Line3D -> bool` |
-| `.IsYAligned` | `bool` |
+| `_.IsYAligned` | `bool` |
 | `Line3D.isYAligned` | `l: Line3D -> bool` |
-| `.IsZAligned` | `bool` |
+| `_.IsZAligned` | `bool` |
 | `Line3D.isZAligned` | `l: Line3D -> bool` |
-| `.IsZeroLength` | `bool` |
+| `_.IsZeroLength` | `bool` |
 | `Line3D.isZeroLength` | `l: Line3D -> bool` |
-| `.Length` | `float` |
+| `_.Length` | `float` |
 | `Line3D.length` | `l: Line3D -> float` |
-| `.LengthFromParameter` | `t: float -> float` |
+| `_.LengthFromParameter` | `t: float -> float` |
 | `Line3D.lengthFromParameter` | `t: float -> ln: Line3D -> float` |
-| `.LengthSq` | `float` |
+| `_.LengthSq` | `float` |
 | `Line3D.lengthSq` | `l: Line3D -> float` |
-| `.LengthTillParameter` | `p: float -> float` |
+| `_.LengthTillParameter` | `p: float -> float` |
 | `Line3D.lengthTillParameter` | `p: float -> ln: Line3D -> float` |
-| `.MatchesOrientation` | `otherLn: Line3D -> bool` |
-| `.MatchesOrientation` | `v: Vec -> bool` |
-| `.MatchesOrientation` | `v: UnitVec -> bool` |
+| `_.MatchesOrientation` | `otherLn: Line3D -> bool` |
+| `_.MatchesOrientation` | `v: Vec -> bool` |
+| `_.MatchesOrientation` | `v: UnitVec -> bool` |
 | `Line3D.matchesOrientation` | `l: Line3D -> ln: Line3D -> bool` |
-| `.MatchesOrientation45` | `l: Line3D -> bool` |
+| `_.MatchesOrientation45` | `l: Line3D -> bool` |
 | `Line3D.matchesOrientation45` | `l: Line3D -> ln: Line3D -> bool` |
-| `.Mid` | `Pnt` |
+| `_.Mid` | `Pnt` |
 | `Line3D.mid` | `ln: Line3D -> Pnt` |
-| `.Move` | `v: Vec -> Line3D` |
+| `_.Move` | `v: Vec -> Line3D` |
 | `Line3D.move` | `v: Vec -> ln: Line3D -> Line3D` |
-| `.MoveX` | `distance: float -> Line3D` |
+| `_.MoveX` | `distance: float -> Line3D` |
 | `Line3D.moveX` | `distance: float -> ln: Line3D -> Line3D` |
-| `.MoveY` | `distance: float -> Line3D` |
+| `_.MoveY` | `distance: float -> Line3D` |
 | `Line3D.moveY` | `distance: float -> ln: Line3D -> Line3D` |
-| `.MoveZ` | `distance: float -> Line3D` |
+| `_.MoveZ` | `distance: float -> Line3D` |
 | `Line3D.moveZ` | `distance: float -> ln: Line3D -> Line3D` |
-| `.RayClosestParameter` | `p: Pnt -> float` |
+| `_.RayClosestParameter` | `p: Pnt -> float` |
 | `Line3D.rayClosestParameter` | `p: Pnt -> ln: Line3D -> float` |
-| `.RayClosestParameters` | `lnB: Line3D -> float * float` |
+| `_.RayClosestParameters` | `lnB: Line3D -> float * float` |
 | `Line3D.rayClosestParameters` | `lnA: Line3D -> lnB: Line3D -> float * float` |
-| `.RayClosestParameterXYZ` | `x: float * y: float * z: float -> float` |
+| `_.RayClosestParameterXYZ` | `x: float * y: float * z: float -> float` |
 | `Line3D.rayClosestParameterXYZ` | `x: float -> y: float -> z: float -> ln: Line3D -> float` |
-| `.RayClosestPoint` | `p: Pnt -> Pnt` |
+| `_.RayClosestPoint` | `p: Pnt -> Pnt` |
 | `Line3D.rayClosestPoint` | `p: Pnt -> ln: Line3D -> Pnt` |
-| `.RayClosestPoints` | `lnB: Line3D -> Pnt * Pnt` |
+| `_.RayClosestPoints` | `lnB: Line3D -> Pnt * Pnt` |
 | `Line3D.rayClosestPoints` | `lnA: Line3D -> lnB: Line3D -> Pnt * Pnt` |
-| `.Reversed` | `Line3D` |
+| `_.Reversed` | `Line3D` |
 | `Line3D.reversed` | `ln: Line3D -> Line3D` |
-| `.Rotate` | `q: Quaternion -> Line3D` |
+| `_.Rotate` | `q: Quaternion -> Line3D` |
 | `Line3D.rotate` | `q: Quaternion -> ln: Line3D -> Line3D` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> Line3D` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Line3D` |
 | `Line3D.rotateAround` | `cen: Pnt -> q: Quaternion -> ln: Line3D -> Line3D` |
-| `.Scale` | `factor: float -> Line3D` |
+| `_.Scale` | `factor: float -> Line3D` |
 | `Line3D.scale` | `factor: float -> ln: Line3D -> Line3D` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> Line3D` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> Line3D` |
 | `Line3D.scaleOn` | `cen: Pnt -> factor: float -> ln: Line3D -> Line3D` |
-| `.Shrink` | `distAtStart: float * distAtEnd: float -> Line3D` |
+| `_.Shrink` | `distAtStart: float * distAtEnd: float -> Line3D` |
 | `Line3D.shrink` | `distAtStart: float -> distAtEnd: float -> ln: Line3D -> Line3D` |
-| `.ShrinkEnd` | `distAtEnd: float -> Line3D` |
+| `_.ShrinkEnd` | `distAtEnd: float -> Line3D` |
 | `Line3D.shrinkEnd` | `distAtEnd: float -> ln: Line3D -> Line3D` |
-| `.ShrinkStart` | `distAtStart: float -> Line3D` |
+| `_.ShrinkStart` | `distAtStart: float -> Line3D` |
 | `Line3D.shrinkStart` | `distAtStart: float -> ln: Line3D -> Line3D` |
-| `.Start` | `Pnt` |
+| `_.Start` | `Pnt` |
 | `Line3D.start` | `l: Line3D -> Pnt` |
-| `.SubLine` | `start: float * endParameter: float -> Line3D` |
+| `_.SubLine` | `start: float * endParameter: float -> Line3D` |
 | `Line3D.subLine` | `start: float -> endParameter: float -> ln: Line3D -> Line3D` |
-| `.To` | `Pnt` |
-| `.ToString` | `unit -> string` |
-| `.Transform` | `m: Matrix -> Line3D` |
+| `_.To` | `Pnt` |
+| `_.ToString` | `unit -> string` |
+| `_.Transform` | `m: Matrix -> Line3D` |
 | `Line3D.transform` | `m: Matrix -> ln: Line3D -> Line3D` |
-| `.TransformRigid` | `m: RigidMatrix -> Line3D` |
+| `_.TransformRigid` | `m: RigidMatrix -> Line3D` |
 | `Line3D.transformRigid` | `m: RigidMatrix -> ln: Line3D -> Line3D` |
-| `.TryRayClosestParameters` | `lnB: Line3D -> (float * float) voption` |
+| `_.TryRayClosestParameters` | `lnB: Line3D -> (float * float) voption` |
 | `Line3D.tryRayClosestParameters` | `lnA: Line3D -> lnB: Line3D -> (float * float) voption` |
-| `.TryRayClosestPoints` | `lnB: Line3D -> (Pnt * Pnt) voption` |
+| `_.TryRayClosestPoints` | `lnB: Line3D -> (Pnt * Pnt) voption` |
 | `Line3D.tryRayClosestPoints` | `lnA: Line3D -> lnB: Line3D -> (Pnt * Pnt) voption` |
-| `.UnitTangent` | `UnitVec` |
+| `_.UnitTangent` | `UnitVec` |
 | `Line3D.unitTangent` | `ln: Line3D -> UnitVec` |
-| `.Vector` | `Vec` |
+| `_.Vector` | `Vec` |
 | `Line3D.vector` | `ln: Line3D -> Vec` |
-| `.VectorX` | `float` |
+| `_.VectorX` | `float` |
 | `Line3D.vectorX` | `ln: Line3D -> float` |
-| `.VectorY` | `float` |
+| `_.VectorY` | `float` |
 | `Line3D.vectorY` | `ln: Line3D -> float` |
-| `.VectorZ` | `float` |
+| `_.VectorZ` | `float` |
 | `Line3D.vectorZ` | `ln: Line3D -> float` |
 | **Other static members** | |
 | `Line3D.areNotParallel` | `lnA: Line3D -> lnB: Line3D -> bool` |
@@ -1320,31 +1320,31 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | MatrixDecomposition | Signature |
 |:--|:--|
-| `.TranslationX` | `float` |
-| `.TranslationY` | `float` |
-| `.TranslationZ` | `float` |
-| `.RotationX` | `float` |
-| `.RotationY` | `float` |
-| `.RotationZ` | `float` |
-| `.RotationW` | `float` |
-| `.ScaleX` | `float` |
-| `.ScaleY` | `float` |
-| `.ScaleZ` | `float` |
-| `.ShearYX` | `float` |
-| `.ShearZX` | `float` |
-| `.ShearZY` | `float` |
-| `.AsFSharpCode` | `string` |
+| `_.TranslationX` | `float` |
+| `_.TranslationY` | `float` |
+| `_.TranslationZ` | `float` |
+| `_.RotationX` | `float` |
+| `_.RotationY` | `float` |
+| `_.RotationZ` | `float` |
+| `_.RotationW` | `float` |
+| `_.ScaleX` | `float` |
+| `_.ScaleY` | `float` |
+| `_.ScaleZ` | `float` |
+| `_.ShearYX` | `float` |
+| `_.ShearZX` | `float` |
+| `_.ShearZY` | `float` |
+| `_.AsFSharpCode` | `string` |
 | `MatrixDecomposition.asFSharpCode` | `d: MatrixDecomposition -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `MatrixDecomposition.asString` | `d: MatrixDecomposition -> string` |
-| `.Interpolate` | `finish: MatrixDecomposition * factor: float -> MatrixDecomposition` |
+| `_.Interpolate` | `finish: MatrixDecomposition * factor: float -> MatrixDecomposition` |
 | `MatrixDecomposition.interpolate` | `start: MatrixDecomposition -> finish: MatrixDecomposition -> factor: float -> MatrixDecomposition` |
-| `.Rotation` | `Quaternion` |
-| `.Scale` | `Vec` |
-| `.ToMatrix` | `Matrix` |
+| `_.Rotation` | `Quaternion` |
+| `_.Scale` | `Vec` |
+| `_.ToMatrix` | `Matrix` |
 | `MatrixDecomposition.toMatrix` | `d: MatrixDecomposition -> Matrix` |
-| `.ToString` | `unit -> string` |
-| `.Translation` | `Vec` |
+| `_.ToString` | `unit -> string` |
+| `_.Translation` | `Vec` |
 | **Other static members** | |
 | `MatrixDecomposition.create` | `translation: Vec -> rotation: Quaternion -> scale: Vec -> shearYX: float -> shearZX: float -> shearZY: float -> MatrixDecomposition` |
 | `MatrixDecomposition.equalsExact` | `a: MatrixDecomposition -> b: MatrixDecomposition -> bool` |
@@ -1356,61 +1356,61 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | NPlane | Signature |
 |:--|:--|
 | `new` | `pnt: Pnt * n: UnitVec -> NPlane` |
-| `.OriginX` | `float` |
-| `.OriginY` | `float` |
-| `.OriginZ` | `float` |
-| `.NormalX` | `float` |
-| `.NormalY` | `float` |
-| `.NormalZ` | `float` |
-| `.Angle90ToLine` | `ln: Line3D -> float` |
+| `_.OriginX` | `float` |
+| `_.OriginY` | `float` |
+| `_.OriginZ` | `float` |
+| `_.NormalX` | `float` |
+| `_.NormalY` | `float` |
+| `_.NormalZ` | `float` |
+| `_.Angle90ToLine` | `ln: Line3D -> float` |
 | `NPlane.angle90ToLine` | `ln: Line3D -> pl: NPlane -> float` |
-| `.Angle90ToPlane` | `pl: NPlane -> float` |
+| `_.Angle90ToPlane` | `pl: NPlane -> float` |
 | `NPlane.angle90ToPlane` | `pl: NPlane -> other: NPlane -> float` |
-| `.Angle90ToVec` | `v: Vec -> float` |
-| `.Angle90ToVec` | `v: UnitVec -> float` |
+| `_.Angle90ToVec` | `v: Vec -> float` |
+| `_.Angle90ToVec` | `v: UnitVec -> float` |
 | `NPlane.angle90ToVec` | `v: Vec -> pl: NPlane -> float` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `NPlane.asFSharpCode` | `pl: NPlane -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `NPlane.asString` | `pl: NPlane -> string` |
-| `.ClosestPoint` | `pnt: Pnt -> Pnt` |
+| `_.ClosestPoint` | `pnt: Pnt -> Pnt` |
 | `NPlane.closestPoint` | `pnt: Pnt -> pl: NPlane -> Pnt` |
-| `.DistanceToPnt` | `pnt: Pnt -> float` |
+| `_.DistanceToPnt` | `pnt: Pnt -> float` |
 | `NPlane.distanceToPnt` | `pnt: Pnt -> pl: NPlane -> float` |
-| `.DistanceToPntSigned` | `pnt: Pnt -> float` |
+| `_.DistanceToPntSigned` | `pnt: Pnt -> float` |
 | `NPlane.distanceToPntSigned` | `pnt: Pnt -> pl: NPlane -> float` |
-| `.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
 | `NPlane.distanceToXYZ` | `x: float -> y: float -> z: float -> pl: NPlane -> float` |
-| `.DistanceToXYZSigned` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZSigned` | `x: float * y: float * z: float -> float` |
 | `NPlane.distanceToXYZSigned` | `x: float -> y: float -> z: float -> pl: NPlane -> float` |
-| `.Flipped` | `NPlane` |
+| `_.Flipped` | `NPlane` |
 | `NPlane.flipped` | `pl: NPlane -> NPlane` |
-| `.IsCoincidentTo` | `other: NPlane * ?distanceTolerance: float * ?minCosine: float<cosine> -> bool` |
+| `_.IsCoincidentTo` | `other: NPlane * ?distanceTolerance: float * ?minCosine: float<cosine> -> bool` |
 | `NPlane.areCoincident` | `distanceTolerance: float -> minCosine: float<cosine> -> a: NPlane -> b: NPlane -> bool` |
-| `.Move` | `v: Vec -> NPlane` |
+| `_.Move` | `v: Vec -> NPlane` |
 | `NPlane.move` | `translation: Vec -> pl: NPlane -> NPlane` |
-| `.MoveX` | `distance: float -> NPlane` |
+| `_.MoveX` | `distance: float -> NPlane` |
 | `NPlane.moveX` | `distance: float -> pl: NPlane -> NPlane` |
-| `.MoveY` | `distance: float -> NPlane` |
+| `_.MoveY` | `distance: float -> NPlane` |
 | `NPlane.moveY` | `distance: float -> pl: NPlane -> NPlane` |
-| `.MoveZ` | `distance: float -> NPlane` |
+| `_.MoveZ` | `distance: float -> NPlane` |
 | `NPlane.moveZ` | `distance: float -> pl: NPlane -> NPlane` |
-| `.Normal` | `UnitVec` |
+| `_.Normal` | `UnitVec` |
 | `NPlane.normal` | `p: NPlane -> UnitVec` |
-| `.Origin` | `Pnt` |
+| `_.Origin` | `Pnt` |
 | `NPlane.origin` | `a: NPlane -> Pnt` |
-| `.PlaneAtClosestPnt` | `pnt: Pnt -> NPlane` |
+| `_.PlaneAtClosestPnt` | `pnt: Pnt -> NPlane` |
 | `NPlane.planeAtClosestPnt` | `pnt: Pnt -> pl: NPlane -> NPlane` |
-| `.Rotate` | `q: Quaternion -> NPlane` |
+| `_.Rotate` | `q: Quaternion -> NPlane` |
 | `NPlane.rotate` | `q: Quaternion -> pl: NPlane -> NPlane` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> NPlane` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> NPlane` |
 | `NPlane.rotateAround` | `cen: Pnt -> q: Quaternion -> pl: NPlane -> NPlane` |
-| `.Scale` | `factor: float -> NPlane` |
+| `_.Scale` | `factor: float -> NPlane` |
 | `NPlane.scale` | `factor: float -> pl: NPlane -> NPlane` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> NPlane` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> NPlane` |
 | `NPlane.scaleOn` | `cen: Pnt -> factor: float -> pl: NPlane -> NPlane` |
-| `.ToString` | `unit -> string` |
-| `.TransformRigid` | `m: RigidMatrix -> NPlane` |
+| `_.ToString` | `unit -> string` |
+| `_.TransformRigid` | `m: RigidMatrix -> NPlane` |
 | `NPlane.transformRigid` | `m: RigidMatrix -> pl: NPlane -> NPlane` |
 | **Other static members** | |
 | `NPlane.angle90ToUnitVec` | `v: UnitVec -> pl: NPlane -> float` |
@@ -1437,157 +1437,157 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | Rect3D | Signature |
 |:--|:--|
-| `.OriginX` | `float` |
-| `.OriginY` | `float` |
-| `.OriginZ` | `float` |
-| `.XAxisX` | `float` |
-| `.XAxisY` | `float` |
-| `.XAxisZ` | `float` |
-| `.YAxisX` | `float` |
-| `.YAxisY` | `float` |
-| `.YAxisZ` | `float` |
-| `.Area` | `float` |
+| `_.OriginX` | `float` |
+| `_.OriginY` | `float` |
+| `_.OriginZ` | `float` |
+| `_.XAxisX` | `float` |
+| `_.XAxisY` | `float` |
+| `_.XAxisZ` | `float` |
+| `_.YAxisX` | `float` |
+| `_.YAxisY` | `float` |
+| `_.YAxisZ` | `float` |
+| `_.Area` | `float` |
 | `Rect3D.area` | `r: Rect3D -> float` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `Rect3D.asFSharpCode` | `r: Rect3D -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `Rect3D.asString` | `r: Rect3D -> string` |
-| `.Center` | `Pnt` |
+| `_.Center` | `Pnt` |
 | `Rect3D.center` | `r: Rect3D -> Pnt` |
-| `.ClosestParameters` | `p: Pnt -> float * float` |
+| `_.ClosestParameters` | `p: Pnt -> float * float` |
 | `Rect3D.closestParameters` | `p: Pnt -> r: Rect3D -> float * float` |
-| `.ClosestPoint` | `p: Pnt -> Pnt` |
+| `_.ClosestPoint` | `p: Pnt -> Pnt` |
 | `Rect3D.closestPoint` | `p: Pnt -> r: Rect3D -> Pnt` |
-| `.CountZeroSides` | `int` |
+| `_.CountZeroSides` | `int` |
 | `Rect3D.countZeroSides` | `r: Rect3D -> int` |
-| `.Diagonal` | `Vec` |
+| `_.Diagonal` | `Vec` |
 | `Rect3D.diagonal` | `r: Rect3D -> Vec` |
-| `.DiagonalLine` | `Line3D` |
+| `_.DiagonalLine` | `Line3D` |
 | `Rect3D.diagonalLine` | `r: Rect3D -> Line3D` |
-| `.Edge01` | `Line3D` |
+| `_.Edge01` | `Line3D` |
 | `Rect3D.edge01` | `r: Rect3D -> Line3D` |
-| `.Edge03` | `Line3D` |
+| `_.Edge03` | `Line3D` |
 | `Rect3D.edge03` | `r: Rect3D -> Line3D` |
-| `.Edge10` | `Line3D` |
+| `_.Edge10` | `Line3D` |
 | `Rect3D.edge10` | `r: Rect3D -> Line3D` |
-| `.Edge12` | `Line3D` |
+| `_.Edge12` | `Line3D` |
 | `Rect3D.edge12` | `r: Rect3D -> Line3D` |
-| `.Edge21` | `Line3D` |
+| `_.Edge21` | `Line3D` |
 | `Rect3D.edge21` | `r: Rect3D -> Line3D` |
-| `.Edge23` | `Line3D` |
+| `_.Edge23` | `Line3D` |
 | `Rect3D.edge23` | `r: Rect3D -> Line3D` |
-| `.Edge30` | `Line3D` |
+| `_.Edge30` | `Line3D` |
 | `Rect3D.edge30` | `r: Rect3D -> Line3D` |
-| `.Edge32` | `Line3D` |
+| `_.Edge32` | `Line3D` |
 | `Rect3D.edge32` | `r: Rect3D -> Line3D` |
-| `.Edges` | `Line3D array` |
+| `_.Edges` | `Line3D array` |
 | `Rect3D.edges` | `r: Rect3D -> Line3D array` |
-| `.EdgeX` | `Line3D` |
+| `_.EdgeX` | `Line3D` |
 | `Rect3D.edgeX` | `r: Rect3D -> Line3D` |
-| `.EdgeY` | `Line3D` |
+| `_.EdgeY` | `Line3D` |
 | `Rect3D.edgeY` | `r: Rect3D -> Line3D` |
-| `.EvaluateAt` | `xParameter: float * yParameter: float -> Pnt` |
+| `_.EvaluateAt` | `xParameter: float * yParameter: float -> Pnt` |
 | `Rect3D.evaluateAt` | `xParameter: float -> yParameter: float -> r: Rect3D -> Pnt` |
-| `.EvaluateDistance` | `xDistance: float * yDistance: float -> Pnt` |
+| `_.EvaluateDistance` | `xDistance: float * yDistance: float -> Pnt` |
 | `Rect3D.evaluateDistance` | `xDistance: float -> yDistance: float -> r: Rect3D -> Pnt` |
-| `.FarCorner` | `Pnt` |
+| `_.FarCorner` | `Pnt` |
 | `Rect3D.farCorner` | `r: Rect3D -> Pnt` |
-| `.FlipOnDiagonal02` | `Rect3D` |
+| `_.FlipOnDiagonal02` | `Rect3D` |
 | `Rect3D.flipOnDiagonal02` | `r: Rect3D -> Rect3D` |
-| `.FlipOnDiagonal13` | `Rect3D` |
+| `_.FlipOnDiagonal13` | `Rect3D` |
 | `Rect3D.flipOnDiagonal13` | `r: Rect3D -> Rect3D` |
-| `.FlipOnLocalX` | `Rect3D` |
+| `_.FlipOnLocalX` | `Rect3D` |
 | `Rect3D.flipOnLocalX` | `r: Rect3D -> Rect3D` |
-| `.FlipOnLocalY` | `Rect3D` |
+| `_.FlipOnLocalY` | `Rect3D` |
 | `Rect3D.flipOnLocalY` | `r: Rect3D -> Rect3D` |
-| `.GetEdge` | `i: int -> Line3D` |
+| `_.GetEdge` | `i: int -> Line3D` |
 | `Rect3D.getEdge` | `i: int -> r: Rect3D -> Line3D` |
-| `.HasArea` | `bool` |
+| `_.HasArea` | `bool` |
 | `Rect3D.hasArea` | `r: Rect3D -> bool` |
-| `.IsLine` | `bool` |
+| `_.IsLine` | `bool` |
 | `Rect3D.isLine` | `r: Rect3D -> bool` |
-| `.IsPoint` | `bool` |
+| `_.IsPoint` | `bool` |
 | `Rect3D.isPoint` | `r: Rect3D -> bool` |
-| `.IsValid` | `bool` |
+| `_.IsValid` | `bool` |
 | `Rect3D.isValid` | `r: Rect3D -> bool` |
-| `.IsZero` | `bool` |
+| `_.IsZero` | `bool` |
 | `Rect3D.isZero` | `r: Rect3D -> bool` |
-| `.LongestEdge` | `float` |
+| `_.LongestEdge` | `float` |
 | `Rect3D.longestEdge` | `r: Rect3D -> float` |
-| `.LongestEdgeSq` | `float` |
+| `_.LongestEdgeSq` | `float` |
 | `Rect3D.longestEdgeSq` | `r: Rect3D -> float` |
-| `.Move` | `v: Vec -> Rect3D` |
+| `_.Move` | `v: Vec -> Rect3D` |
 | `Rect3D.move` | `v: Vec -> r: Rect3D -> Rect3D` |
-| `.MoveX` | `distance: float -> Rect3D` |
+| `_.MoveX` | `distance: float -> Rect3D` |
 | `Rect3D.moveX` | `distance: float -> r: Rect3D -> Rect3D` |
-| `.MoveY` | `distance: float -> Rect3D` |
+| `_.MoveY` | `distance: float -> Rect3D` |
 | `Rect3D.moveY` | `distance: float -> r: Rect3D -> Rect3D` |
-| `.MoveZ` | `distance: float -> Rect3D` |
+| `_.MoveZ` | `distance: float -> Rect3D` |
 | `Rect3D.moveZ` | `distance: float -> r: Rect3D -> Rect3D` |
-| `.Normal` | `Vec` |
+| `_.Normal` | `Vec` |
 | `Rect3D.normal` | `r: Rect3D -> Vec` |
-| `.NormalUnit` | `UnitVec` |
+| `_.NormalUnit` | `UnitVec` |
 | `Rect3D.normalUnit` | `r: Rect3D -> UnitVec` |
-| `.Origin` | `Pnt` |
+| `_.Origin` | `Pnt` |
 | `Rect3D.origin` | `r: Rect3D -> Pnt` |
-| `.Plane` | `PPlane` |
+| `_.Plane` | `PPlane` |
 | `Rect3D.plane` | `r: Rect3D -> PPlane` |
-| `.Pnt0` | `Pnt` |
+| `_.Pnt0` | `Pnt` |
 | `Rect3D.pnt0` | `r: Rect3D -> Pnt` |
-| `.Pnt1` | `Pnt` |
+| `_.Pnt1` | `Pnt` |
 | `Rect3D.pnt1` | `r: Rect3D -> Pnt` |
-| `.Pnt2` | `Pnt` |
+| `_.Pnt2` | `Pnt` |
 | `Rect3D.pnt2` | `r: Rect3D -> Pnt` |
-| `.Pnt3` | `Pnt` |
+| `_.Pnt3` | `Pnt` |
 | `Rect3D.pnt3` | `r: Rect3D -> Pnt` |
-| `.Points` | `Pnt array` |
+| `_.Points` | `Pnt array` |
 | `Rect3D.points` | `r: Rect3D -> Pnt array` |
-| `.PointsLooped` | `Pnt array` |
+| `_.PointsLooped` | `Pnt array` |
 | `Rect3D.pointsLooped` | `r: Rect3D -> Pnt array` |
-| `.PointsXYZ` | `ResizeArray<float>` |
+| `_.PointsXYZ` | `ResizeArray<float>` |
 | `Rect3D.pointsXYZ` | `r: Rect3D -> ResizeArray<float>` |
-| `.PointsXYZLooped` | `ResizeArray<float>` |
+| `_.PointsXYZLooped` | `ResizeArray<float>` |
 | `Rect3D.pointsXYZLooped` | `r: Rect3D -> ResizeArray<float>` |
-| `.Rotate` | `q: Quaternion -> Rect3D` |
+| `_.Rotate` | `q: Quaternion -> Rect3D` |
 | `Rect3D.rotate` | `q: Quaternion -> r: Rect3D -> Rect3D` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> Rect3D` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Rect3D` |
 | `Rect3D.rotateAround` | `cen: Pnt -> q: Quaternion -> r: Rect3D -> Rect3D` |
-| `.RotateOrientation180` | `Rect3D` |
+| `_.RotateOrientation180` | `Rect3D` |
 | `Rect3D.rotateOrientation180` | `r: Rect3D -> Rect3D` |
-| `.RotateOrientation90CCW` | `Rect3D` |
+| `_.RotateOrientation90CCW` | `Rect3D` |
 | `Rect3D.rotateOrientation90CCW` | `r: Rect3D -> Rect3D` |
-| `.RotateOrientation90CW` | `Rect3D` |
+| `_.RotateOrientation90CW` | `Rect3D` |
 | `Rect3D.rotateOrientation90CW` | `r: Rect3D -> Rect3D` |
-| `.Scale` | `factor: float -> Rect3D` |
+| `_.Scale` | `factor: float -> Rect3D` |
 | `Rect3D.scale` | `factor: float -> r: Rect3D -> Rect3D` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> Rect3D` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> Rect3D` |
 | `Rect3D.scaleOn` | `cen: Pnt -> factor: float -> r: Rect3D -> Rect3D` |
-| `.ShortestEdge` | `float` |
+| `_.ShortestEdge` | `float` |
 | `Rect3D.shortestEdge` | `r: Rect3D -> float` |
-| `.ShortestEdgeSq` | `float` |
+| `_.ShortestEdgeSq` | `float` |
 | `Rect3D.shortestEdgeSq` | `r: Rect3D -> float` |
-| `.SizeX` | `float` |
+| `_.SizeX` | `float` |
 | `Rect3D.sizeX` | `r: Rect3D -> float` |
-| `.SizeXSq` | `float` |
+| `_.SizeXSq` | `float` |
 | `Rect3D.sizeXSq` | `r: Rect3D -> float` |
-| `.SizeY` | `float` |
+| `_.SizeY` | `float` |
 | `Rect3D.sizeY` | `r: Rect3D -> float` |
-| `.SizeYSq` | `float` |
+| `_.SizeYSq` | `float` |
 | `Rect3D.sizeYSq` | `r: Rect3D -> float` |
-| `.ToString` | `unit -> string` |
-| `.TransformRigid` | `m: RigidMatrix -> Rect3D` |
+| `_.ToString` | `unit -> string` |
+| `_.TransformRigid` | `m: RigidMatrix -> Rect3D` |
 | `Rect3D.transformRigid` | `m: RigidMatrix -> r: Rect3D -> Rect3D` |
-| `.XAxis` | `Vec` |
+| `_.XAxis` | `Vec` |
 | `Rect3D.xAxis` | `r: Rect3D -> Vec` |
-| `.XAxisUnit` | `UnitVec` |
+| `_.XAxisUnit` | `UnitVec` |
 | `Rect3D.xAxisUnit` | `r: Rect3D -> UnitVec` |
-| `.XCorner` | `Pnt` |
+| `_.XCorner` | `Pnt` |
 | `Rect3D.xCorner` | `r: Rect3D -> Pnt` |
-| `.YAxis` | `Vec` |
+| `_.YAxis` | `Vec` |
 | `Rect3D.yAxis` | `r: Rect3D -> Vec` |
-| `.YAxisUnit` | `UnitVec` |
+| `_.YAxisUnit` | `UnitVec` |
 | `Rect3D.yAxisUnit` | `r: Rect3D -> UnitVec` |
-| `.YCorner` | `Pnt` |
+| `_.YCorner` | `Pnt` |
 | `Rect3D.yCorner` | `r: Rect3D -> Pnt` |
 | **Other static members** | |
 | `Rect3D.createCenteredFromPlane` | `sizeX: float -> sizeY: float -> pl: PPlane -> Rect3D` |
@@ -1634,230 +1634,230 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | Box | Signature |
 |:--|:--|
-| `.OriginX` | `float` |
-| `.OriginY` | `float` |
-| `.OriginZ` | `float` |
-| `.XAxisX` | `float` |
-| `.XAxisY` | `float` |
-| `.XAxisZ` | `float` |
-| `.YAxisX` | `float` |
-| `.YAxisY` | `float` |
-| `.YAxisZ` | `float` |
-| `.ZAxisX` | `float` |
-| `.ZAxisY` | `float` |
-| `.ZAxisZ` | `float` |
-| `.AreaOfBiggestFace` | `float` |
+| `_.OriginX` | `float` |
+| `_.OriginY` | `float` |
+| `_.OriginZ` | `float` |
+| `_.XAxisX` | `float` |
+| `_.XAxisY` | `float` |
+| `_.XAxisZ` | `float` |
+| `_.YAxisX` | `float` |
+| `_.YAxisY` | `float` |
+| `_.YAxisZ` | `float` |
+| `_.ZAxisX` | `float` |
+| `_.ZAxisY` | `float` |
+| `_.ZAxisZ` | `float` |
+| `_.AreaOfBiggestFace` | `float` |
 | `Box.areaOfBiggestFace` | `b: Box -> float` |
-| `.AreaOfSmallestFace` | `float` |
+| `_.AreaOfSmallestFace` | `float` |
 | `Box.areaOfSmallestFace` | `b: Box -> float` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `Box.asFSharpCode` | `b: Box -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `Box.asString` | `b: Box -> string` |
-| `.BackFace` | `Rect3D` |
+| `_.BackFace` | `Rect3D` |
 | `Box.backFace` | `b: Box -> Rect3D` |
-| `.BottomFace` | `Rect3D` |
+| `_.BottomFace` | `Rect3D` |
 | `Box.bottomFace` | `b: Box -> Rect3D` |
-| `.Center` | `Pnt` |
+| `_.Center` | `Pnt` |
 | `Box.center` | `b: Box -> Pnt` |
-| `.ContainsPnt` | `p: Pnt -> bool` |
+| `_.ContainsPnt` | `p: Pnt -> bool` |
 | `Box.containsPnt` | `p: Pnt -> b: Box -> bool` |
-| `.ContainsXYZ` | `x: float * y: float * z: float -> bool` |
+| `_.ContainsXYZ` | `x: float * y: float * z: float -> bool` |
 | `Box.containsXYZ` | `x: float -> y: float -> z: float -> b: Box -> bool` |
-| `.CountZeroSides` | `int` |
+| `_.CountZeroSides` | `int` |
 | `Box.countZeroSides` | `b: Box -> int` |
-| `.Diagonal` | `Vec` |
+| `_.Diagonal` | `Vec` |
 | `Box.diagonal` | `b: Box -> Vec` |
-| `.DoesIntersectPlane` | `pl: NPlane -> bool` |
+| `_.DoesIntersectPlane` | `pl: NPlane -> bool` |
 | `Box.doesIntersectPlane` | `pl: NPlane -> b: Box -> bool` |
-| `.Edge01` | `Line3D` |
+| `_.Edge01` | `Line3D` |
 | `Box.edge01` | `b: Box -> Line3D` |
-| `.Edge03` | `Line3D` |
+| `_.Edge03` | `Line3D` |
 | `Box.edge03` | `b: Box -> Line3D` |
-| `.Edge04` | `Line3D` |
+| `_.Edge04` | `Line3D` |
 | `Box.edge04` | `b: Box -> Line3D` |
-| `.Edge10` | `Line3D` |
+| `_.Edge10` | `Line3D` |
 | `Box.edge10` | `b: Box -> Line3D` |
-| `.Edge12` | `Line3D` |
+| `_.Edge12` | `Line3D` |
 | `Box.edge12` | `b: Box -> Line3D` |
-| `.Edge15` | `Line3D` |
+| `_.Edge15` | `Line3D` |
 | `Box.edge15` | `b: Box -> Line3D` |
-| `.Edge21` | `Line3D` |
+| `_.Edge21` | `Line3D` |
 | `Box.edge21` | `b: Box -> Line3D` |
-| `.Edge23` | `Line3D` |
+| `_.Edge23` | `Line3D` |
 | `Box.edge23` | `b: Box -> Line3D` |
-| `.Edge26` | `Line3D` |
+| `_.Edge26` | `Line3D` |
 | `Box.edge26` | `b: Box -> Line3D` |
-| `.Edge30` | `Line3D` |
+| `_.Edge30` | `Line3D` |
 | `Box.edge30` | `b: Box -> Line3D` |
-| `.Edge32` | `Line3D` |
+| `_.Edge32` | `Line3D` |
 | `Box.edge32` | `b: Box -> Line3D` |
-| `.Edge37` | `Line3D` |
+| `_.Edge37` | `Line3D` |
 | `Box.edge37` | `b: Box -> Line3D` |
-| `.Edge40` | `Line3D` |
+| `_.Edge40` | `Line3D` |
 | `Box.edge40` | `b: Box -> Line3D` |
-| `.Edge45` | `Line3D` |
+| `_.Edge45` | `Line3D` |
 | `Box.edge45` | `b: Box -> Line3D` |
-| `.Edge47` | `Line3D` |
+| `_.Edge47` | `Line3D` |
 | `Box.edge47` | `b: Box -> Line3D` |
-| `.Edge51` | `Line3D` |
+| `_.Edge51` | `Line3D` |
 | `Box.edge51` | `b: Box -> Line3D` |
-| `.Edge54` | `Line3D` |
+| `_.Edge54` | `Line3D` |
 | `Box.edge54` | `b: Box -> Line3D` |
-| `.Edge56` | `Line3D` |
+| `_.Edge56` | `Line3D` |
 | `Box.edge56` | `b: Box -> Line3D` |
-| `.Edge62` | `Line3D` |
+| `_.Edge62` | `Line3D` |
 | `Box.edge62` | `b: Box -> Line3D` |
-| `.Edge65` | `Line3D` |
+| `_.Edge65` | `Line3D` |
 | `Box.edge65` | `b: Box -> Line3D` |
-| `.Edge67` | `Line3D` |
+| `_.Edge67` | `Line3D` |
 | `Box.edge67` | `b: Box -> Line3D` |
-| `.Edge73` | `Line3D` |
+| `_.Edge73` | `Line3D` |
 | `Box.edge73` | `b: Box -> Line3D` |
-| `.Edge74` | `Line3D` |
+| `_.Edge74` | `Line3D` |
 | `Box.edge74` | `b: Box -> Line3D` |
-| `.Edge76` | `Line3D` |
+| `_.Edge76` | `Line3D` |
 | `Box.edge76` | `b: Box -> Line3D` |
-| `.Edges` | `Line3D array` |
+| `_.Edges` | `Line3D array` |
 | `Box.edges` | `b: Box -> Line3D array` |
-| `.EvaluateAt` | `xParameter: float * yParameter: float * zParameter: float -> Pnt` |
+| `_.EvaluateAt` | `xParameter: float * yParameter: float * zParameter: float -> Pnt` |
 | `Box.evaluateAt` | `xParameter: float -> yParameter: float -> zParameter: float -> b: Box -> Pnt` |
-| `.Faces` | `Rect3D array` |
+| `_.Faces` | `Rect3D array` |
 | `Box.faces` | `b: Box -> Rect3D array` |
-| `.FarCorner` | `Pnt` |
+| `_.FarCorner` | `Pnt` |
 | `Box.farCorner` | `b: Box -> Pnt` |
-| `.FrontFace` | `Rect3D` |
+| `_.FrontFace` | `Rect3D` |
 | `Box.frontFace` | `b: Box -> Rect3D` |
-| `.GetEdge` | `edgeIndex: int -> Line3D` |
+| `_.GetEdge` | `edgeIndex: int -> Line3D` |
 | `Box.getEdge` | `edgeIndex: int -> b: Box -> Line3D` |
-| `.GetFace` | `faceIndex: int -> Rect3D` |
+| `_.GetFace` | `faceIndex: int -> Rect3D` |
 | `Box.getFace` | `faceIndex: int -> b: Box -> Rect3D` |
-| `.GetLine` | `startPointIndex: int * endPointIndex: int -> Line3D` |
+| `_.GetLine` | `startPointIndex: int * endPointIndex: int -> Line3D` |
 | `Box.getLine` | `startPointIndex: int -> endPointIndex: int -> b: Box -> Line3D` |
-| `.GetPoint` | `pointIndex: int -> Pnt` |
+| `_.GetPoint` | `pointIndex: int -> Pnt` |
 | `Box.getPoint` | `pointIndex: int -> b: Box -> Pnt` |
-| `.HasVolume` | `bool` |
+| `_.HasVolume` | `bool` |
 | `Box.hasVolume` | `b: Box -> bool` |
-| `.IntersectPlane` | `pl: NPlane -> ResizeArray<Pnt>` |
+| `_.IntersectPlane` | `pl: NPlane -> ResizeArray<Pnt>` |
 | `Box.intersectPlane` | `pl: NPlane -> b: Box -> ResizeArray<Pnt>` |
-| `.IntersectRay` | `ray: Line3D -> float * float` |
+| `_.IntersectRay` | `ray: Line3D -> float * float` |
 | `Box.intersectRay` | `ray: Line3D -> box: Box -> float * float` |
-| `.IsFlat` | `bool` |
+| `_.IsFlat` | `bool` |
 | `Box.isFlat` | `b: Box -> bool` |
-| `.IsLine` | `bool` |
+| `_.IsLine` | `bool` |
 | `Box.isLine` | `b: Box -> bool` |
-| `.IsPoint` | `bool` |
+| `_.IsPoint` | `bool` |
 | `Box.isPoint` | `b: Box -> bool` |
-| `.IsValid` | `bool` |
+| `_.IsValid` | `bool` |
 | `Box.isValid` | `b: Box -> bool` |
-| `.IsZero` | `bool` |
+| `_.IsZero` | `bool` |
 | `Box.isZero` | `b: Box -> bool` |
-| `.LeftFace` | `Rect3D` |
+| `_.LeftFace` | `Rect3D` |
 | `Box.leftFace` | `b: Box -> Rect3D` |
-| `.LongestEdge` | `float` |
+| `_.LongestEdge` | `float` |
 | `Box.longestEdge` | `b: Box -> float` |
-| `.LongestEdgeSq` | `float` |
+| `_.LongestEdgeSq` | `float` |
 | `Box.longestEdgeSq` | `b: Box -> float` |
-| `.Move` | `v: Vec -> Box` |
+| `_.Move` | `v: Vec -> Box` |
 | `Box.move` | `v: Vec -> b: Box -> Box` |
-| `.MoveX` | `distance: float -> Box` |
+| `_.MoveX` | `distance: float -> Box` |
 | `Box.moveX` | `distance: float -> b: Box -> Box` |
-| `.MoveY` | `distance: float -> Box` |
+| `_.MoveY` | `distance: float -> Box` |
 | `Box.moveY` | `distance: float -> b: Box -> Box` |
-| `.MoveZ` | `distance: float -> Box` |
+| `_.MoveZ` | `distance: float -> Box` |
 | `Box.moveZ` | `distance: float -> b: Box -> Box` |
-| `.Origin` | `Pnt` |
+| `_.Origin` | `Pnt` |
 | `Box.origin` | `b: Box -> Pnt` |
-| `.Plane` | `PPlane` |
+| `_.Plane` | `PPlane` |
 | `Box.plane` | `b: Box -> PPlane` |
-| `.Pnt0` | `Pnt` |
+| `_.Pnt0` | `Pnt` |
 | `Box.pnt0` | `b: Box -> Pnt` |
-| `.Pnt0X` | `float` |
-| `.Pnt0Y` | `float` |
-| `.Pnt0Z` | `float` |
-| `.Pnt1` | `Pnt` |
+| `_.Pnt0X` | `float` |
+| `_.Pnt0Y` | `float` |
+| `_.Pnt0Z` | `float` |
+| `_.Pnt1` | `Pnt` |
 | `Box.pnt1` | `b: Box -> Pnt` |
-| `.Pnt1X` | `float` |
-| `.Pnt1Y` | `float` |
-| `.Pnt1Z` | `float` |
-| `.Pnt2` | `Pnt` |
+| `_.Pnt1X` | `float` |
+| `_.Pnt1Y` | `float` |
+| `_.Pnt1Z` | `float` |
+| `_.Pnt2` | `Pnt` |
 | `Box.pnt2` | `b: Box -> Pnt` |
-| `.Pnt2X` | `float` |
-| `.Pnt2Y` | `float` |
-| `.Pnt2Z` | `float` |
-| `.Pnt3` | `Pnt` |
+| `_.Pnt2X` | `float` |
+| `_.Pnt2Y` | `float` |
+| `_.Pnt2Z` | `float` |
+| `_.Pnt3` | `Pnt` |
 | `Box.pnt3` | `b: Box -> Pnt` |
-| `.Pnt3X` | `float` |
-| `.Pnt3Y` | `float` |
-| `.Pnt3Z` | `float` |
-| `.Pnt4` | `Pnt` |
+| `_.Pnt3X` | `float` |
+| `_.Pnt3Y` | `float` |
+| `_.Pnt3Z` | `float` |
+| `_.Pnt4` | `Pnt` |
 | `Box.pnt4` | `b: Box -> Pnt` |
-| `.Pnt4X` | `float` |
-| `.Pnt4Y` | `float` |
-| `.Pnt4Z` | `float` |
-| `.Pnt5` | `Pnt` |
+| `_.Pnt4X` | `float` |
+| `_.Pnt4Y` | `float` |
+| `_.Pnt4Z` | `float` |
+| `_.Pnt5` | `Pnt` |
 | `Box.pnt5` | `b: Box -> Pnt` |
-| `.Pnt5X` | `float` |
-| `.Pnt5Y` | `float` |
-| `.Pnt5Z` | `float` |
-| `.Pnt6` | `Pnt` |
+| `_.Pnt5X` | `float` |
+| `_.Pnt5Y` | `float` |
+| `_.Pnt5Z` | `float` |
+| `_.Pnt6` | `Pnt` |
 | `Box.pnt6` | `b: Box -> Pnt` |
-| `.Pnt6X` | `float` |
-| `.Pnt6Y` | `float` |
-| `.Pnt6Z` | `float` |
-| `.Pnt7` | `Pnt` |
+| `_.Pnt6X` | `float` |
+| `_.Pnt6Y` | `float` |
+| `_.Pnt6Z` | `float` |
+| `_.Pnt7` | `Pnt` |
 | `Box.pnt7` | `b: Box -> Pnt` |
-| `.Pnt7X` | `float` |
-| `.Pnt7Y` | `float` |
-| `.Pnt7Z` | `float` |
-| `.Points` | `Pnt array` |
+| `_.Pnt7X` | `float` |
+| `_.Pnt7Y` | `float` |
+| `_.Pnt7Z` | `float` |
+| `_.Points` | `Pnt array` |
 | `Box.points` | `b: Box -> Pnt array` |
-| `.RightFace` | `Rect3D` |
+| `_.RightFace` | `Rect3D` |
 | `Box.rightFace` | `b: Box -> Rect3D` |
-| `.Rotate` | `q: Quaternion -> Box` |
+| `_.Rotate` | `q: Quaternion -> Box` |
 | `Box.rotate` | `q: Quaternion -> b: Box -> Box` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> Box` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Box` |
 | `Box.rotateAround` | `cen: Pnt -> q: Quaternion -> b: Box -> Box` |
-| `.Scale` | `factor: float -> Box` |
+| `_.Scale` | `factor: float -> Box` |
 | `Box.scale` | `factor: float -> b: Box -> Box` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> Box` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> Box` |
 | `Box.scaleOn` | `cen: Pnt -> factor: float -> b: Box -> Box` |
-| `.ShortestEdge` | `float` |
+| `_.ShortestEdge` | `float` |
 | `Box.shortestEdge` | `b: Box -> float` |
-| `.ShortestEdgeSq` | `float` |
+| `_.ShortestEdgeSq` | `float` |
 | `Box.shortestEdgeSq` | `b: Box -> float` |
-| `.SizeX` | `float` |
+| `_.SizeX` | `float` |
 | `Box.sizeX` | `b: Box -> float` |
-| `.SizeXSq` | `float` |
+| `_.SizeXSq` | `float` |
 | `Box.sizeXSq` | `b: Box -> float` |
-| `.SizeY` | `float` |
+| `_.SizeY` | `float` |
 | `Box.sizeY` | `b: Box -> float` |
-| `.SizeYSq` | `float` |
+| `_.SizeYSq` | `float` |
 | `Box.sizeYSq` | `b: Box -> float` |
-| `.SizeZ` | `float` |
+| `_.SizeZ` | `float` |
 | `Box.sizeZ` | `b: Box -> float` |
-| `.SizeZSq` | `float` |
+| `_.SizeZSq` | `float` |
 | `Box.sizeZSq` | `b: Box -> float` |
-| `.TopFace` | `Rect3D` |
+| `_.TopFace` | `Rect3D` |
 | `Box.topFace` | `b: Box -> Rect3D` |
-| `.ToString` | `unit -> string` |
-| `.TransformRigid` | `m: RigidMatrix -> Box` |
+| `_.ToString` | `unit -> string` |
+| `_.TransformRigid` | `m: RigidMatrix -> Box` |
 | `Box.transformRigid` | `m: RigidMatrix -> b: Box -> Box` |
-| `.TryIntersectRay` | `ray: Line3D -> (float * float) voption` |
+| `_.TryIntersectRay` | `ray: Line3D -> (float * float) voption` |
 | `Box.tryIntersectRay` | `ray: Line3D -> box: Box -> (float * float) voption` |
-| `.Volume` | `float` |
+| `_.Volume` | `float` |
 | `Box.volume` | `b: Box -> float` |
-| `.XAxis` | `Vec` |
+| `_.XAxis` | `Vec` |
 | `Box.xAxis` | `b: Box -> Vec` |
-| `.XAxisUnit` | `UnitVec` |
+| `_.XAxisUnit` | `UnitVec` |
 | `Box.xAxisUnit` | `b: Box -> UnitVec` |
-| `.YAxis` | `Vec` |
+| `_.YAxis` | `Vec` |
 | `Box.yAxis` | `b: Box -> Vec` |
-| `.YAxisUnit` | `UnitVec` |
+| `_.YAxisUnit` | `UnitVec` |
 | `Box.yAxisUnit` | `b: Box -> UnitVec` |
-| `.ZAxis` | `Vec` |
+| `_.ZAxis` | `Vec` |
 | `Box.zAxis` | `b: Box -> Vec` |
-| `.ZAxisUnit` | `UnitVec` |
+| `_.ZAxisUnit` | `UnitVec` |
 | `Box.zAxisUnit` | `b: Box -> UnitVec` |
 | **Other static members** | |
 | `Box.areAligned` | `minCosine: float<cosine> -> a: Box -> b: Box -> bool` |
@@ -1894,170 +1894,170 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | FreeBox | Signature |
 |:--|:--|
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `FreeBox.asFSharpCode` | `b: FreeBox -> string` |
-| `.AsPoints` | `Pnt array` |
+| `_.AsPoints` | `Pnt array` |
 | `FreeBox.asPoints` | `b: FreeBox -> Pnt array` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `FreeBox.asString` | `b: FreeBox -> string` |
-| `.Clone` | `unit -> FreeBox` |
+| `_.Clone` | `unit -> FreeBox` |
 | `FreeBox.clone` | `b: FreeBox -> FreeBox` |
-| `.Duplicate` | `unit -> FreeBox` |
+| `_.Duplicate` | `unit -> FreeBox` |
 | `FreeBox.duplicate` | `b: FreeBox -> FreeBox` |
-| `.Edge01` | `Line3D` |
+| `_.Edge01` | `Line3D` |
 | `FreeBox.edge01` | `b: FreeBox -> Line3D` |
-| `.Edge03` | `Line3D` |
+| `_.Edge03` | `Line3D` |
 | `FreeBox.edge03` | `b: FreeBox -> Line3D` |
-| `.Edge04` | `Line3D` |
+| `_.Edge04` | `Line3D` |
 | `FreeBox.edge04` | `b: FreeBox -> Line3D` |
-| `.Edge10` | `Line3D` |
+| `_.Edge10` | `Line3D` |
 | `FreeBox.edge10` | `b: FreeBox -> Line3D` |
-| `.Edge12` | `Line3D` |
+| `_.Edge12` | `Line3D` |
 | `FreeBox.edge12` | `b: FreeBox -> Line3D` |
-| `.Edge15` | `Line3D` |
+| `_.Edge15` | `Line3D` |
 | `FreeBox.edge15` | `b: FreeBox -> Line3D` |
-| `.Edge21` | `Line3D` |
+| `_.Edge21` | `Line3D` |
 | `FreeBox.edge21` | `b: FreeBox -> Line3D` |
-| `.Edge23` | `Line3D` |
+| `_.Edge23` | `Line3D` |
 | `FreeBox.edge23` | `b: FreeBox -> Line3D` |
-| `.Edge26` | `Line3D` |
+| `_.Edge26` | `Line3D` |
 | `FreeBox.edge26` | `b: FreeBox -> Line3D` |
-| `.Edge30` | `Line3D` |
+| `_.Edge30` | `Line3D` |
 | `FreeBox.edge30` | `b: FreeBox -> Line3D` |
-| `.Edge32` | `Line3D` |
+| `_.Edge32` | `Line3D` |
 | `FreeBox.edge32` | `b: FreeBox -> Line3D` |
-| `.Edge37` | `Line3D` |
+| `_.Edge37` | `Line3D` |
 | `FreeBox.edge37` | `b: FreeBox -> Line3D` |
-| `.Edge40` | `Line3D` |
+| `_.Edge40` | `Line3D` |
 | `FreeBox.edge40` | `b: FreeBox -> Line3D` |
-| `.Edge45` | `Line3D` |
+| `_.Edge45` | `Line3D` |
 | `FreeBox.edge45` | `b: FreeBox -> Line3D` |
-| `.Edge47` | `Line3D` |
+| `_.Edge47` | `Line3D` |
 | `FreeBox.edge47` | `b: FreeBox -> Line3D` |
-| `.Edge51` | `Line3D` |
+| `_.Edge51` | `Line3D` |
 | `FreeBox.edge51` | `b: FreeBox -> Line3D` |
-| `.Edge54` | `Line3D` |
+| `_.Edge54` | `Line3D` |
 | `FreeBox.edge54` | `b: FreeBox -> Line3D` |
-| `.Edge56` | `Line3D` |
+| `_.Edge56` | `Line3D` |
 | `FreeBox.edge56` | `b: FreeBox -> Line3D` |
-| `.Edge62` | `Line3D` |
+| `_.Edge62` | `Line3D` |
 | `FreeBox.edge62` | `b: FreeBox -> Line3D` |
-| `.Edge65` | `Line3D` |
+| `_.Edge65` | `Line3D` |
 | `FreeBox.edge65` | `b: FreeBox -> Line3D` |
-| `.Edge67` | `Line3D` |
+| `_.Edge67` | `Line3D` |
 | `FreeBox.edge67` | `b: FreeBox -> Line3D` |
-| `.Edge73` | `Line3D` |
+| `_.Edge73` | `Line3D` |
 | `FreeBox.edge73` | `b: FreeBox -> Line3D` |
-| `.Edge74` | `Line3D` |
+| `_.Edge74` | `Line3D` |
 | `FreeBox.edge74` | `b: FreeBox -> Line3D` |
-| `.Edge76` | `Line3D` |
+| `_.Edge76` | `Line3D` |
 | `FreeBox.edge76` | `b: FreeBox -> Line3D` |
-| `.Edges` | `Line3D array` |
+| `_.Edges` | `Line3D array` |
 | `FreeBox.edges` | `b: FreeBox -> Line3D array` |
-| `.GetLine` | `startPointIndex: int -> endPointIndex: int -> Line3D` |
+| `_.GetLine` | `startPointIndex: int -> endPointIndex: int -> Line3D` |
 | `FreeBox.getLine` | `startPointIndex: int -> endPointIndex: int -> b: FreeBox -> Line3D` |
-| `.GetPoint` | `pointIndex: int -> Pnt` |
+| `_.GetPoint` | `pointIndex: int -> Pnt` |
 | `FreeBox.getPoint` | `pointIndex: int -> b: FreeBox -> Pnt` |
-| `.GetX` | `pointIndex: int -> float` |
+| `_.GetX` | `pointIndex: int -> float` |
 | `FreeBox.getX` | `pointIndex: int -> b: FreeBox -> float` |
-| `.GetY` | `pointIndex: int -> float` |
+| `_.GetY` | `pointIndex: int -> float` |
 | `FreeBox.getY` | `pointIndex: int -> b: FreeBox -> float` |
-| `.GetZ` | `pointIndex: int -> float` |
+| `_.GetZ` | `pointIndex: int -> float` |
 | `FreeBox.getZ` | `pointIndex: int -> b: FreeBox -> float` |
-| `.Move` | `v: Vec -> unit` |
+| `_.Move` | `v: Vec -> unit` |
 | `FreeBox.move` | `v: Vec -> b: FreeBox -> FreeBox` |
-| `.MovePoint` | `pointIndex: int -> v: Vec -> unit` |
+| `_.MovePoint` | `pointIndex: int -> v: Vec -> unit` |
 | `FreeBox.movePoint` | `pointIndex: int -> v: Vec -> b: FreeBox -> unit` |
-| `.MoveX` | `distance: float -> unit` |
+| `_.MoveX` | `distance: float -> unit` |
 | `FreeBox.moveX` | `distance: float -> b: FreeBox -> FreeBox` |
-| `.MoveXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> unit` |
+| `_.MoveXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> unit` |
 | `FreeBox.moveXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> b: FreeBox -> unit` |
-| `.MoveY` | `distance: float -> unit` |
+| `_.MoveY` | `distance: float -> unit` |
 | `FreeBox.moveY` | `distance: float -> b: FreeBox -> FreeBox` |
-| `.MoveZ` | `distance: float -> unit` |
+| `_.MoveZ` | `distance: float -> unit` |
 | `FreeBox.moveZ` | `distance: float -> b: FreeBox -> FreeBox` |
-| `.Pnt0` | `Pnt with get, set` |
+| `_.Pnt0` | `Pnt with get, set` |
 | `FreeBox.pnt0` | `b: FreeBox -> Pnt` |
-| `.Pnt0X` | `float with get, set` |
+| `_.Pnt0X` | `float with get, set` |
 | `FreeBox.pnt0X` | `b: FreeBox -> float` |
-| `.Pnt0Y` | `float with get, set` |
+| `_.Pnt0Y` | `float with get, set` |
 | `FreeBox.pnt0Y` | `b: FreeBox -> float` |
-| `.Pnt0Z` | `float with get, set` |
+| `_.Pnt0Z` | `float with get, set` |
 | `FreeBox.pnt0Z` | `b: FreeBox -> float` |
-| `.Pnt1` | `Pnt with get, set` |
+| `_.Pnt1` | `Pnt with get, set` |
 | `FreeBox.pnt1` | `b: FreeBox -> Pnt` |
-| `.Pnt1X` | `float with get, set` |
+| `_.Pnt1X` | `float with get, set` |
 | `FreeBox.pnt1X` | `b: FreeBox -> float` |
-| `.Pnt1Y` | `float with get, set` |
+| `_.Pnt1Y` | `float with get, set` |
 | `FreeBox.pnt1Y` | `b: FreeBox -> float` |
-| `.Pnt1Z` | `float with get, set` |
+| `_.Pnt1Z` | `float with get, set` |
 | `FreeBox.pnt1Z` | `b: FreeBox -> float` |
-| `.Pnt2` | `Pnt with get, set` |
+| `_.Pnt2` | `Pnt with get, set` |
 | `FreeBox.pnt2` | `b: FreeBox -> Pnt` |
-| `.Pnt2X` | `float with get, set` |
+| `_.Pnt2X` | `float with get, set` |
 | `FreeBox.pnt2X` | `b: FreeBox -> float` |
-| `.Pnt2Y` | `float with get, set` |
+| `_.Pnt2Y` | `float with get, set` |
 | `FreeBox.pnt2Y` | `b: FreeBox -> float` |
-| `.Pnt2Z` | `float with get, set` |
+| `_.Pnt2Z` | `float with get, set` |
 | `FreeBox.pnt2Z` | `b: FreeBox -> float` |
-| `.Pnt3` | `Pnt with get, set` |
+| `_.Pnt3` | `Pnt with get, set` |
 | `FreeBox.pnt3` | `b: FreeBox -> Pnt` |
-| `.Pnt3X` | `float with get, set` |
+| `_.Pnt3X` | `float with get, set` |
 | `FreeBox.pnt3X` | `b: FreeBox -> float` |
-| `.Pnt3Y` | `float with get, set` |
+| `_.Pnt3Y` | `float with get, set` |
 | `FreeBox.pnt3Y` | `b: FreeBox -> float` |
-| `.Pnt3Z` | `float with get, set` |
+| `_.Pnt3Z` | `float with get, set` |
 | `FreeBox.pnt3Z` | `b: FreeBox -> float` |
-| `.Pnt4` | `Pnt with get, set` |
+| `_.Pnt4` | `Pnt with get, set` |
 | `FreeBox.pnt4` | `b: FreeBox -> Pnt` |
-| `.Pnt4X` | `float with get, set` |
+| `_.Pnt4X` | `float with get, set` |
 | `FreeBox.pnt4X` | `b: FreeBox -> float` |
-| `.Pnt4Y` | `float with get, set` |
+| `_.Pnt4Y` | `float with get, set` |
 | `FreeBox.pnt4Y` | `b: FreeBox -> float` |
-| `.Pnt4Z` | `float with get, set` |
+| `_.Pnt4Z` | `float with get, set` |
 | `FreeBox.pnt4Z` | `b: FreeBox -> float` |
-| `.Pnt5` | `Pnt with get, set` |
+| `_.Pnt5` | `Pnt with get, set` |
 | `FreeBox.pnt5` | `b: FreeBox -> Pnt` |
-| `.Pnt5X` | `float with get, set` |
+| `_.Pnt5X` | `float with get, set` |
 | `FreeBox.pnt5X` | `b: FreeBox -> float` |
-| `.Pnt5Y` | `float with get, set` |
+| `_.Pnt5Y` | `float with get, set` |
 | `FreeBox.pnt5Y` | `b: FreeBox -> float` |
-| `.Pnt5Z` | `float with get, set` |
+| `_.Pnt5Z` | `float with get, set` |
 | `FreeBox.pnt5Z` | `b: FreeBox -> float` |
-| `.Pnt6` | `Pnt with get, set` |
+| `_.Pnt6` | `Pnt with get, set` |
 | `FreeBox.pnt6` | `b: FreeBox -> Pnt` |
-| `.Pnt6X` | `float with get, set` |
+| `_.Pnt6X` | `float with get, set` |
 | `FreeBox.pnt6X` | `b: FreeBox -> float` |
-| `.Pnt6Y` | `float with get, set` |
+| `_.Pnt6Y` | `float with get, set` |
 | `FreeBox.pnt6Y` | `b: FreeBox -> float` |
-| `.Pnt6Z` | `float with get, set` |
+| `_.Pnt6Z` | `float with get, set` |
 | `FreeBox.pnt6Z` | `b: FreeBox -> float` |
-| `.Pnt7` | `Pnt with get, set` |
+| `_.Pnt7` | `Pnt with get, set` |
 | `FreeBox.pnt7` | `b: FreeBox -> Pnt` |
-| `.Pnt7X` | `float with get, set` |
+| `_.Pnt7X` | `float with get, set` |
 | `FreeBox.pnt7X` | `b: FreeBox -> float` |
-| `.Pnt7Y` | `float with get, set` |
+| `_.Pnt7Y` | `float with get, set` |
 | `FreeBox.pnt7Y` | `b: FreeBox -> float` |
-| `.Pnt7Z` | `float with get, set` |
+| `_.Pnt7Z` | `float with get, set` |
 | `FreeBox.pnt7Z` | `b: FreeBox -> float` |
-| `.Rotate` | `q: Quaternion -> unit` |
+| `_.Rotate` | `q: Quaternion -> unit` |
 | `FreeBox.rotate` | `q: Quaternion -> b: FreeBox -> FreeBox` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> unit` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> unit` |
 | `FreeBox.rotateAround` | `cen: Pnt -> q: Quaternion -> b: FreeBox -> FreeBox` |
-| `.Scale` | `factor: float -> unit` |
+| `_.Scale` | `factor: float -> unit` |
 | `FreeBox.scale` | `factor: float -> b: FreeBox -> FreeBox` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> unit` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> unit` |
 | `FreeBox.scaleOn` | `cen: Pnt -> factor: float -> b: FreeBox -> FreeBox` |
-| `.SetPoint` | `pointIndex: int -> p: Pnt -> unit` |
+| `_.SetPoint` | `pointIndex: int -> p: Pnt -> unit` |
 | `FreeBox.setPoint` | `pointIndex: int -> p: Pnt -> b: FreeBox -> unit` |
-| `.SetXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> unit` |
+| `_.SetXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> unit` |
 | `FreeBox.setXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> b: FreeBox -> unit` |
-| `.ToString` | `unit -> string` |
-| `.Transform` | `m: Matrix -> unit` |
+| `_.ToString` | `unit -> string` |
+| `_.Transform` | `m: Matrix -> unit` |
 | `FreeBox.transform` | `m: Matrix -> b: FreeBox -> FreeBox` |
-| `.TransformRigid` | `m: RigidMatrix -> unit` |
+| `_.TransformRigid` | `m: RigidMatrix -> unit` |
 | `FreeBox.transformRigid` | `m: RigidMatrix -> b: FreeBox -> FreeBox` |
-| `.XYZs` | `float array` |
+| `_.XYZs` | `float array` |
 | `FreeBox.xyzs` | `b: FreeBox -> float array` |
 | **Other static members** | |
 | `FreeBox.createFrom4PtArray` | `zMin: float -> zMax: float -> pts: Pt array -> FreeBox` |
@@ -2070,198 +2070,198 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | BBox | Signature |
 |:--|:--|
-| `.MinX` | `float` |
-| `.MinY` | `float` |
-| `.MinZ` | `float` |
-| `.MaxX` | `float` |
-| `.MaxY` | `float` |
-| `.MaxZ` | `float` |
-| `.AsBox` | `Box` |
+| `_.MinX` | `float` |
+| `_.MinY` | `float` |
+| `_.MinZ` | `float` |
+| `_.MaxX` | `float` |
+| `_.MaxY` | `float` |
+| `_.MaxZ` | `float` |
+| `_.AsBox` | `Box` |
 | `BBox.asBox` | `b: BBox -> Box` |
-| `.AsBRect` | `BRect` |
+| `_.AsBRect` | `BRect` |
 | `BBox.asBRect` | `b: BBox -> BRect` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `BBox.asFSharpCode` | `b: BBox -> string` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `BBox.asString` | `b: BBox -> string` |
-| `.BackFace` | `Rect3D` |
+| `_.BackFace` | `Rect3D` |
 | `BBox.backFace` | `b: BBox -> Rect3D` |
-| `.BottomFace` | `Rect3D` |
+| `_.BottomFace` | `Rect3D` |
 | `BBox.bottomFace` | `b: BBox -> Rect3D` |
-| `.BottomPoints` | `Pnt array` |
+| `_.BottomPoints` | `Pnt array` |
 | `BBox.bottomPoints` | `b: BBox -> Pnt array` |
-| `.BottomPointsLooped` | `Pnt array` |
+| `_.BottomPointsLooped` | `Pnt array` |
 | `BBox.bottomPointsLooped` | `b: BBox -> Pnt array` |
-| `.Center` | `Pnt` |
+| `_.Center` | `Pnt` |
 | `BBox.center` | `b: BBox -> Pnt` |
-| `.Contains` | `o: BBox -> bool` |
+| `_.Contains` | `o: BBox -> bool` |
 | `BBox.contains` | `boxInside: BBox -> surroundingBox: BBox -> bool` |
-| `.ContainsPnt` | `p: Pnt -> bool` |
+| `_.ContainsPnt` | `p: Pnt -> bool` |
 | `BBox.containsPnt` | `pnt: Pnt -> box: BBox -> bool` |
-| `.ContainsXYZ` | `x: float * y: float * z: float -> bool` |
+| `_.ContainsXYZ` | `x: float * y: float * z: float -> bool` |
 | `BBox.containsXYZ` | `x: float -> y: float -> z: float -> box: BBox -> bool` |
-| `.CountZeroSides` | `int` |
+| `_.CountZeroSides` | `int` |
 | `BBox.countZeroSides` | `b: BBox -> int` |
-| `.Diagonal` | `Vec` |
+| `_.Diagonal` | `Vec` |
 | `BBox.diagonal` | `b: BBox -> Vec` |
-| `.DoesIntersectPlane` | `pl: NPlane -> bool` |
+| `_.DoesIntersectPlane` | `pl: NPlane -> bool` |
 | `BBox.doesIntersectPlane` | `pl: NPlane -> b: BBox -> bool` |
-| `.Edge01` | `Line3D` |
+| `_.Edge01` | `Line3D` |
 | `BBox.edge01` | `b: BBox -> Line3D` |
-| `.Edge03` | `Line3D` |
+| `_.Edge03` | `Line3D` |
 | `BBox.edge03` | `b: BBox -> Line3D` |
-| `.Edge04` | `Line3D` |
+| `_.Edge04` | `Line3D` |
 | `BBox.edge04` | `b: BBox -> Line3D` |
-| `.Edge10` | `Line3D` |
+| `_.Edge10` | `Line3D` |
 | `BBox.edge10` | `b: BBox -> Line3D` |
-| `.Edge12` | `Line3D` |
+| `_.Edge12` | `Line3D` |
 | `BBox.edge12` | `b: BBox -> Line3D` |
-| `.Edge15` | `Line3D` |
+| `_.Edge15` | `Line3D` |
 | `BBox.edge15` | `b: BBox -> Line3D` |
-| `.Edge21` | `Line3D` |
+| `_.Edge21` | `Line3D` |
 | `BBox.edge21` | `b: BBox -> Line3D` |
-| `.Edge23` | `Line3D` |
+| `_.Edge23` | `Line3D` |
 | `BBox.edge23` | `b: BBox -> Line3D` |
-| `.Edge26` | `Line3D` |
+| `_.Edge26` | `Line3D` |
 | `BBox.edge26` | `b: BBox -> Line3D` |
-| `.Edge30` | `Line3D` |
+| `_.Edge30` | `Line3D` |
 | `BBox.edge30` | `b: BBox -> Line3D` |
-| `.Edge32` | `Line3D` |
+| `_.Edge32` | `Line3D` |
 | `BBox.edge32` | `b: BBox -> Line3D` |
-| `.Edge37` | `Line3D` |
+| `_.Edge37` | `Line3D` |
 | `BBox.edge37` | `b: BBox -> Line3D` |
-| `.Edge40` | `Line3D` |
+| `_.Edge40` | `Line3D` |
 | `BBox.edge40` | `b: BBox -> Line3D` |
-| `.Edge45` | `Line3D` |
+| `_.Edge45` | `Line3D` |
 | `BBox.edge45` | `b: BBox -> Line3D` |
-| `.Edge47` | `Line3D` |
+| `_.Edge47` | `Line3D` |
 | `BBox.edge47` | `b: BBox -> Line3D` |
-| `.Edge51` | `Line3D` |
+| `_.Edge51` | `Line3D` |
 | `BBox.edge51` | `b: BBox -> Line3D` |
-| `.Edge54` | `Line3D` |
+| `_.Edge54` | `Line3D` |
 | `BBox.edge54` | `b: BBox -> Line3D` |
-| `.Edge56` | `Line3D` |
+| `_.Edge56` | `Line3D` |
 | `BBox.edge56` | `b: BBox -> Line3D` |
-| `.Edge62` | `Line3D` |
+| `_.Edge62` | `Line3D` |
 | `BBox.edge62` | `b: BBox -> Line3D` |
-| `.Edge65` | `Line3D` |
+| `_.Edge65` | `Line3D` |
 | `BBox.edge65` | `b: BBox -> Line3D` |
-| `.Edge67` | `Line3D` |
+| `_.Edge67` | `Line3D` |
 | `BBox.edge67` | `b: BBox -> Line3D` |
-| `.Edge73` | `Line3D` |
+| `_.Edge73` | `Line3D` |
 | `BBox.edge73` | `b: BBox -> Line3D` |
-| `.Edge74` | `Line3D` |
+| `_.Edge74` | `Line3D` |
 | `BBox.edge74` | `b: BBox -> Line3D` |
-| `.Edge76` | `Line3D` |
+| `_.Edge76` | `Line3D` |
 | `BBox.edge76` | `b: BBox -> Line3D` |
-| `.Edges` | `Line3D array` |
+| `_.Edges` | `Line3D array` |
 | `BBox.edges` | `b: BBox -> Line3D array` |
-| `.EvaluateAt` | `xParameter: float * yParameter: float * zParameter: float -> Pnt` |
+| `_.EvaluateAt` | `xParameter: float * yParameter: float * zParameter: float -> Pnt` |
 | `BBox.evaluateAt` | `xParameter: float -> yParameter: float -> zParameter: float -> b: BBox -> Pnt` |
-| `.Expand` | `dist: float -> BBox` |
+| `_.Expand` | `dist: float -> BBox` |
 | `BBox.expand` | `dist: float -> b: BBox -> BBox` |
-| `.ExpandClamped` | `dist: float -> BBox` |
+| `_.ExpandClamped` | `dist: float -> BBox` |
 | `BBox.expandClamped` | `dist: float -> b: BBox -> BBox` |
-| `.ExpandClampedXYZ` | `xDist: float * yDist: float * zDist: float -> BBox` |
+| `_.ExpandClampedXYZ` | `xDist: float * yDist: float * zDist: float -> BBox` |
 | `BBox.expandClampedXYZ` | `xDist: float -> yDist: float -> zDist: float -> b: BBox -> BBox` |
-| `.ExpandXAxis` | `startDist: float * endDist: float -> BBox` |
+| `_.ExpandXAxis` | `startDist: float * endDist: float -> BBox` |
 | `BBox.expandXAxis` | `startDist: float -> endDist: float -> b: BBox -> BBox` |
-| `.ExpandXYZ` | `xDist: float * yDist: float * zDist: float -> BBox` |
+| `_.ExpandXYZ` | `xDist: float * yDist: float * zDist: float -> BBox` |
 | `BBox.expandXYZ` | `xDist: float -> yDist: float -> zDist: float -> b: BBox -> BBox` |
-| `.ExpandYAxis` | `startDist: float * endDist: float -> BBox` |
+| `_.ExpandYAxis` | `startDist: float * endDist: float -> BBox` |
 | `BBox.expandYAxis` | `startDist: float -> endDist: float -> b: BBox -> BBox` |
-| `.ExpandZAxis` | `startDist: float * endDist: float -> BBox` |
+| `_.ExpandZAxis` | `startDist: float * endDist: float -> BBox` |
 | `BBox.expandZAxis` | `startDist: float -> endDist: float -> b: BBox -> BBox` |
-| `.Faces` | `Rect3D array` |
+| `_.Faces` | `Rect3D array` |
 | `BBox.faces` | `b: BBox -> Rect3D array` |
-| `.FrontFace` | `Rect3D` |
+| `_.FrontFace` | `Rect3D` |
 | `BBox.frontFace` | `b: BBox -> Rect3D` |
-| `.GetEdge` | `edgeIndex: int -> Line3D` |
+| `_.GetEdge` | `edgeIndex: int -> Line3D` |
 | `BBox.getEdge` | `edgeIndex: int -> b: BBox -> Line3D` |
-| `.GetFace` | `faceIndex: int -> Rect3D` |
+| `_.GetFace` | `faceIndex: int -> Rect3D` |
 | `BBox.getFace` | `faceIndex: int -> b: BBox -> Rect3D` |
-| `.GetLine` | `startPointIndex: int * endPointIndex: int -> Line3D` |
+| `_.GetLine` | `startPointIndex: int * endPointIndex: int -> Line3D` |
 | `BBox.getLine` | `startPointIndex: int -> endPointIndex: int -> b: BBox -> Line3D` |
-| `.GetPoint` | `pointIndex: int -> Pnt` |
+| `_.GetPoint` | `pointIndex: int -> Pnt` |
 | `BBox.getPoint` | `pointIndex: int -> b: BBox -> Pnt` |
-| `.HasVolume` | `bool` |
+| `_.HasVolume` | `bool` |
 | `BBox.hasVolume` | `b: BBox -> bool` |
-| `.Intersection` | `a: BBox -> BBox` |
+| `_.Intersection` | `a: BBox -> BBox` |
 | `BBox.intersection` | `a: BBox -> b: BBox -> BBox` |
-| `.IntersectPlane` | `pl: NPlane -> ResizeArray<Pnt>` |
+| `_.IntersectPlane` | `pl: NPlane -> ResizeArray<Pnt>` |
 | `BBox.intersectPlane` | `pl: NPlane -> b: BBox -> ResizeArray<Pnt>` |
-| `.IntersectRay` | `ray: Line3D -> float * float` |
+| `_.IntersectRay` | `ray: Line3D -> float * float` |
 | `BBox.intersectRay` | `ray: Line3D -> b: BBox -> float * float` |
-| `.IsFlat` | `bool` |
+| `_.IsFlat` | `bool` |
 | `BBox.isFlat` | `b: BBox -> bool` |
-| `.IsLine` | `bool` |
+| `_.IsLine` | `bool` |
 | `BBox.isLine` | `b: BBox -> bool` |
-| `.IsOverlapping` | `a: BBox -> bool` |
+| `_.IsOverlapping` | `a: BBox -> bool` |
 | `BBox.isOverlapping` | `a: BBox -> b: BBox -> bool` |
-| `.IsOverlappingOrClose` | `a: BBox * tolerance: float -> bool` |
+| `_.IsOverlappingOrClose` | `a: BBox * tolerance: float -> bool` |
 | `BBox.isOverlappingOrClose` | `tolerance: float -> a: BBox -> b: BBox -> bool` |
-| `.IsPoint` | `bool` |
+| `_.IsPoint` | `bool` |
 | `BBox.isPoint` | `b: BBox -> bool` |
-| `.IsTouching` | `other: BBox * ?tolerance: float -> bool` |
+| `_.IsTouching` | `other: BBox * ?tolerance: float -> bool` |
 | `BBox.isTouching` | `tolerance: float -> other: BBox -> thisBox: BBox -> bool` |
-| `.IsValid` | `bool` |
+| `_.IsValid` | `bool` |
 | `BBox.isValid` | `b: BBox -> bool` |
-| `.IsZero` | `bool` |
+| `_.IsZero` | `bool` |
 | `BBox.isZero` | `b: BBox -> bool` |
-| `.LeftFace` | `Rect3D` |
+| `_.LeftFace` | `Rect3D` |
 | `BBox.leftFace` | `b: BBox -> Rect3D` |
-| `.LongestEdge` | `float` |
+| `_.LongestEdge` | `float` |
 | `BBox.longestEdge` | `b: BBox -> float` |
-| `.MaxPnt` | `Pnt` |
+| `_.MaxPnt` | `Pnt` |
 | `BBox.maxPnt` | `b: BBox -> Pnt` |
-| `.MinPnt` | `Pnt` |
+| `_.MinPnt` | `Pnt` |
 | `BBox.minPnt` | `b: BBox -> Pnt` |
-| `.Pnt0` | `Pnt` |
+| `_.Pnt0` | `Pnt` |
 | `BBox.pnt0` | `b: BBox -> Pnt` |
-| `.Pnt1` | `Pnt` |
+| `_.Pnt1` | `Pnt` |
 | `BBox.pnt1` | `b: BBox -> Pnt` |
-| `.Pnt2` | `Pnt` |
+| `_.Pnt2` | `Pnt` |
 | `BBox.pnt2` | `b: BBox -> Pnt` |
-| `.Pnt3` | `Pnt` |
+| `_.Pnt3` | `Pnt` |
 | `BBox.pnt3` | `b: BBox -> Pnt` |
-| `.Pnt4` | `Pnt` |
+| `_.Pnt4` | `Pnt` |
 | `BBox.pnt4` | `b: BBox -> Pnt` |
-| `.Pnt5` | `Pnt` |
+| `_.Pnt5` | `Pnt` |
 | `BBox.pnt5` | `b: BBox -> Pnt` |
-| `.Pnt6` | `Pnt` |
+| `_.Pnt6` | `Pnt` |
 | `BBox.pnt6` | `b: BBox -> Pnt` |
-| `.Pnt7` | `Pnt` |
+| `_.Pnt7` | `Pnt` |
 | `BBox.pnt7` | `b: BBox -> Pnt` |
-| `.Points` | `Pnt array` |
+| `_.Points` | `Pnt array` |
 | `BBox.points` | `b: BBox -> Pnt array` |
-| `.RightFace` | `Rect3D` |
+| `_.RightFace` | `Rect3D` |
 | `BBox.rightFace` | `b: BBox -> Rect3D` |
-| `.ShortestEdge` | `float` |
+| `_.ShortestEdge` | `float` |
 | `BBox.shortestEdge` | `b: BBox -> float` |
-| `.SizeX` | `float` |
+| `_.SizeX` | `float` |
 | `BBox.sizeX` | `b: BBox -> float` |
-| `.SizeY` | `float` |
+| `_.SizeY` | `float` |
 | `BBox.sizeY` | `b: BBox -> float` |
-| `.SizeZ` | `float` |
+| `_.SizeZ` | `float` |
 | `BBox.sizeZ` | `b: BBox -> float` |
-| `.TopFace` | `Rect3D` |
+| `_.TopFace` | `Rect3D` |
 | `BBox.topFace` | `b: BBox -> Rect3D` |
-| `.TopPoints` | `Pnt array` |
+| `_.TopPoints` | `Pnt array` |
 | `BBox.topPoints` | `b: BBox -> Pnt array` |
-| `.TopPointsLooped` | `Pnt array` |
+| `_.TopPointsLooped` | `Pnt array` |
 | `BBox.topPointsLooped` | `b: BBox -> Pnt array` |
-| `.ToString` | `unit -> string` |
-| `.TouchingSide` | `other: BBox * ?tolerance: float -> int` |
+| `_.ToString` | `unit -> string` |
+| `_.TouchingSide` | `other: BBox * ?tolerance: float -> int` |
 | `BBox.touchingSide` | `tolerance: float -> other: BBox -> thisBox: BBox -> int` |
-| `.TryIntersection` | `a: BBox -> BBox voption` |
+| `_.TryIntersection` | `a: BBox -> BBox voption` |
 | `BBox.tryIntersection` | `a: BBox -> b: BBox -> BBox voption` |
-| `.TryIntersectRay` | `ray: Line3D -> (float * float) voption` |
+| `_.TryIntersectRay` | `ray: Line3D -> (float * float) voption` |
 | `BBox.tryIntersectRay` | `ray: Line3D -> b: BBox -> (float * float) voption` |
-| `.Union` | `a: BBox -> BBox` |
+| `_.Union` | `a: BBox -> BBox` |
 | `BBox.union` | `a: BBox -> b: BBox -> BBox` |
-| `.UnionPnt` | `p: Pnt -> BBox` |
+| `_.UnionPnt` | `p: Pnt -> BBox` |
 | `BBox.unionPnt` | `p: Pnt -> b: BBox -> BBox` |
-| `.Volume` | `float` |
+| `_.Volume` | `float` |
 | `BBox.volume` | `b: BBox -> float` |
 | **Other static members** | |
 | `BBox.create` | `a: Pnt -> b: Pnt -> BBox` |
@@ -2353,170 +2353,170 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 
 | OffsetDirection | Signature |
 |:--|:--|
-| `.PreviousInPlane` | `UnitVec` |
-| `.NextInPlane` | `UnitVec` |
-| `.Perpendicular` | `UnitVec` |
+| `_.PreviousInPlane` | `UnitVec` |
+| `_.NextInPlane` | `UnitVec` |
+| `_.Perpendicular` | `UnitVec` |
 
 ## Polyline3D
 
 | Polyline3D | Signature |
 |:--|:--|
 | `new` | `capacity: int -> Polyline3D` |
-| `.AddPoint` | `pnt: Pnt -> unit` |
+| `_.AddPoint` | `pnt: Pnt -> unit` |
 | `Polyline3D.addPoint` | `pnt: Pnt -> p: Polyline3D -> unit` |
-| `.AddXYZ` | `x: float * y: float * z: float -> unit` |
+| `_.AddXYZ` | `x: float * y: float * z: float -> unit` |
 | `Polyline3D.addXYZ` | `x: float -> y: float -> z: float -> p: Polyline3D -> unit` |
-| `.AreaIn2D` | `float` |
+| `_.AreaIn2D` | `float` |
 | `Polyline3D.areaIn2D` | `pl: Polyline3D -> float` |
-| `.AsFSharpCode` | `string` |
+| `_.AsFSharpCode` | `string` |
 | `Polyline3D.asFSharpCode` | `pl: Polyline3D -> string` |
-| `.AsPoints` | `ResizeArray<Pnt>` |
+| `_.AsPoints` | `ResizeArray<Pnt>` |
 | `Polyline3D.asPoints` | `p: Polyline3D -> ResizeArray<Pnt>` |
-| `.AsString` | `string` |
+| `_.AsString` | `string` |
 | `Polyline3D.asString` | `pl: Polyline3D -> string` |
-| `.AverageNormal` | `Vec` |
+| `_.AverageNormal` | `Vec` |
 | `Polyline3D.averageNormal` | `pl: Polyline3D -> Vec` |
-| `.AveragePlane` | `?tolerance: float -> NPlane` |
+| `_.AveragePlane` | `?tolerance: float -> NPlane` |
 | `Polyline3D.averagePlane` | `tolerance: float -> pl: Polyline3D -> NPlane` |
-| `.BoundingBox` | `BBox` |
+| `_.BoundingBox` | `BBox` |
 | `Polyline3D.boundingBox` | `pl: Polyline3D -> BBox` |
-| `.Center` | `Pnt` |
+| `_.Center` | `Pnt` |
 | `Polyline3D.center` | `pl: Polyline3D -> Pnt` |
-| `.Clone` | `unit -> Polyline3D` |
+| `_.Clone` | `unit -> Polyline3D` |
 | `Polyline3D.clone` | `pl: Polyline3D -> Polyline3D` |
-| `.Close` | `?toleranceForAddingPoint: float -> unit` |
+| `_.Close` | `?toleranceForAddingPoint: float -> unit` |
 | `Polyline3D.close` | `toleranceForAddingPoint: float -> pl: Polyline3D -> Polyline3D` |
-| `.ClosestParameter` | `p: Pnt -> float` |
+| `_.ClosestParameter` | `p: Pnt -> float` |
 | `Polyline3D.closestParameter` | `pnt: Pnt -> pl: Polyline3D -> float` |
-| `.ClosestParameterXYZ` | `x: float * y: float * z: float -> float` |
+| `_.ClosestParameterXYZ` | `x: float * y: float * z: float -> float` |
 | `Polyline3D.closestParameterXYZ` | `x: float -> y: float -> z: float -> pl: Polyline3D -> float` |
-| `.ClosestPoint` | `p: Pnt -> Pnt` |
+| `_.ClosestPoint` | `p: Pnt -> Pnt` |
 | `Polyline3D.closestPoint` | `pnt: Pnt -> pl: Polyline3D -> Pnt` |
-| `.ClosestPointIndex` | `p: Pnt -> int` |
+| `_.ClosestPointIndex` | `p: Pnt -> int` |
 | `Polyline3D.closestPointIndex` | `pnt: Pnt -> pl: Polyline3D -> int` |
-| `.DistanceToPnt` | `p: Pnt -> float` |
+| `_.DistanceToPnt` | `p: Pnt -> float` |
 | `Polyline3D.distanceToPnt` | `pnt: Pnt -> pl: Polyline3D -> float` |
-| `.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
+| `_.DistanceToXYZ` | `x: float * y: float * z: float -> float` |
 | `Polyline3D.distanceToXYZ` | `x: float -> y: float -> z: float -> pl: Polyline3D -> float` |
-| `.Duplicate` | `unit -> Polyline3D` |
+| `_.Duplicate` | `unit -> Polyline3D` |
 | `Polyline3D.duplicate` | `pl: Polyline3D -> Polyline3D` |
-| `.End` | `Pnt with get, set` |
-| `.EnsureClockwiseIn2D` | `unit -> unit` |
+| `_.End` | `Pnt with get, set` |
+| `_.EnsureClockwiseIn2D` | `unit -> unit` |
 | `Polyline3D.ensureClockwiseIn2D` | `pl: Polyline3D -> Polyline3D` |
-| `.EnsureCounterClockwiseIn2D` | `unit -> unit` |
+| `_.EnsureCounterClockwiseIn2D` | `unit -> unit` |
 | `Polyline3D.ensureCounterClockwiseIn2D` | `pl: Polyline3D -> Polyline3D` |
-| `.EvaluateAt` | `t: float -> Pnt` |
+| `_.EvaluateAt` | `t: float -> Pnt` |
 | `Polyline3D.evaluateAt` | `t: float -> pl: Polyline3D -> Pnt` |
-| `.FirstPoint` | `Pnt with get, set` |
+| `_.FirstPoint` | `Pnt with get, set` |
 | `Polyline3D.firstPoint` | `pl: Polyline3D -> Pnt` |
-| `.FirstSegment` | `Line3D` |
+| `_.FirstSegment` | `Line3D` |
 | `Polyline3D.firstSegment` | `pl: Polyline3D -> Line3D` |
-| `.GetPoint` | `pointIndex: int -> Pnt` |
+| `_.GetPoint` | `pointIndex: int -> Pnt` |
 | `Polyline3D.getPoint` | `pointIndex: int -> p: Polyline3D -> Pnt` |
-| `.GetSegment` | `i: int -> Line3D` |
+| `_.GetSegment` | `i: int -> Line3D` |
 | `Polyline3D.getSegment` | `i: int -> pl: Polyline3D -> Line3D` |
-| `.GetX` | `pointIndex: int -> float` |
+| `_.GetX` | `pointIndex: int -> float` |
 | `Polyline3D.getX` | `pointIndex: int -> p: Polyline3D -> float` |
-| `.GetY` | `pointIndex: int -> float` |
+| `_.GetY` | `pointIndex: int -> float` |
 | `Polyline3D.getY` | `pointIndex: int -> p: Polyline3D -> float` |
-| `.GetZ` | `pointIndex: int -> float` |
+| `_.GetZ` | `pointIndex: int -> float` |
 | `Polyline3D.getZ` | `pointIndex: int -> p: Polyline3D -> float` |
-| `.IsAlmostClosed` | `tolerance: float -> bool` |
+| `_.IsAlmostClosed` | `tolerance: float -> bool` |
 | `Polyline3D.isAlmostClosed` | `tolerance: float -> pl: Polyline3D -> bool` |
-| `.IsClockwiseIn2D` | `bool` |
+| `_.IsClockwiseIn2D` | `bool` |
 | `Polyline3D.isClockwiseIn2D` | `pl: Polyline3D -> bool` |
-| `.IsClosed` | `bool` |
+| `_.IsClosed` | `bool` |
 | `Polyline3D.isClosed` | `pl: Polyline3D -> bool` |
-| `.IsCounterClockwiseIn2D` | `bool` |
+| `_.IsCounterClockwiseIn2D` | `bool` |
 | `Polyline3D.isCounterClockwiseIn2D` | `pl: Polyline3D -> bool` |
-| `.IsPlanar` | `?tolerance: float -> bool` |
+| `_.IsPlanar` | `?tolerance: float -> bool` |
 | `Polyline3D.isPlanar` | `tolerance: float -> pl: Polyline3D -> bool` |
-| `.LastPoint` | `Pnt with get, set` |
+| `_.LastPoint` | `Pnt with get, set` |
 | `Polyline3D.lastPoint` | `pl: Polyline3D -> Pnt` |
-| `.LastSegment` | `Line3D` |
+| `_.LastSegment` | `Line3D` |
 | `Polyline3D.lastSegment` | `pl: Polyline3D -> Line3D` |
-| `.Length` | `float` |
+| `_.Length` | `float` |
 | `Polyline3D.length` | `p: Polyline3D -> float` |
-| `.Move` | `v: Vec -> unit` |
+| `_.Move` | `v: Vec -> unit` |
 | `Polyline3D.move` | `v: Vec -> pl: Polyline3D -> Polyline3D` |
-| `.MovePoint` | `pointIndex: int * v: Vec -> unit` |
+| `_.MovePoint` | `pointIndex: int * v: Vec -> unit` |
 | `Polyline3D.movePoint` | `pointIndex: int -> v: Vec -> p: Polyline3D -> unit` |
-| `.MovePointPreservingClosure` | `pointIndex: int * v: Vec -> unit` |
+| `_.MovePointPreservingClosure` | `pointIndex: int * v: Vec -> unit` |
 | `Polyline3D.movePointPreservingClosure` | `pointIndex: int -> v: Vec -> p: Polyline3D -> unit` |
-| `.MoveX` | `distance: float -> unit` |
+| `_.MoveX` | `distance: float -> unit` |
 | `Polyline3D.moveX` | `distance: float -> pl: Polyline3D -> Polyline3D` |
-| `.MoveXYZ` | `pointIndex: int * x: float * y: float * z: float -> unit` |
+| `_.MoveXYZ` | `pointIndex: int * x: float * y: float * z: float -> unit` |
 | `Polyline3D.moveXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> p: Polyline3D -> unit` |
-| `.MoveXYZPreservingClosure` | `pointIndex: int * x: float * y: float * z: float -> unit` |
+| `_.MoveXYZPreservingClosure` | `pointIndex: int * x: float * y: float * z: float -> unit` |
 | `Polyline3D.moveXYZPreservingClosure` | `pointIndex: int -> x: float -> y: float -> z: float -> p: Polyline3D -> unit` |
-| `.MoveY` | `distance: float -> unit` |
+| `_.MoveY` | `distance: float -> unit` |
 | `Polyline3D.moveY` | `distance: float -> pl: Polyline3D -> Polyline3D` |
-| `.MoveZ` | `distance: float -> unit` |
+| `_.MoveZ` | `distance: float -> unit` |
 | `Polyline3D.moveZ` | `distance: float -> pl: Polyline3D -> Polyline3D` |
-| `.PointCount` | `int` |
+| `_.PointCount` | `int` |
 | `Polyline3D.pointCount` | `p: Polyline3D -> int` |
-| `.RemoveDuplicateAndCollinearPoints` | `angleTolerance: float<cosine> -> distanceTolerance: float -> unit` |
+| `_.RemoveDuplicateAndCollinearPoints` | `angleTolerance: float<cosine> -> distanceTolerance: float -> unit` |
 | `Polyline3D.removeDuplicateAndCollinearPoints` | `angleTolerance: float<cosine> -> distanceTolerance: float -> pl: Polyline3D -> Polyline3D` |
-| `.RemoveDuplicatePoints` | `distanceTolerance: float -> unit` |
+| `_.RemoveDuplicatePoints` | `distanceTolerance: float -> unit` |
 | `Polyline3D.removeDuplicatePoints` | `distanceTolerance: float -> pl: Polyline3D -> Polyline3D` |
-| `.RemoveDuplicatePointsAndReport` | `distanceTolerance: float -> ResizeArray<Pnt>` |
+| `_.RemoveDuplicatePointsAndReport` | `distanceTolerance: float -> ResizeArray<Pnt>` |
 | `Polyline3D.removeDuplicatePointsAndReport` | `distanceTolerance: float -> pl: Polyline3D -> Polyline3D * ResizeArray<Pnt>` |
-| `.RemoveDuplicatePointsFaithfully` | `distanceTolerance: float -> unit` |
+| `_.RemoveDuplicatePointsFaithfully` | `distanceTolerance: float -> unit` |
 | `Polyline3D.removeDuplicatePointsFaithfully` | `distanceTolerance: float -> pl: Polyline3D -> Polyline3D` |
-| `.RemoveUTurns` | `minCos: float<cosine> -> unit` |
+| `_.RemoveUTurns` | `minCos: float<cosine> -> unit` |
 | `Polyline3D.removeUTurns` | `minCos: float<cosine> -> polyLine: Polyline3D -> Polyline3D` |
-| `.RemoveUTurnsDeeply` | `minCos: float<cosine> -> unit` |
+| `_.RemoveUTurnsDeeply` | `minCos: float<cosine> -> unit` |
 | `Polyline3D.removeUTurnsDeeply` | `minCos: float<cosine> -> polyLine: Polyline3D -> Polyline3D` |
-| `.Reverse` | `unit -> unit` |
+| `_.Reverse` | `unit -> unit` |
 | `Polyline3D.reverse` | `p: Polyline3D -> Polyline3D` |
-| `.Rotate` | `q: Quaternion -> unit` |
+| `_.Rotate` | `q: Quaternion -> unit` |
 | `Polyline3D.rotate` | `q: Quaternion -> pl: Polyline3D -> Polyline3D` |
-| `.RotateAround` | `cen: Pnt -> q: Quaternion -> unit` |
+| `_.RotateAround` | `cen: Pnt -> q: Quaternion -> unit` |
 | `Polyline3D.rotateAround` | `cen: Pnt -> q: Quaternion -> pl: Polyline3D -> Polyline3D` |
-| `.RotateOnZ` | `r: Rotation2D -> unit` |
+| `_.RotateOnZ` | `r: Rotation2D -> unit` |
 | `Polyline3D.rotateOnZ` | `r: Rotation2D -> pl: Polyline3D -> Polyline3D` |
-| `.RotateOnZAround` | `cen: Pnt -> r: Rotation2D -> unit` |
+| `_.RotateOnZAround` | `cen: Pnt -> r: Rotation2D -> unit` |
 | `Polyline3D.rotateOnZAround` | `cen: Pnt -> r: Rotation2D -> pl: Polyline3D -> Polyline3D` |
-| `.Scale` | `factor: float -> unit` |
+| `_.Scale` | `factor: float -> unit` |
 | `Polyline3D.scale` | `factor: float -> pl: Polyline3D -> Polyline3D` |
-| `.ScaleOn` | `cen: Pnt -> factor: float -> unit` |
+| `_.ScaleOn` | `cen: Pnt -> factor: float -> unit` |
 | `Polyline3D.scaleOn` | `cen: Pnt -> factor: float -> pl: Polyline3D -> Polyline3D` |
-| `.SecondLastPoint` | `Pnt with get, set` |
+| `_.SecondLastPoint` | `Pnt with get, set` |
 | `Polyline3D.secondLastPoint` | `pl: Polyline3D -> Pnt` |
-| `.SecondPoint` | `Pnt with get, set` |
+| `_.SecondPoint` | `Pnt with get, set` |
 | `Polyline3D.secondPoint` | `pl: Polyline3D -> Pnt` |
-| `.SegmentCount` | `int` |
+| `_.SegmentCount` | `int` |
 | `Polyline3D.segmentCount` | `p: Polyline3D -> int` |
-| `.Segments` | `ResizeArray<Line3D>` |
+| `_.Segments` | `ResizeArray<Line3D>` |
 | `Polyline3D.segments` | `pl: Polyline3D -> ResizeArray<Line3D>` |
-| `.SegmentVectors` | `ResizeArray<Vec>` |
+| `_.SegmentVectors` | `ResizeArray<Vec>` |
 | `Polyline3D.segmentVectors` | `pl: Polyline3D -> ResizeArray<Vec>` |
-| `.SegmentVectorsXYZ` | `ResizeArray<float>` |
+| `_.SegmentVectorsXYZ` | `ResizeArray<float>` |
 | `Polyline3D.segmentVectorsXYZ` | `p: Polyline3D -> ResizeArray<float>` |
-| `.SetPoint` | `pointIndex: int * pnt: Pnt -> unit` |
+| `_.SetPoint` | `pointIndex: int * pnt: Pnt -> unit` |
 | `Polyline3D.setPoint` | `pointIndex: int -> pnt: Pnt -> p: Polyline3D -> unit` |
-| `.SetPointPreservingClosure` | `pointIndex: int * pnt: Pnt -> unit` |
+| `_.SetPointPreservingClosure` | `pointIndex: int * pnt: Pnt -> unit` |
 | `Polyline3D.setPointPreservingClosure` | `pointIndex: int -> pnt: Pnt -> p: Polyline3D -> unit` |
-| `.SetXYZ` | `pointIndex: int * x: float * y: float * z: float -> unit` |
+| `_.SetXYZ` | `pointIndex: int * x: float * y: float * z: float -> unit` |
 | `Polyline3D.setXYZ` | `pointIndex: int -> x: float -> y: float -> z: float -> p: Polyline3D -> unit` |
-| `.SetXYZPreservingClosure` | `pointIndex: int * x: float * y: float * z: float -> unit` |
+| `_.SetXYZPreservingClosure` | `pointIndex: int * x: float * y: float * z: float -> unit` |
 | `Polyline3D.setXYZPreservingClosure` | `pointIndex: int -> x: float -> y: float -> z: float -> p: Polyline3D -> unit` |
-| `.SignedAreaIn2D` | `float` |
+| `_.SignedAreaIn2D` | `float` |
 | `Polyline3D.signedAreaIn2D` | `pl: Polyline3D -> float` |
-| `.Start` | `Pnt with get, set` |
+| `_.Start` | `Pnt with get, set` |
 | `Polyline3D.start` | `pl: Polyline3D -> Pnt` |
-| `.ToString` | `unit -> string` |
-| `.Transform` | `m: Matrix -> unit` |
+| `_.ToString` | `unit -> string` |
+| `_.Transform` | `m: Matrix -> unit` |
 | `Polyline3D.transform` | `m: Matrix -> pl: Polyline3D -> Polyline3D` |
-| `.TransformRigid` | `m: RigidMatrix -> unit` |
+| `_.TransformRigid` | `m: RigidMatrix -> unit` |
 | `Polyline3D.transformRigid` | `m: RigidMatrix -> pl: Polyline3D -> Polyline3D` |
-| `.TryAverageNormal` | `Vec voption` |
+| `_.TryAverageNormal` | `Vec voption` |
 | `Polyline3D.tryAverageNormal` | `pl: Polyline3D -> Vec voption` |
-| `.TryAveragePlane` | `?tolerance: float -> NPlane voption` |
+| `_.TryAveragePlane` | `?tolerance: float -> NPlane voption` |
 | `Polyline3D.tryAveragePlane` | `tolerance: float -> pl: Polyline3D -> NPlane voption` |
-| `.TryPlane` | `?tolerance: float -> NPlane voption` |
+| `_.TryPlane` | `?tolerance: float -> NPlane voption` |
 | `Polyline3D.tryPlane` | `tolerance: float -> pl: Polyline3D -> NPlane voption` |
-| `.XYZs` | `ResizeArray<float>` |
+| `_.XYZs` | `ResizeArray<float>` |
 | `Polyline3D.xyzs` | `p: Polyline3D -> ResizeArray<float>` |
 | **Other static members** | |
 | `Polyline3D.createEmpty` | `capacity: int -> Polyline3D` |

@@ -4,9 +4,9 @@ The general utilities and helper types of Euclid, used by both the 2D and the 3D
 exceptions, tolerances, angle measures and formatting.
 The geometry types are in [ApiTable2D.md](ApiTable2D.md) and [ApiTable3D.md](ApiTable3D.md).
 
-- Instance members and fields start with `.`, e.g. `.DistanceTo`.
+- Instance members and fields start with `_.`, e.g. `_.DistanceTo`.
 - Static members are qualified with their type name. They are listed right below their instance counterpart,
-  also when its name differs, like `Vc.areParallel` below `.IsParallelTo`.
+  also when its name differs, like `Vc.areParallel` below `_.IsParallelTo`.
   The static members without an instance counterpart follow at the end of each table.
 - A property shows only its type. `with get, set` marks a property that can be set. `?name` marks an optional parameter.
 

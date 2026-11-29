@@ -97,11 +97,11 @@ let renamed = [
 /// The expression is matched against the name with its first letter in uppercase.
 /// A static member is listed below its instance counterpart if the type has an instance member of the replaced name.
 let instanceNames = [
-    @"^Are(\w+?)(Fast)?$"          , "Is${1}To${2}"   // Vc.areParallel below .IsParallelTo, Line2D.areCoincidentFast below .IsCoincidentToFast
-    @"^(Is\w+To)(Unit)?(Vc|Vec)$"  , "${1}"           // Vc.isParallelToUnitVc and Line2D.isParallelToVc below .IsParallelTo
-    @"^Distance(Sq)?$"             , "DistanceTo${1}" // Pt.distance below .DistanceTo
-    @"^(Direction\w+)FromTo$"      , "${1}To"         // Pt.direction2PiFromTo below .Direction2PiTo
-    @"^AngleDiamond$"              , "AngleDiamondTo" // Vc.angleDiamond below .AngleDiamondTo
+    @"^Are(\w+?)(Fast)?$"          , "Is${1}To${2}"   // Vc.areParallel below _.IsParallelTo, Line2D.areCoincidentFast below _.IsCoincidentToFast
+    @"^(Is\w+To)(Unit)?(Vc|Vec)$"  , "${1}"           // Vc.isParallelToUnitVc and Line2D.isParallelToVc below _.IsParallelTo
+    @"^Distance(Sq)?$"             , "DistanceTo${1}" // Pt.distance below _.DistanceTo
+    @"^(Direction\w+)FromTo$"      , "${1}To"         // Pt.direction2PiFromTo below _.Direction2PiTo
+    @"^AngleDiamond$"              , "AngleDiamondTo" // Vc.angleDiamond below _.AngleDiamondTo
     ]
 
 /// Members that only exist in 2D on purpose, as 2D type, regular expression for the name and reason.
@@ -357,7 +357,7 @@ let rec walk (parentPath: string list) (e: FSharpEntity) =
                    && not (isHidden f.FieldAttributes) && not (isHidden f.PropertyAttributes) then
                     let ty = fmt f.FieldType
                     let field = fieldItem f.DisplayName (if f.IsMutable then $"mutable {ty}" else ty) f.DeclarationLocation
-                    s.Fields.Add { field with Name = $".{f.DisplayName}" }
+                    s.Fields.Add { field with Name = $"_.{f.DisplayName}" }
 
         for n in e.NestedEntities do
             if n.Accessibility.IsPublic && not (isHidden n.Attributes) then
@@ -441,7 +441,7 @@ let itemsOf (s: Section) : Item list =
             let name =
                 match kind with
                 | Static when not (m.DisplayName.StartsWith "(") -> $"{prefix}.{displayName m}"
-                | Instance -> $".{displayName m}"
+                | Instance -> $"_.{displayName m}"
                 | _ -> displayName m
             { Kind = kind; Name = name; Bare = m.DisplayName; Key = m.DisplayName; Signature = signature; Order = position m.DeclarationLocation }
         let kind = if m.IsInstanceMember then Instance else Static
@@ -736,9 +736,9 @@ let plural (n: int) (word: string) =
 
 /// Notes on the notation, shared by all files.
 let notation = [
-    "- Instance members and fields start with `.`, e.g. `.DistanceTo`."
+    "- Instance members and fields start with `_.`, e.g. `_.DistanceTo`."
     "- Static members are qualified with their type name. They are listed right below their instance counterpart,"
-    "  also when its name differs, like `Vc.areParallel` below `.IsParallelTo`."
+    "  also when its name differs, like `Vc.areParallel` below `_.IsParallelTo`."
     "  The static members without an instance counterpart follow at the end of each table."
     "- A property shows only its type. `with get, set` marks a property that can be set. `?name` marks an optional parameter."
     ]
