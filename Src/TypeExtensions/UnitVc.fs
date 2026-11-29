@@ -609,24 +609,8 @@ module AutoOpenUnitVc =
         /// Ignores order of input vectors. anglePi(a, b) = anglePi(b, a)
         /// Range 0.0 to Pi( = 180 degrees)
         static member inline anglePi (a:UnitVc) (b:UnitVc) : float =
-            // The "straight forward" method of acos(u.v) has large precision
-            // issues when the dot product is near +/-1.  This is due to the
-            // steep slope of the acos function as we approach +/- 1.  Slight
-            // precision errors in the dot product calculation cause large
-            // variation in the output value.
-            // To avoid this we use an alternative method which finds the
-            // angle bisector by (u-v)/2
-            // Because u and v and unit-vectors, (u-v)/2 forms a right angle
-            // with the angle bisector.  The hypotenuse is 1, therefore
-            // 2*asin(|u-v|/2) gives us the angle between u and v.
-            // The largest possible value of |u-v| occurs with perpendicular
-            // vectors and is sqrt(2)/2 which is well away from extreme slope
-            // at +/-1. (See Windows OS Bug 01706299 for details) (from WPF reference source code)
             XY.anglePiOfUnit a.X a.Y b.X b.Y
-            //let mutable r = b.Direction2Pi  - a.Direction2Pi  // this alternative calculation is about 10x slower for unit-vectors
-            //if r < 0.      then  r <- r + UtilEuclid.twoPi
-            //if r > Math.PI then  r <- UtilEuclid.twoPi - r
-            //r
+
 
         /// Returns positive angle between two 2D unit-vectors in radians.
         /// Ignores orientation.
@@ -634,11 +618,7 @@ module AutoOpenUnitVc =
         /// Range 0.0 to Pi/2 ( = 90 degrees)
         static member inline angleHalfPi (a:UnitVc) (b:UnitVc) : float =
             XY.angleHalfPiOfUnit a.X a.Y b.X b.Y
-            //let mutable r = b.Direction2Pi  - a.Direction2Pi // this alternative calculation is about 10x slower for unit-vectors
-            //if r < 0.      then  r <- r + UtilEuclid.twoPi
-            //if r > Math.PI then  r <- UtilEuclid.twoPi - r
-            //if r > halfPi  then  r <- Math.PI - r
-            //r
+            
 
         /// Returns positive angle for rotating counter-clockwise from vector 'a' to vector 'b'.
         /// In radians.

@@ -1217,61 +1217,6 @@ type FreeBox private (xyzs:float[]) =
         b.GetLine startPointIndex endPointIndex
 
 
-
-    // these members don't make sense for a FreeBox:
-
-    // /// The first point of the Box array.
-    // member b.Origin : Pnt =
-    //     getPt 0 xyzs
-
-    // /// The first point of the Box array.
-    // static member inline origin (b:FreeBox) : Pnt = b.Origin
-
-    // /// The vector from Pnt0 to Pnt1 defining the X axis direction and length.
-    // member b.XAxis : Vec =
-    //     b.Pnt1 - b.Pnt0
-
-
-    // /// The vector from Pnt0 to Pnt1 defining the X axis direction and length.
-    // static member inline xaxis (b:FreeBox) : Vec = b.XAxis
-
-    // /// The vector from Pnt0 to Pnt3 defining the Y axis direction and length.
-    // member b.YAxis : Vec =
-    //     b.Pnt3 - b.Pnt0
-
-    // /// The vector from Pnt0 to Pnt3 defining the Y axis direction and length.
-    // static member inline yaxis (b:FreeBox) : Vec = b.YAxis
-
-    // /// The vector from Pnt0 to Pnt4 defining the Z axis direction and length.
-    // member b.ZAxis : Vec =
-    //     b.Pnt4 - b.Pnt0
-
-    // /// The vector from Pnt0 to Pnt4 defining the Z axis direction and length.
-    // static member inline zaxis (b:FreeBox) : Vec = b.ZAxis
-
-    // /// The length of the Box from Pnt0 to Pnt1 in the X direction.
-    // member b.SizeX : float =
-    //     b.XAxis.Length
-
-    // /// The length of the Box from Pnt0 to Pnt1 in the X direction.
-    // static member inline sizeX (b:FreeBox) : float = b.SizeX
-
-    // /// The length of the Box from Pnt0 to Pnt3 in the Y direction.
-    // member b.SizeY : float =
-    //     b.YAxis.Length
-
-    // /// The length of the Box from Pnt0 to Pnt3 in the Y direction.
-    // static member inline sizeY (b:FreeBox) : float = b.SizeY
-
-    // /// The length of the Box from Pnt0 to Pnt4 in the Z direction.
-    // member b.SizeZ : float =
-    //     b.ZAxis.Length
-
-    // /// The length of the Box from Pnt0 to Pnt4 in the Z direction.
-    // static member inline sizeZ (b:FreeBox) : float = b.SizeZ
-
-    // #endregion
-
 #if !FABLE_COMPILER
 /// Serializes a FreeBox as its interleaved XYZ coordinate array with System.Text.Json.
 and internal FreeBoxJsonConverter() =
