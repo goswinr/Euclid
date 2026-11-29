@@ -7,6 +7,35 @@ open EuclidTestSupport
 let tol = Accuracy.veryHigh
 let tolMed = Accuracy.medium
 
+// Angles in degrees with interpolation factors, for the slerp tests.
+// The factors include full turns in both directions, and the angles include almost parallel and almost opposite vectors.
+let slerpCases =
+    [
+        90.0  , [0.0; 0.25; 0.5; 1.0; 1.5; 2.0; 3.0; 5.0; 50.3; -1.0; -3.0; -4.0; -4.5; -5.0; -5.5; -6.5; -9.0]
+        45.0  , [0.3; 1.0; 11.0; -7.0; -8.5; -10.0]
+        170.0 , [0.5; 1.0; 1.5; -1.0; -2.0; -2.5; -3.0]
+        179.94, [0.5; 1.0; -2.5]
+        179.96, [0.5; 1.0; -2.5]
+        179.99, [0.5; 1.0; 3.0]
+        0.06  , [0.5; 1.0; 1000.0; -1000.0]
+        0.049 , [0.0; 0.5; 1.0; 1000.0; -1000.0]
+        1e-4  , [0.5; 1.0; 1000.0; -1000.0]
+    ]
+
+let toRad (degrees:float) : float =
+    degrees * System.Math.PI / 180.0
+
+/// Rotates a 2D unit-vector counter-clockwise by an angle in radians.
+let rotated2 (u:UnitVc) (radians:float) : UnitVc =
+    let s, c = sin radians, cos radians
+    UnitVc.createUnchecked (u.X*c - u.Y*s, u.X*s + u.Y*c)
+
+/// Rotates a 3D unit-vector by an angle in radians around an axis that is perpendicular to it.
+let rotated3 (axis:UnitVec) (u:UnitVec) (radians:float) : UnitVec =
+    let p = UnitVec.cross (axis, u)
+    let s, c = sin radians, cos radians
+    UnitVec.createUnchecked (u.X*c + p.X*s, u.Y*c + p.Y*s, u.Z*c + p.Z*s)
+
 let tests =
     testList "Basic Vector and Point Types" [
         test "unit-vector angle functions preserve dimensional sign conventions" {
@@ -500,6 +529,182 @@ let tests =
                 "UnitVec lerp is not unitized" |> Expect.isTrue (abs (m3.Length - sqrt 0.5) < 1e-12)
                 let (s3:UnitVec) = UnitVec.slerp UnitVec.XAxis UnitVec.ZAxis 0.5
                 "UnitVec slerp is unitized" |> Expect.isTrue (abs (s3.X - sqrt 0.5) < 1e-12 && abs (s3.Z - sqrt 0.5) < 1e-12)
+            }
+
+            test "slerp on UnitVc and UnitVec rotates by the interpolated angle" {
+                let start2 = UnitVc.create 0.6 -1.7
+                let start3 = UnitVec.create 0.3 -0.5 0.8
+                let axis = UnitVec.createFromVec (Vec.cross (start3.AsVec, Vec(1.0, -0.2, 0.1)))
+                for ang, rels in slerpCases do
+                    let a = toRad ang
+                    let end2 = rotated2 start2 a
+                    let end3 = rotated3 axis start3 a
+                    let mirrored = rotated2 start2 -a // the clockwise direction in 2D
+                    for rel in rels do
+                        let r2 = UnitVc.slerp start2 end2 rel
+                        let rm = UnitVc.slerp start2 mirrored rel
+                        let r3 = UnitVec.slerp start3 end3 rel
+                        $"UnitVc {ang} deg at {rel}" |> Expect.isTrue (UnitVc.equalsWithin 1e-11 r2 (rotated2 start2 (a*rel)))
+                        $"UnitVc -{ang} deg at {rel}" |> Expect.isTrue (UnitVc.equalsWithin 1e-11 rm (rotated2 start2 (-a*rel)))
+                        $"UnitVec {ang} deg at {rel}" |> Expect.isTrue (UnitVec.equalsWithin 1e-11 r3 (rotated3 axis start3 (a*rel)))
+                        $"UnitVc length {ang} deg at {rel}" |> Expect.isTrue (abs (r2.AsVc.Length - 1.0) < 1e-11)
+                        $"UnitVec length {ang} deg at {rel}" |> Expect.isTrue (abs (r3.AsVec.Length - 1.0) < 1e-11)
+            }
+
+            test "slerp on Vc and Vec rotates by the interpolated angle and interpolates the length" {
+                let start2 = UnitVc.create 0.6 -1.7
+                let start3 = UnitVec.create 0.3 -0.5 0.8
+                let axis = UnitVec.createFromVec (Vec.cross (start3.AsVec, Vec(1.0, -0.2, 0.1)))
+                for ang, rels in slerpCases do
+                    let a = toRad ang
+                    let end2 = rotated2 start2 a
+                    let end3 = rotated3 axis start3 a
+                    for rel in rels do
+                        // the length shrinks for positive factors, for negative factors, and never
+                        // at factor 1000 or -1000 the shrinking length becomes negative and flips the result
+                        for sLen, eLen in [5.0, 4.95; 4.95, 5.0; 3.0, 3.0] do
+                            let len = sLen + rel * (eLen - sLen)
+                            let r2 = Vc.slerp (start2 * sLen) (end2 * eLen) rel
+                            let r3 = Vec.slerp (start3 * sLen) (end3 * eLen) rel
+                            $"Vc {ang} deg at {rel}" |> Expect.isTrue (Vc.equalsWithin 1e-10 r2 (rotated2 start2 (a*rel) * len))
+                            $"Vec {ang} deg at {rel}" |> Expect.isTrue (Vec.equalsWithin 1e-10 r3 (rotated3 axis start3 (a*rel) * len))
+            }
+
+            test "slerp with very small factors keeps its relative precision" {
+                for rel in [1e-9; -1e-9; 1e-7; -1e-7] do
+                    let expected = sin (System.Math.PI * 0.5 * rel)
+                    let close x = abs (x - expected) < 1e-12 * abs expected
+                    $"UnitVc {rel}" |> Expect.isTrue (close (UnitVc.slerp UnitVc.XAxis UnitVc.YAxis rel).Y)
+                    $"UnitVec {rel}" |> Expect.isTrue (close (UnitVec.slerp UnitVec.XAxis UnitVec.ZAxis rel).Z)
+                    $"Vc {rel}" |> Expect.isTrue (close (Vc.slerp Vc.XAxis Vc.YAxis rel).Y)
+                    $"Vec {rel}" |> Expect.isTrue (close (Vec.slerp Vec.XAxis Vec.ZAxis rel).Z)
+            }
+
+            test "slerp between identical directions" {
+                let u2 = UnitVc.create 0.6 -1.7
+                let u3 = UnitVec.create 0.3 -0.5 0.8
+                let v2 = Vc(1.5, -2.5)
+                let v3 = Vec(1.5, -2.5, 0.7)
+                for rel in [-1000.0; -1.0; 0.0; 0.5; 1.0; 1000.0] do
+                    $"UnitVc {rel}" |> Expect.isTrue (UnitVc.equalsWithin 1e-12 (UnitVc.slerp u2 u2 rel) u2)
+                    $"UnitVec {rel}" |> Expect.isTrue (UnitVec.equalsWithin 1e-12 (UnitVec.slerp u3 u3 rel) u3)
+                    $"Vc {rel}" |> Expect.isTrue (Vc.equalsWithin 1e-12 (Vc.slerp v2 v2 rel) v2)
+                    $"Vec {rel}" |> Expect.isTrue (Vec.equalsWithin 1e-12 (Vec.slerp v3 v3 rel) v3)
+                // the same as lerp, also where the length becomes zero and negative
+                for rel in [-3.0; -1.0; -0.5; 0.0; 0.5; 1.0; 3.0] do
+                    $"Vc length {rel}" |> Expect.isTrue (Vc.equalsWithin 1e-12 (Vc.slerp v2 (v2 * 2.0) rel) (Vc.lerp v2 (v2 * 2.0) rel))
+                    $"Vec length {rel}" |> Expect.isTrue (Vec.equalsWithin 1e-12 (Vec.slerp v3 (v3 * 2.0) rel) (Vec.lerp v3 (v3 * 2.0) rel))
+                "Vc negative length is flipped" |> Expect.isTrue (Vc.equalsWithin 1e-12 (Vc.slerp v2 (v2 * 2.0) -3.0) (v2 * -2.0))
+                "Vec negative length is flipped" |> Expect.isTrue (Vec.equalsWithin 1e-12 (Vec.slerp v3 (v3 * 2.0) -3.0) (v3 * -2.0))
+            }
+
+            test "slerp with a negative extrapolated length flips the interpolated direction" {
+                // lengths 2 and 1 give the length -1 at factor 3
+                let r2 = Vc.slerp (Vc(2.0, 0.0)) (Vc(0.0, 1.0)) 3.0 // the direction at 270 degrees is -Y
+                "Vc" |> Expect.isTrue (Vc.equalsWithin 1e-12 r2 (Vc(0.0, 1.0)))
+                let r3 = Vec.slerp (Vec(0.0, 0.0, 2.0)) (Vec(1.0, 0.0, 0.0)) 3.0 // the direction at 270 degrees is -X
+                "Vec" |> Expect.isTrue (Vec.equalsWithin 1e-12 r3 (Vec(1.0, 0.0, 0.0)))
+                // the result passes zero continuously
+                "Vc zero length" |> Expect.isTrue (Vc.equalsWithin 1e-12 (Vc.slerp (Vc(2.0, 0.0)) (Vc(0.0, 1.0)) 2.0) Vc.Zero)
+                "Vec zero length" |> Expect.isTrue (Vec.equalsWithin 1e-12 (Vec.slerp (Vec(0.0, 0.0, 2.0)) (Vec(1.0, 0.0, 0.0)) 2.0) Vec.Zero)
+            }
+
+            test "slerp returns the exact start at factor 0" {
+                let u2 = UnitVc.create 0.6 -1.7
+                let u3 = UnitVec.create 0.3 -0.5 0.8
+                let v2 = Vc(1.5, -2.5)
+                let v3 = Vec(1.5, -2.5, 0.7)
+                "UnitVc" |> Expect.isTrue (UnitVc.equalsExact (UnitVc.slerp u2 UnitVc.YAxis 0.0) u2)
+                "UnitVec" |> Expect.isTrue (UnitVec.equalsExact (UnitVec.slerp u3 UnitVec.YAxis 0.0) u3)
+                "Vc" |> Expect.isTrue (Vc.equalsExact (Vc.slerp v2 (Vc(-0.4, 7.0)) 0.0) v2)
+                "Vec" |> Expect.isTrue (Vec.equalsExact (Vec.slerp v3 (Vec(-0.4, 7.0, 2.0)) 0.0) v3)
+            }
+
+            test "slerp between opposite 2D directions turns counter-clockwise" {
+                let u2 = UnitVc.create 0.6 -1.7
+                for rel in [0.0; 0.25; 0.5; 1.0; 1.5; 2.5; -0.5; -3.25] do
+                    let expected = rotated2 u2 (System.Math.PI * rel)
+                    $"UnitVc {rel}" |> Expect.isTrue (UnitVc.equalsWithin 1e-12 (UnitVc.slerp u2 -u2 rel) expected)
+                    let len = 2.0 + rel * (3.0 - 2.0)
+                    let r = Vc.slerp (u2 * 2.0) (u2 * -3.0) rel
+                    $"Vc {rel}" |> Expect.isTrue (Vc.equalsWithin 1e-12 r (expected * len))
+                // within 1e-12 radians of opposite the way is counter-clockwise, even if the shortest way is clockwise
+                let cw = rotated2 u2 (System.Math.PI + 1e-13)
+                "UnitVc within tolerance" |> Expect.isTrue (UnitVc.equalsWithin 1e-12 (UnitVc.slerp u2 cw 0.5) (rotated2 u2 (System.Math.PI * 0.5)))
+                "Vc within tolerance" |> Expect.isTrue (Vc.equalsWithin 1e-12 (Vc.slerp (u2 * 2.0) (cw * 2.0) 0.5) (rotated2 u2 (System.Math.PI * 0.5) * 2.0))
+                // beyond it the shortest way applies
+                let cwFar = rotated2 u2 (System.Math.PI + 1e-9)
+                "UnitVc beyond tolerance" |> Expect.isTrue (UnitVc.equalsWithin 1e-12 (UnitVc.slerp u2 cwFar 0.5) (rotated2 u2 (System.Math.PI * -0.5 + 5e-10)))
+            }
+
+            test "slerp between opposite 3D directions passes the horizontal counter-clockwise perpendicular" {
+                // start and the horizontal unit-vector 90 degrees counter-clockwise from it in the XY plane
+                let cases =
+                    [
+                        UnitVec.create 0.3 -0.5 0.8  , UnitVec.create 0.5 0.3 0.0 // tilted up
+                        UnitVec.create 0.3 -0.5 -0.8 , UnitVec.create 0.5 0.3 0.0 // tilted down
+                        UnitVec.create 0.6 -1.7 0.0  , UnitVec.create 1.7 0.6 0.0 // horizontal
+                        UnitVec.ZAxis                , UnitVec.XAxis              // vertical
+                        -UnitVec.ZAxis               , UnitVec.XAxis
+                    ]
+                for s, q in cases do
+                    for rel in [0.0; 0.25; 0.5; 1.0; 1.5; 2.5; -0.5; -3.25] do
+                        let t = System.Math.PI * rel
+                        let expected = UnitVec.createUnchecked (s.X*cos t + q.X*sin t, s.Y*cos t + q.Y*sin t, s.Z*cos t + q.Z*sin t)
+                        $"UnitVec {s} at {rel}" |> Expect.isTrue (UnitVec.equalsWithin 1e-12 (UnitVec.slerp s -s rel) expected)
+                        let len = 2.0 + rel * (3.0 - 2.0)
+                        let r = Vec.slerp (s * 2.0) (s * -3.0) rel
+                        $"Vec {s} at {rel}" |> Expect.isTrue (Vec.equalsWithin 1e-12 r (expected * len))
+                // a horizontal start turns like its 2D counterpart
+                let h2 = UnitVc.create 0.6 -1.7
+                let h3 = UnitVec.create 0.6 -1.7 0.0
+                for rel in [0.25; 0.5; 0.75] do
+                    let r2 = UnitVc.slerp h2 -h2 rel
+                    let r3 = UnitVec.slerp h3 -h3 rel
+                    $"horizontal like 2D at {rel}" |> Expect.isTrue (UnitVec.equalsWithin 1e-12 r3 (UnitVec.createUnchecked (r2.X, r2.Y, 0.0)))
+                // Within 1e-12 radians of opposite the default way applies, beyond it the shortest way.
+                // The end vectors differ from the opposite of start only in X, so their plane with start is exactly known.
+                // The default way passes -X, the shortest way +X.
+                let s = UnitVec.createUnchecked (0.0, 0.6, 0.8)
+                let sv = Vec(0.0, 3.0, 4.0)
+                "UnitVec within tolerance" |> Expect.isTrue (UnitVec.equalsWithin 1e-12 (UnitVec.slerp s (UnitVec.createUnchecked (1e-13, -0.6, -0.8)) 0.5) -UnitVec.XAxis)
+                "Vec within tolerance" |> Expect.isTrue (Vec.equalsWithin 1e-12 (Vec.slerp sv (Vec(2e-12, -6.0, -8.0)) 0.5) (Vec.XAxis * -7.5))
+                for rel in [0.25; 0.5; 1.0; 1.5] do
+                    let t = rel * (System.Math.PI - 1e-9)
+                    let expected = UnitVec.createUnchecked (sin t, s.Y*cos t, s.Z*cos t)
+                    $"UnitVec beyond tolerance at {rel}" |> Expect.isTrue (UnitVec.equalsWithin 1e-12 (UnitVec.slerp s (UnitVec.createUnchecked (1e-9, -0.6, -0.8)) rel) expected)
+                    $"Vec beyond tolerance at {rel}" |> Expect.isTrue (Vec.equalsWithin 1e-11 (Vec.slerp sv (Vec(1e-8, -6.0, -8.0)) rel) (expected * (5.0 + rel * 5.0)))
+                // A tilted start: the end vector differs from its opposite by an exact amount in X, so the plane is exactly known too.
+                // Taking the perpendicular part directly from the end vector would be off by about 3e-8 here.
+                let st = UnitVec.create 0.3 -0.5 0.8
+                let et = UnitVec.createUnchecked (-st.X + 1e-9, -st.Y, -st.Z)
+                let perp = Vec(1.0 - st.X*st.X, -st.Y*st.X, -st.Z*st.X) // the X-axis minus its part along start
+                let angle = System.Math.PI - (et.X + st.X) * perp.Length // the subtraction is exact
+                let q = perp.Unitized
+                for rel in [0.25; 0.5; 1.0; 1.5] do
+                    let t = rel * angle
+                    let expected = UnitVec.createUnchecked (st.X*cos t + q.X*sin t, st.Y*cos t + q.Y*sin t, st.Z*cos t + q.Z*sin t)
+                    $"tilted UnitVec beyond tolerance at {rel}" |> Expect.isTrue (UnitVec.equalsWithin 1e-12 (UnitVec.slerp st et rel) expected)
+            }
+
+            test "slerp fails on too short and not finite inputs" {
+                let u2 = UnitVc.create 0.6 -1.7
+                let u3 = UnitVec.create 0.3 -0.5 0.8
+                for rel in [nan; infinity; -infinity] do
+                    for e2, e3 in [UnitVc.YAxis, UnitVec.YAxis; u2, u3] do // also on identical directions
+                        $"UnitVc factor {rel}" |> Expect.throws (fun () -> UnitVc.slerp u2 e2 rel |> ignore)
+                        $"UnitVec factor {rel}" |> Expect.throws (fun () -> UnitVec.slerp u3 e3 rel |> ignore)
+                        $"Vc factor {rel}" |> Expect.throws (fun () -> Vc.slerp u2.AsVc e2.AsVc rel |> ignore)
+                        $"Vec factor {rel}" |> Expect.throws (fun () -> Vec.slerp u3.AsVec e3.AsVec rel |> ignore)
+                for short in [0.0; 1e-13] do
+                    $"Vc start {short}" |> Expect.throws (fun () -> Vc.slerp (Vc(short, 0.0)) Vc.YAxis 0.5 |> ignore)
+                    $"Vc end {short}" |> Expect.throws (fun () -> Vc.slerp Vc.YAxis (Vc(short, 0.0)) 0.5 |> ignore)
+                    $"Vec start {short}" |> Expect.throws (fun () -> Vec.slerp (Vec(short, 0.0, 0.0)) Vec.YAxis 0.5 |> ignore)
+                    $"Vec end {short}" |> Expect.throws (fun () -> Vec.slerp Vec.YAxis (Vec(short, 0.0, 0.0)) 0.5 |> ignore)
+                "UnitVc NaN start" |> Expect.throws (fun () -> UnitVc.slerp (UnitVc.createUnchecked(nan, nan)) u2 0.5 |> ignore)
+                "UnitVc NaN end" |> Expect.throws (fun () -> UnitVc.slerp u2 (UnitVc.createUnchecked(nan, nan)) 0.5 |> ignore)
+                "UnitVec NaN start" |> Expect.throws (fun () -> UnitVec.slerp (UnitVec.createUnchecked(nan, nan, nan)) u3 0.5 |> ignore)
+                "UnitVec NaN end" |> Expect.throws (fun () -> UnitVec.slerp u3 (UnitVec.createUnchecked(nan, nan, nan)) 0.5 |> ignore)
             }
 
             test "dot products of mixed vector types" {

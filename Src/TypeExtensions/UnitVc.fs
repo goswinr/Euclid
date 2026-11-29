@@ -712,38 +712,40 @@ module AutoOpenUnitVc =
         static member inline matchVcOrientation (orientationToMatch:Vc) (vecToFlip:UnitVc) : UnitVc =
             if orientationToMatch *** vecToFlip < 0.0 then -vecToFlip else vecToFlip
 
-        /// Linearly interpolates between two vectors.
+        /// Linearly interpolates between two vectors as if they were points.
         /// e.g. rel=0.5 will return the middle vector, rel=1.0 the end vector,
         /// rel=1.5 a vector half the distance beyond the end vector.
-        static member lerp (start:UnitVc) (endValue:UnitVc) (rel:float) : Vc =
+        static member inline lerp (start:UnitVc) (endValue:UnitVc) (rel:float) : Vc =
             Vc (start.X + (endValue.X - start.X) * rel,
                 start.Y + (endValue.Y - start.Y) * rel)
 
-        /// Spherically interpolates between start and end by amount rel (0.0 to 1.0).
-        /// The difference between this and linear interpolation (aka, "lerp") is that the vectors are treated as directions rather than points in space.
-        /// The direction of the returned vector is interpolated by the angle and its magnitude is interpolated between the magnitudes of start and end.
-        /// Interpolation continues before and after the range of 0.0 and 1.0
-        static member slerp (start:UnitVc) (endValue:UnitVc) (rel:float) :UnitVc =
+        /// <summary>Spherically interpolates between two unit-vectors.
+        /// Unlike lerp, the vectors are treated as directions rather than points in space:
+        /// the angle changes at a constant rate along the shortest way, and the result is always a unit-vector.
+        /// Factor 0.0 returns start and 1.0 returns endValue, within floating point precision.
+        /// The factor is not clamped: negative factors and factors above 1.0 extrapolate the rotation.
+        /// Returns start if the two directions are less than 1e-12 radians apart.
+        /// If they are less than 1e-12 radians from opposite, there is no shortest way, and the rotation goes counter-clockwise.
+        /// Fails if the factor or a vector is NaN or infinite.</summary>
+        /// <param name="start">The unit-vector at factor 0.0.</param>
+        /// <param name="endValue">The unit-vector at factor 1.0.</param>
+        /// <param name="rel">The finite interpolation factor.</param>
+        /// <returns>A new 2D unit-vector.</returns>
+        static member slerp (start:UnitVc) (endValue:UnitVc) (rel:float) : UnitVc =
             // https://en.wikipedia.org/wiki/Slerp
-            // implementation tested in Rhino!
+            if isNanInfinity rel then
+                EuclidErrors.fail $"UnitVc.slerp failed. The factor must be finite: {rel}, for start {start.AsString} and endValue {endValue.AsString}."
             let dot = start *** endValue
-            if dot > float Cosine.``0.05`` then  // vectors are in the same direction interpolate length only
+            let cross = start.X*endValue.Y - start.Y*endValue.X // the sine of the counter-clockwise angle from start to endValue
+            if isNanInfinity dot then
+                EuclidErrors.fail $"UnitVc.slerp failed on NaN or infinite input: start {start.AsString} and endValue {endValue.AsString}."
+            if isTooTiny (abs cross) && dot > 0.0 then
                 start
-            elif dot < float Cosine.``179.95`` then
-                fail2 "UnitVc.slerp vectors are 180 deg opposite." start endValue  |> unbox // unbox to make type checker happy
             else
-                let ang = acos(dot) // the angle between the two vectors
-                let p = endValue - start*dot  // a vector perpendicular to start and in the same plane with endValue.
-                let perp = UnitVc.create p.X p.Y
-                let theta = ang*rel // the angle part we want for the result
-                let theta360 = (theta+UtilEuclid.twoPi) % UtilEuclid.twoPi // make sure it is in the range 0.0 to 2 Pi (360 degrees)
-                let cosine = cos (theta360)
-                let sine   = sqrt(1.0 - cosine*cosine)
-                if theta360 < Math.PI then  // in the range 0 to 180 degrees, only applicable if rel is beyond 0.0 or 1.0
-                    let v = start * cosine + perp * sine
-                    UnitVc.createUnchecked(v.X, v.Y)
-                else
-                    let v = start * cosine - perp * sine
-                    UnitVc.createUnchecked(v.X, v.Y)
+                // the angle part we want for the result, 180 degrees counter-clockwise if the vectors are opposite
+                let theta = if isTooTiny (abs cross) then rel * Math.PI else rel * Math.Atan2(cross, dot)
+                let c = cos theta
+                let s = sin theta
+                UnitVc.createUnchecked (start.X*c - start.Y*s, start.X*s + start.Y*c)
 
         // #endregion

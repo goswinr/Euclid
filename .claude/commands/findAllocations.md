@@ -148,5 +148,4 @@ Report problems in obsolete code instead of fixing them silently. For example, t
 - `RigidMatrix.create` and the `createRotationFromVecs` constructors
 - `Pnt.offsetTwoPt` and `Line3D.offset`
 - the `Tria2D`/`Tria3D` offset helpers
-- `Vec.slerp`, `Vc.slerp`, `UnitVec.slerp`, `UnitVc.slerp`
 - `Offset3D.getOffsetDirections`, which stores `UnitVec`s in its result records

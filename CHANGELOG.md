@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- `slerp` on `Vc`, `Vec`, `UnitVc` and `UnitVec` no longer fails for vectors that are more than 179.95 degrees apart. They take the shortest way, and only vectors within 1e-12 radians of opposite take a default way: counter-clockwise in 2D, and in 3D through the horizontal vector 90 degrees counter-clockwise from `start` in the XY plane, or through the world X-axis for a vertical `start`.
+- `slerp` on `Vc`, `Vec`, `UnitVc` and `UnitVec` now fails if the factor is NaN or infinite, like on `Rotation2D` and `Quaternion`.
+- `Vc.slerp` and `Vec.slerp` now flip the result to the opposite of the interpolated direction when the extrapolated length is negative, as `lerp` does. Before, they returned a zero length vector, except for vectors less than 0.05 degrees apart, which used `lerp`.
+
+### Fixed
+- `slerp` on `Vc`, `Vec`, `UnitVc` and `UnitVec` returned a wrong direction for negative factors that rotate backwards by more than 360 degrees.
+- `slerp` on `Vc`, `Vec`, `UnitVc` and `UnitVec` now also interpolates the angle between vectors that are less than 0.05 degrees apart. Before, `UnitVc` and `UnitVec` returned `start` for every factor, and `Vc` and `Vec` used `lerp`.
+- `slerp` on `Vc`, `Vec`, `UnitVc` and `UnitVec` is now precise for results that are very close to `start` or to its opposite.
 
 ## [1.0.0-alpha4] - 2026-11-21
 ### Added

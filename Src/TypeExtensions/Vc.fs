@@ -909,49 +909,53 @@ module AutoOpenVc =
         static member inline matchUnitVcOrientation (orientationToMatch:UnitVc) (vecToFlip:Vc) : Vc =
             if orientationToMatch *** vecToFlip < 0.0 then -vecToFlip else vecToFlip
 
-        /// Linearly interpolates between two vectors.
+        /// Linearly interpolates between two vectors as if they were points.
         /// e.g. rel=0.5 will return the middle vector, rel=1.0 the end vector,
         /// rel=1.5 a vector half the distance beyond the end vector.
-        static member lerp (start:Vc) (endValue:Vc) (rel:float) : Vc =
+        static member inline lerp (start:Vc) (endValue:Vc) (rel:float) : Vc =
             Vc( start.X + rel * (endValue.X - start.X),
                 start.Y + rel * (endValue.Y - start.Y))
 
-        /// Spherically interpolates between start and end by the amount rel.
-        /// The difference between this and linear interpolation (aka, "lerp") is that the vectors are treated as directions rather than points in space.
-        /// The direction of the returned vector is interpolated by the angle and its magnitude is interpolated between the magnitudes of start and end.
-        /// Interpolation continues before and after the range of 0.0 and 1.0.
+        /// <summary>Spherically interpolates between two vectors.
+        /// Unlike lerp, the vectors are treated as directions rather than points in space:
+        /// the angle changes at a constant rate along the shortest way, and the length is interpolated linearly between the two lengths.
+        /// Factor 0.0 returns start and 1.0 returns endValue, within floating point precision.
+        /// The factor is not clamped: negative factors and factors above 1.0 extrapolate the rotation and the length.
+        /// A negative extrapolated length flips the result to the opposite of the interpolated direction, as in lerp.
+        /// Only interpolates the length if the two directions are less than 1e-12 radians apart.
+        /// If they are less than 1e-12 radians from opposite, there is no shortest way, and the rotation goes counter-clockwise.
+        /// Fails if either vector is shorter than 1e-12, or if the factor or a vector is NaN or infinite.</summary>
+        /// <param name="start">The vector at factor 0.0.</param>
+        /// <param name="endValue">The vector at factor 1.0.</param>
+        /// <param name="rel">The finite interpolation factor.</param>
+        /// <returns>A new 2D vector.</returns>
         static member slerp (start:Vc) (endValue:Vc) (rel:float) : Vc =
             // https://en.wikipedia.org/wiki/Slerp
-            // implementation tested in Rhino!
+            if isNanInfinity rel then
+                EuclidErrors.fail $"Vc.slerp failed. The factor must be finite: {rel}, for start {start.AsString} and endValue {endValue.AsString}."
             let sLen = start.Length
             let eLen = endValue.Length
             if isTooTiny sLen then failTooSmall2 "Vc.slerp" start endValue
             if isTooTiny eLen then failTooSmall2 "Vc.slerp" endValue start
-            let fs = 1.0 / sLen
-            let fe = 1.0 / eLen
-            let su  = start * fs //unitized start vector
-            let eu  = endValue  * fe //unitized end vector
-            let dot = su *** eu
-            if dot > float Cosine.``0.05`` then  // vectors are in the same direction interpolate length only
-                Vc.lerp start endValue rel
-            elif dot < float Cosine.``179.95`` then
-                fail2 "Vc.slerp vectors are 180 deg opposite." start endValue  |> unbox // unbox to make type checker happy
+            // unitized start vector
+            let sx = start.X / sLen
+            let sy = start.Y / sLen
+            // unitized end vector
+            let ex = endValue.X / eLen
+            let ey = endValue.Y / eLen
+            let dot = sx*ex + sy*ey
+            let cross = sx*ey - sy*ex // the sine of the counter-clockwise angle from start to endValue
+            if isNanInfinity dot then
+                EuclidErrors.fail $"Vc.slerp failed on NaN or infinite input: start {start.AsString} and endValue {endValue.AsString}."
+            let lenRel = sLen + rel * (eLen-sLen) // a negative length flips the result, as in lerp
+            if isTooTiny (abs cross) && dot > 0.0 then
+                start * (lenRel / sLen)
             else
-                let ang = acos(dot) // the angle between the two vectors
-                let perp = eu - su*dot |> Vc.unitize // a vector perpendicular to start and in the same plane with endValue.
-                let theta = ang*rel // the angle part we want for the result
-                let theta360 = (theta+UtilEuclid.twoPi) % UtilEuclid.twoPi // make sure it is in the range 0.0 to 2 Pi (360 degrees)
-                let cosine = cos (theta360)
-                let sine   = sqrt(1.0 - cosine*cosine)
-                let res =  //unitized result vector
-                    if theta360 < Math.PI then  // in the range 0 to 180 degrees, only applicable if rel is beyond 0.0 or 0.1
-                        su * cosine + perp * sine
-                    else
-                        su * cosine - perp * sine
-                let lenRel = sLen + rel * (eLen-sLen)
-                if lenRel < 0.0 then
-                    Vc.Zero // otherwise the vector would get flipped and grow again , only applicable if rel is beyond 0.0 or 0.1
-                else
-                    res * abs lenRel
+                // the angle part we want for the result, 180 degrees counter-clockwise if the vectors are opposite
+                let theta = if isTooTiny (abs cross) then rel * Math.PI else rel * Math.Atan2(cross, dot)
+                let f = lenRel / sLen
+                let c = f * cos theta
+                let s = f * sin theta
+                Vc (start.X*c - start.Y*s, start.X*s + start.Y*c)
 
         // #endregion

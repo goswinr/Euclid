@@ -851,43 +851,67 @@ module AutoOpenUnitVec =
             let r = UnitVec.cross (v , hor)
             if v.Z < 0.0 then -r else r
 
-        /// Linearly interpolates between two vectors.
+        /// Linearly interpolates between two vectors as if they were points.
         /// e.g. rel=0.5 will return the middle vector, rel=1.0 the end vector,
         /// rel=1.5 a vector half the distance beyond the end vector.
-        static member lerp (start:UnitVec) (endValue:UnitVec) (rel:float) : Vec =
+        static member inline lerp (start:UnitVec) (endValue:UnitVec) (rel:float) : Vec =
             Vec(
                 start.X + rel*(endValue.X - start.X),
                 start.Y + rel*(endValue.Y - start.Y),
                 start.Z + rel*(endValue.Z - start.Z) )
 
-        /// Spherically interpolates between start and end by amount rel (0.0 to 1.0).
-        /// The difference between this and linear interpolation (aka, "lerp") is that the vectors are treated as directions rather than points in space.
-        /// The direction of the returned vector is interpolated by the angle and its magnitude is interpolated between the magnitudes of start and end.
-        /// Interpolation continues before and after the range of 0.0 and 1.0.
-        static member slerp (start:UnitVec) (endValue:UnitVec) (rel:float) :UnitVec =
+        /// <summary>Spherically interpolates between two unit-vectors.
+        /// Unlike lerp, the vectors are treated as directions rather than points in space:
+        /// the angle changes at a constant rate along the shortest way, and the result is always a unit-vector.
+        /// Factor 0.0 returns start and 1.0 returns endValue, within floating point precision.
+        /// The factor is not clamped: negative factors and factors above 1.0 extrapolate the rotation.
+        /// Returns start if the two directions are less than 1e-12 radians apart.
+        /// If they are less than 1e-12 radians from opposite, there is no shortest way.
+        /// Then the rotation passes the horizontal vector that is 90 degrees counter-clockwise from start in the XY plane,
+        /// so a horizontal start turns counter-clockwise in the XY plane. A vertical start passes the world X-axis.
+        /// Fails if the factor or a vector is NaN or infinite.</summary>
+        /// <param name="start">The unit-vector at factor 0.0.</param>
+        /// <param name="endValue">The unit-vector at factor 1.0.</param>
+        /// <param name="rel">The finite interpolation factor.</param>
+        /// <returns>A new 3D unit-vector.</returns>
+        static member slerp (start:UnitVec) (endValue:UnitVec) (rel:float) : UnitVec =
             // https://en.wikipedia.org/wiki/Slerp
-            // implementation tested in Rhino!
+            if isNanInfinity rel then
+                EuclidErrors.fail $"UnitVec.slerp failed. The factor must be finite: {rel}, for start {start.AsString} and endValue {endValue.AsString}."
             let dot = start *** endValue
-            if dot > float Cosine.``0.05`` then  // vectors are in the same direction interpolate length only
-                start
-            elif dot < float Cosine.``179.95`` then
-                fail2 "UnitVec.slerp vectors are 180 deg opposite." start endValue |> unbox // unbox to make type checker happy
-            else
-                let ang = acos(dot) // the angle between the two vectors
-                let p = endValue - start*dot  // a vector perpendicular to start and in the same plane with endValue.
-                let perp = UnitVec.create p.X p.Y p.Z
-                let theta = ang*rel // the angle part we want for the result
-                let theta360 = (theta+UtilEuclid.twoPi) % UtilEuclid.twoPi // make sure it is in the range 0.0 to 2 Pi (360 degrees)
-                let cosine = cos (theta360)
-                let sine   = sqrt(1.0 - cosine*cosine)
-                let vx = start * cosine
-                let vy = perp * sine
-                if theta360 < Math.PI then  // in the range 0 to 180 degrees, only applicable if rel is beyond 0.0 or 0.1
-                    let v = vx + vy
-                    UnitVec.createUnchecked (v.X, v.Y, v.Z)
+            if isNanInfinity dot then
+                EuclidErrors.fail $"UnitVec.slerp failed on NaN or infinite input: start {start.AsString} and endValue {endValue.AsString}."
+            // The part of endValue that is perpendicular to start, its length is the sine of the angle between the two vectors.
+            // It is taken from the difference w of endValue to start, or for an obtuse angle to the opposite of start.
+            // This difference is exact for nearly identical or nearly opposite vectors, so p keeps its direction there.
+            let sg = if dot < 0.0 then 1.0 else -1.0
+            let wx = endValue.X + sg * start.X
+            let wy = endValue.Y + sg * start.Y
+            let wz = endValue.Z + sg * start.Z
+            let sw = start.X*wx + start.Y*wy + start.Z*wz
+            let px = wx - start.X * sw
+            let py = wy - start.Y * sw
+            let pz = wz - start.Z * sw
+            let pLen = sqrt (px*px + py*py + pz*pz)
+            if isTooTiny pLen then
+                if dot > 0.0 then
+                    start
                 else
-                    let v = vx - vy
-                    UnitVec.createUnchecked (v.X, v.Y, v.Z)
+                    // opposite: turn by 180 degrees through a horizontal vector perpendicular to start
+                    let theta = rel * Math.PI
+                    let fs = cos theta
+                    let fq = sin theta
+                    let hLen = sqrt (start.X*start.X + start.Y*start.Y)
+                    if isTooTiny hLen then // vertical start, turn through the world X-axis
+                        UnitVec.createUnchecked (start.X*fs + fq, start.Y*fs, start.Z*fs)
+                    else // turn through the horizontal vector 90 degrees counter-clockwise from start
+                        let fh = fq / hLen
+                        UnitVec.createUnchecked (start.X*fs - start.Y*fh, start.Y*fs + start.X*fh, start.Z*fs)
+            else
+                let theta = rel * Math.Atan2(pLen, dot) // the angle part we want for the result
+                let fs = cos theta
+                let fp = sin theta / pLen
+                UnitVec.createUnchecked (start.X*fs + px*fp, start.Y*fs + py*fp, start.Z*fs + pz*fp)
 
         // #endregion
 
