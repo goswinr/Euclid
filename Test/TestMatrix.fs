@@ -641,7 +641,7 @@ let tests =
             Expect.floatClose Accuracy.veryHigh d.ShearZY 0.4 "shear ZY"
             "recomposed" |> Expect.isTrue (Matrix.equalsWithin 1e-12 d.ToMatrix m)
             "createFromDecomposition" |> Expect.isTrue (Matrix.equalsExact (Matrix.createFromDecomposition d) d.ToMatrix)
-            "instance member" |> Expect.isTrue (MatrixDecomposition.equalsExact (m.Decompose()) d)
+            "instance member" |> Expect.isTrue (MatrixDecomposition.equalsExact m.Decomposed d)
             let p = Pnt(-3.0, 4.5, 8.0)
             "transforms points like the matrix" |> expectEqual (p *** d.ToMatrix) (p *** m)
         }
@@ -685,7 +685,7 @@ let tests =
             "zero Z scale" |> Expect.isValueNone (Matrix.tryDecompose (Matrix.createScale 1.0 1.0 0.0))
             let parallelColumns = Matrix(1, 2, 0, 0,  1, 2, 0, 0,  0, 0, 1, 0,  0, 0, 0, 1)
             "parallel columns" |> Expect.isValueNone (Matrix.tryDecompose parallelColumns)
-            "parallel columns instance" |> Expect.isValueNone (parallelColumns.TryDecompose())
+            "parallel columns instance" |> Expect.isValueNone parallelColumns.TryDecomposed
         }
 
         test "Matrix.interpolate returns the exact end matrices" {

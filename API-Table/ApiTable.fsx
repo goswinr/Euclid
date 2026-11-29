@@ -76,8 +76,10 @@ let renamed = [
     "Polyline2D", "createFromRectCCW"            , "createFromRect3D"
     "Rect2D"    , "PointsXYCCW"                 , "PointsXYZ"
     "Rect2D"    , "PointsXYLoopedCCW"           , "PointsXYZLooped"
-    ""          , "Rotate90CCW"                 , "Rotate2Dby90CCW"
-    ""          , "Rotate90CW"                  , "Rotate2Dby90CW"
+    ""          , "Rotated90CCW"                , "Rotated2Dby90CCW"
+    ""          , "Rotated90CW"                 , "Rotated2Dby90CW"
+    ""          , "rotate90CCW"                 , "rotate2Dby90CCW"
+    ""          , "rotate90CW"                  , "rotate2Dby90CW"
     ""          , "createFromMembersxy"         , "createFromMembersxyz"
     ""          , "classifyRayIntersectionParameters", "classifyRayClosestParameters"
     ""          , "classifyRayIntersectionParametersCustom", "classifyRayClosestParametersCustom"
@@ -102,6 +104,10 @@ let instanceNames = [
     @"^Distance(Sq)?$"             , "DistanceTo${1}" // Pt.distance below _.DistanceTo
     @"^(Direction\w+)FromTo$"      , "${1}To"         // Pt.direction2PiFromTo below _.Direction2PiTo
     @"^AngleDiamond$"              , "AngleDiamondTo" // Vc.angleDiamond below _.AngleDiamondTo
+    @"^(Unitize|Reverse|Normalize)$", "${1}d"         // Vc.unitize below _.Unitized, Line2D.reverse below _.Reversed
+    @"^(Try)?Decompose$"           , "${1}Decomposed" // Matrix.decompose below _.Decomposed
+    @"^Rotate"                     , "Rotated"        // Vc.rotate90CCW below _.Rotated90CCW
+    @"^Flip"                       , "Flipped"        // Rect3D.flipOnLocalX below _.FlippedOnLocalX
     ]
 
 /// Members that only exist in 2D on purpose, as 2D type, regular expression for the name and reason.
@@ -134,7 +140,7 @@ let only2DMembers = [
 let only3DMembers = [
     "Tria3D"    , @"^(Try)?Intersect(Line|Ray|RayXYZ|TriaVectorsWithRay)$", "single-point line-triangle intersection in 3D"
     "Offset3D"  , @"^GetOffsetDirections$"                       , "algorithm-specific 3D normal and direction representation"
-    "Quaternion", @"^Normalize$"                                 , "quaternion renormalization API"
+    "Quaternion", @"^Normalized?$"                               , "quaternion renormalization API"
     "Quaternion", @"^WithAngleIn(Degrees|Radians)$"               , "replace angle while retaining the 3D axis"
     "Quaternion", @"^EqualsRotationWithin$|^SlerpEncoded$"       , "quaternions q and -q represent the same rotation"
     "Quaternion", @"^Multiply$|\*\*\*"                            , "quaternion composition and application operators"

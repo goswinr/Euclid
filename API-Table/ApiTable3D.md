@@ -132,18 +132,19 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Vec.perpendicularInXY` | `v: Vec -> Vec` |
 | `_.Rotate` | `q: Quaternion -> Vec` |
 | `Vec.rotate` | `q: Quaternion -> vec: Vec -> Vec` |
-| `_.Rotate2Dby90CCW` | `Vec` |
-| `Vec.rotate2Dby90CCW` | `v: Vec -> Vec` |
-| `_.Rotate2Dby90CW` | `Vec` |
-| `Vec.rotate2Dby90CW` | `v: Vec -> Vec` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Vec` |
 | `Vec.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Vec -> Vec` |
+| `_.Rotated2Dby90CCW` | `Vec` |
+| `Vec.rotate2Dby90CCW` | `v: Vec -> Vec` |
+| `_.Rotated2Dby90CW` | `Vec` |
+| `Vec.rotate2Dby90CW` | `v: Vec -> Vec` |
 | `_.ToString` | `unit -> string` |
 | `_.Transform` | `m: Matrix -> Vec` |
 | `Vec.transform` | `m: Matrix -> v: Vec -> Vec` |
 | `_.TransformRigid` | `m: RigidMatrix -> Vec` |
 | `Vec.transformRigid` | `m: RigidMatrix -> v: Vec -> Vec` |
 | `_.Unitized` | `UnitVec` |
+| `Vec.unitize` | `v: Vec -> UnitVec` |
 | `_.WithLength` | `desiredLength: float -> Vec` |
 | `Vec.withLength` | `desiredLength: float -> v: Vec -> Vec` |
 | `_.WithX` | `x: float -> Vec` |
@@ -203,7 +204,6 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Vec.slopePercent` | `v: Vec -> float` |
 | `Vec.slopeRadians` | `v: Vec -> float` |
 | `Vec.tryUnitize` | `v: Vec -> UnitVec voption` |
-| `Vec.unitize` | `v: Vec -> UnitVec` |
 | `Vec.unitizeAsVec` | `v: Vec -> Vec` |
 | `Vec.unitizeOrDefault` | `defaultUnitVector: UnitVec -> v: Vec -> UnitVec` |
 | `Vec.unitizeUnchecked` | `v: Vec -> UnitVec` |
@@ -293,12 +293,12 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `UnitVec.perpendicularInXY` | `v: UnitVec -> Vec` |
 | `_.Rotate` | `q: Quaternion -> UnitVec` |
 | `UnitVec.rotate` | `q: Quaternion -> uVec: UnitVec -> UnitVec` |
-| `_.Rotate2Dby90CCW` | `UnitVec` |
-| `UnitVec.rotate2Dby90CCW` | `v: UnitVec -> UnitVec` |
-| `_.Rotate2Dby90CW` | `UnitVec` |
-| `UnitVec.rotate2Dby90CW` | `v: UnitVec -> UnitVec` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> UnitVec` |
 | `UnitVec.rotateByQuarterCircle` | `numberOfQuarters: int -> v: UnitVec -> UnitVec` |
+| `_.Rotated2Dby90CCW` | `UnitVec` |
+| `UnitVec.rotate2Dby90CCW` | `v: UnitVec -> UnitVec` |
+| `_.Rotated2Dby90CW` | `UnitVec` |
+| `UnitVec.rotate2Dby90CW` | `v: UnitVec -> UnitVec` |
 | `_.ToString` | `unit -> string` |
 | `_.TransformRigid` | `m: RigidMatrix -> UnitVec` |
 | `UnitVec.transformRigid` | `m: RigidMatrix -> v: UnitVec -> UnitVec` |
@@ -432,14 +432,14 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pnt.isValid` | `pnt: Pnt -> bool` |
 | `_.Rotate` | `q: Quaternion -> Pnt` |
 | `Pnt.rotate` | `q: Quaternion -> pnt: Pnt -> Pnt` |
-| `_.Rotate2Dby90CCW` | `Pnt` |
-| `Pnt.rotate2Dby90CCW` | `pnt: Pnt -> Pnt` |
-| `_.Rotate2Dby90CW` | `Pnt` |
-| `Pnt.rotate2Dby90CW` | `pnt: Pnt -> Pnt` |
 | `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Pnt` |
 | `Pnt.rotateAround` | `cen: Pnt -> q: Quaternion -> pnt: Pnt -> Pnt` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Pnt` |
 | `Pnt.rotateByQuarterCircle` | `numberOfQuarters: int -> pnt: Pnt -> Pnt` |
+| `_.Rotated2Dby90CCW` | `Pnt` |
+| `Pnt.rotate2Dby90CCW` | `pnt: Pnt -> Pnt` |
+| `_.Rotated2Dby90CW` | `Pnt` |
+| `Pnt.rotate2Dby90CW` | `pnt: Pnt -> Pnt` |
 | `_.ToString` | `unit -> string` |
 | `_.Transform` | `m: Matrix -> Pnt` |
 | `Pnt.transform` | `m: Matrix -> p: Pnt -> Pnt` |
@@ -543,7 +543,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Quaternion.half` | `rotation: Quaternion -> Quaternion` |
 | `_.Inverse` | `Quaternion` |
 | `Quaternion.inverse` | `q: Quaternion -> Quaternion` |
-| `_.Normalize` | `unit -> Quaternion` |
+| `_.Normalized` | `Quaternion` |
 | `Quaternion.normalize` | `q: Quaternion -> Quaternion` |
 | `_.ScaleAngle` | `factor: float -> Quaternion` |
 | `Quaternion.scaleAngle` | `factor: float -> rotation: Quaternion -> Quaternion` |
@@ -745,7 +745,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Matrix.columnVector2` | `m: Matrix -> Vec` |
 | `_.ColumnVector3` | `Vec` |
 | `Matrix.columnVector3` | `m: Matrix -> Vec` |
-| `_.Decompose` | `unit -> MatrixDecomposition` |
+| `_.Decomposed` | `MatrixDecomposition` |
 | `Matrix.decompose` | `m: Matrix -> MatrixDecomposition` |
 | `_.Determinant` | `float` |
 | `Matrix.determinant` | `m: Matrix -> float` |
@@ -779,7 +779,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `_.ToString` | `unit -> string` |
 | `_.Translation` | `Vec` |
 | `Matrix.translation` | `m: Matrix -> Vec` |
-| `_.TryDecompose` | `unit -> MatrixDecomposition voption` |
+| `_.TryDecomposed` | `MatrixDecomposition voption` |
 | `Matrix.tryDecompose` | `m: Matrix -> MatrixDecomposition voption` |
 | **Other static members** | |
 | `Matrix.addTranslation` | `v: Vec -> m: Matrix -> Matrix` |
@@ -856,7 +856,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `RigidMatrix.columnVector2` | `m: RigidMatrix -> Vec` |
 | `_.ColumnVector3` | `Vec` |
 | `RigidMatrix.columnVector3` | `m: RigidMatrix -> Vec` |
-| `_.Decompose` | `unit -> Quaternion * Vec` |
+| `_.Decomposed` | `Quaternion * Vec` |
 | `RigidMatrix.decompose` | `m: RigidMatrix -> Quaternion * Vec` |
 | `_.Interpolate` | `finish: RigidMatrix * factor: float -> RigidMatrix` |
 | `RigidMatrix.interpolate` | `start: RigidMatrix -> finish: RigidMatrix -> factor: float -> RigidMatrix` |
@@ -1059,7 +1059,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `_.RayClosestPoints` | `lnB: Line3D -> Pnt * Pnt` |
 | `Line3D.rayClosestPoints` | `lnA: Line3D -> lnB: Line3D -> Pnt * Pnt` |
 | `_.Reversed` | `Line3D` |
-| `Line3D.reversed` | `ln: Line3D -> Line3D` |
+| `Line3D.reverse` | `ln: Line3D -> Line3D` |
 | `_.Rotate` | `q: Quaternion -> Line3D` |
 | `Line3D.rotate` | `q: Quaternion -> ln: Line3D -> Line3D` |
 | `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Line3D` |
@@ -1492,13 +1492,13 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect3D.evaluateDistance` | `xDistance: float -> yDistance: float -> r: Rect3D -> Pnt` |
 | `_.FarCorner` | `Pnt` |
 | `Rect3D.farCorner` | `r: Rect3D -> Pnt` |
-| `_.FlipOnDiagonal02` | `Rect3D` |
+| `_.FlippedOnDiagonal02` | `Rect3D` |
 | `Rect3D.flipOnDiagonal02` | `r: Rect3D -> Rect3D` |
-| `_.FlipOnDiagonal13` | `Rect3D` |
+| `_.FlippedOnDiagonal13` | `Rect3D` |
 | `Rect3D.flipOnDiagonal13` | `r: Rect3D -> Rect3D` |
-| `_.FlipOnLocalX` | `Rect3D` |
+| `_.FlippedOnLocalX` | `Rect3D` |
 | `Rect3D.flipOnLocalX` | `r: Rect3D -> Rect3D` |
-| `_.FlipOnLocalY` | `Rect3D` |
+| `_.FlippedOnLocalY` | `Rect3D` |
 | `Rect3D.flipOnLocalY` | `r: Rect3D -> Rect3D` |
 | `_.GetEdge` | `i: int -> Line3D` |
 | `Rect3D.getEdge` | `i: int -> r: Rect3D -> Line3D` |
@@ -1552,11 +1552,11 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect3D.rotate` | `q: Quaternion -> r: Rect3D -> Rect3D` |
 | `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Rect3D` |
 | `Rect3D.rotateAround` | `cen: Pnt -> q: Quaternion -> r: Rect3D -> Rect3D` |
-| `_.RotateOrientation180` | `Rect3D` |
+| `_.RotatedOrientation180` | `Rect3D` |
 | `Rect3D.rotateOrientation180` | `r: Rect3D -> Rect3D` |
-| `_.RotateOrientation90CCW` | `Rect3D` |
+| `_.RotatedOrientation90CCW` | `Rect3D` |
 | `Rect3D.rotateOrientation90CCW` | `r: Rect3D -> Rect3D` |
-| `_.RotateOrientation90CW` | `Rect3D` |
+| `_.RotatedOrientation90CW` | `Rect3D` |
 | `Rect3D.rotateOrientation90CW` | `r: Rect3D -> Rect3D` |
 | `_.Scale` | `factor: float -> Rect3D` |
 | `Rect3D.scale` | `factor: float -> r: Rect3D -> Rect3D` |

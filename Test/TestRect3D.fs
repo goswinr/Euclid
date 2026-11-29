@@ -279,8 +279,8 @@ let tests =
                 "sizes swapped" |> Expect.isTrue (equ f.SizeX r.SizeY && equ f.SizeY r.SizeX)
                 "normal flipped" |> Expect.isTrue (flipsNormal f)
                 "same corners" |> Expect.isTrue (sameCorners f)
-                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlipOnDiagonal02)
-                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlipOnDiagonal02)
+                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlippedOnDiagonal02)
+                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlippedOnDiagonal02)
             }
 
             test "Rect3D.flipOnDiagonal13" {
@@ -289,8 +289,8 @@ let tests =
                 "sizes swapped" |> Expect.isTrue (equ f.SizeX r.SizeY && equ f.SizeY r.SizeX)
                 "normal flipped" |> Expect.isTrue (flipsNormal f)
                 "same corners" |> Expect.isTrue (sameCorners f)
-                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlipOnDiagonal13)
-                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlipOnDiagonal13)
+                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlippedOnDiagonal13)
+                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlippedOnDiagonal13)
             }
 
             test "Rect3D.flipOnLocalX" {
@@ -302,8 +302,8 @@ let tests =
                 "center kept" |> Expect.isTrue (eq f.Center r.Center)
                 "normal flipped" |> Expect.isTrue (flipsNormal f)
                 "same corners" |> Expect.isTrue (sameCorners f)
-                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlipOnLocalX)
-                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlipOnLocalX)
+                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlippedOnLocalX)
+                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlippedOnLocalX)
             }
 
             test "Rect3D.flipOnLocalY" {
@@ -315,14 +315,14 @@ let tests =
                 "center kept" |> Expect.isTrue (eq f.Center r.Center)
                 "normal flipped" |> Expect.isTrue (flipsNormal f)
                 "same corners" |> Expect.isTrue (sameCorners f)
-                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlipOnLocalY)
-                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlipOnLocalY)
+                "instance equals static" |> Expect.isTrue (Rect3D.equalsExact f r.FlippedOnLocalY)
+                "twice is identity" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r f.FlippedOnLocalY)
             }
 
             test "Rect3D flips combine to an orientation rotation" {
                 // flipping on both local axes is a 180 degree rotation in the plane
-                "localX then localY" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r.RotateOrientation180 r.FlipOnLocalX.FlipOnLocalY)
-                "diagonal02 then diagonal13" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r.RotateOrientation180 r.FlipOnDiagonal02.FlipOnDiagonal13)
+                "localX then localY" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r.RotatedOrientation180 r.FlippedOnLocalX.FlippedOnLocalY)
+                "diagonal02 then diagonal13" |> Expect.isTrue (Rect3D.equalsWithin 1e-12 r.RotatedOrientation180 r.FlippedOnDiagonal02.FlippedOnDiagonal13)
             }
 
             test "Rect3D.offsetZ along normal" {

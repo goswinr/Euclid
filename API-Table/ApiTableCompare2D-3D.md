@@ -140,12 +140,12 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | — | *projection to the XY plane* | `Vec.perpendicularInXY` | `v: Vec -> Vec` |
 | `_.Rotate` | `r: Rotation2D -> Vc` | `_.Rotate` | `q: Quaternion -> Vec` |
 | `Vc.rotate` | `r: Rotation2D -> v: Vc -> Vc` | `Vec.rotate` | `q: Quaternion -> vec: Vec -> Vec` |
-| `_.Rotate90CCW` | `Vc` | `_.Rotate2Dby90CCW` | `Vec` |
-| `Vc.rotate90CCW` | `v: Vc -> Vc` | `Vec.rotate2Dby90CCW` | `v: Vec -> Vec` |
-| `_.Rotate90CW` | `Vc` | `_.Rotate2Dby90CW` | `Vec` |
-| `Vc.rotate90CW` | `v: Vc -> Vc` | `Vec.rotate2Dby90CW` | `v: Vec -> Vec` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Vc` | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Vec` |
 | `Vc.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Vc -> Vc` | `Vec.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Vec -> Vec` |
+| `_.Rotated90CCW` | `Vc` | `_.Rotated2Dby90CCW` | `Vec` |
+| `Vc.rotate90CCW` | `v: Vc -> Vc` | `Vec.rotate2Dby90CCW` | `v: Vec -> Vec` |
+| `_.Rotated90CW` | `Vc` | `_.Rotated2Dby90CW` | `Vec` |
+| `Vc.rotate90CW` | `v: Vc -> Vc` | `Vec.rotate2Dby90CW` | `v: Vec -> Vec` |
 | `_.RotateDegrees` | `angDegree: float -> Vc` | — | *a 3D rotation also needs an axis* |
 | `Vc.rotateDegrees` | `angDegree: float -> v: Vc -> Vc` | — | *a 3D rotation also needs an axis* |
 | `_.RotateRadians` | `angRadians: float -> Vc` | — | *a 3D rotation also needs an axis* |
@@ -156,6 +156,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | — | *transformation matrix* | `_.TransformRigid` | `m: RigidMatrix -> Vec` |
 | — | *transformation matrix* | `Vec.transformRigid` | `m: RigidMatrix -> v: Vec -> Vec` |
 | `_.Unitized` | `UnitVc` | `_.Unitized` | `UnitVec` |
+| `Vc.unitize` | `v: Vc -> UnitVc` | `Vec.unitize` | `v: Vec -> UnitVec` |
 | `_.WithLength` | `desiredLength: float -> Vc` | `_.WithLength` | `desiredLength: float -> Vec` |
 | `Vc.withLength` | `desiredLength: float -> v: Vc -> Vc` | `Vec.withLength` | `desiredLength: float -> v: Vec -> Vec` |
 | `_.WithX` | `x: float -> Vc` | `_.WithX` | `x: float -> Vec` |
@@ -216,7 +217,6 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Vc.slopePercent` | `v: Vc -> float` | `Vec.slopePercent` | `v: Vec -> float` |
 | `Vc.slopeRadians` | `v: Vc -> float` | `Vec.slopeRadians` | `v: Vec -> float` |
 | `Vc.tryUnitize` | `v: Vc -> UnitVc voption` | `Vec.tryUnitize` | `v: Vec -> UnitVec voption` |
-| `Vc.unitize` | `v: Vc -> UnitVc` | `Vec.unitize` | `v: Vec -> UnitVec` |
 | `Vc.unitizeAsVc` | `v: Vc -> Vc` | `Vec.unitizeAsVec` | `v: Vec -> Vec` |
 | `Vc.unitizeOrDefault` | `defaultUnitVector: UnitVc -> v: Vc -> UnitVc` | `Vec.unitizeOrDefault` | `defaultUnitVector: UnitVec -> v: Vec -> UnitVec` |
 | `Vc.unitizeUnchecked` | `v: Vc -> UnitVc` | `Vec.unitizeUnchecked` | `v: Vec -> UnitVec` |
@@ -307,12 +307,12 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | — | *projection to the XY plane* | `UnitVec.perpendicularInXY` | `v: UnitVec -> Vec` |
 | `_.Rotate` | `r: Rotation2D -> UnitVc` | `_.Rotate` | `q: Quaternion -> UnitVec` |
 | `UnitVc.rotate` | `r: Rotation2D -> v: UnitVc -> UnitVc` | `UnitVec.rotate` | `q: Quaternion -> uVec: UnitVec -> UnitVec` |
-| `_.Rotate90CCW` | `UnitVc` | `_.Rotate2Dby90CCW` | `UnitVec` |
-| `UnitVc.rotate90CCW` | `v: UnitVc -> UnitVc` | `UnitVec.rotate2Dby90CCW` | `v: UnitVec -> UnitVec` |
-| `_.Rotate90CW` | `UnitVc` | `_.Rotate2Dby90CW` | `UnitVec` |
-| `UnitVc.rotate90CW` | `v: UnitVc -> UnitVc` | `UnitVec.rotate2Dby90CW` | `v: UnitVec -> UnitVec` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> UnitVc` | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> UnitVec` |
 | `UnitVc.rotateByQuarterCircle` | `numberOfQuarters: int -> v: UnitVc -> UnitVc` | `UnitVec.rotateByQuarterCircle` | `numberOfQuarters: int -> v: UnitVec -> UnitVec` |
+| `_.Rotated90CCW` | `UnitVc` | `_.Rotated2Dby90CCW` | `UnitVec` |
+| `UnitVc.rotate90CCW` | `v: UnitVc -> UnitVc` | `UnitVec.rotate2Dby90CCW` | `v: UnitVec -> UnitVec` |
+| `_.Rotated90CW` | `UnitVc` | `_.Rotated2Dby90CW` | `UnitVec` |
+| `UnitVc.rotate90CW` | `v: UnitVc -> UnitVc` | `UnitVec.rotate2Dby90CW` | `v: UnitVec -> UnitVec` |
 | `_.RotateDegrees` | `angDegree: float -> UnitVc` | — | *a 3D rotation also needs an axis* |
 | `UnitVc.rotateDegrees` | `angDegree: float -> v: UnitVc -> UnitVc` | — | *a 3D rotation also needs an axis* |
 | `_.RotateRadians` | `angRadians: float -> UnitVc` | — | *a 3D rotation also needs an axis* |
@@ -451,14 +451,14 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pt.isValid` | `pt: Pt -> bool` | `Pnt.isValid` | `pnt: Pnt -> bool` |
 | `_.Rotate` | `r: Rotation2D -> Pt` | `_.Rotate` | `q: Quaternion -> Pnt` |
 | `Pt.rotate` | `r: Rotation2D -> p: Pt -> Pt` | `Pnt.rotate` | `q: Quaternion -> pnt: Pnt -> Pnt` |
-| `_.Rotate90CCW` | `Pt` | `_.Rotate2Dby90CCW` | `Pnt` |
-| `Pt.rotate90CCW` | `pt: Pt -> Pt` | `Pnt.rotate2Dby90CCW` | `pnt: Pnt -> Pnt` |
-| `_.Rotate90CW` | `Pt` | `_.Rotate2Dby90CW` | `Pnt` |
-| `Pt.rotate90CW` | `pt: Pt -> Pt` | `Pnt.rotate2Dby90CW` | `pnt: Pnt -> Pnt` |
 | `_.RotateAround` | `cen: Pt -> r: Rotation2D -> Pt` | `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Pnt` |
 | `Pt.rotateAround` | `cen: Pt -> r: Rotation2D -> pt: Pt -> Pt` | `Pnt.rotateAround` | `cen: Pnt -> q: Quaternion -> pnt: Pnt -> Pnt` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Pt` | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Pnt` |
 | `Pt.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Pt -> Pt` | `Pnt.rotateByQuarterCircle` | `numberOfQuarters: int -> pnt: Pnt -> Pnt` |
+| `_.Rotated90CCW` | `Pt` | `_.Rotated2Dby90CCW` | `Pnt` |
+| `Pt.rotate90CCW` | `pt: Pt -> Pt` | `Pnt.rotate2Dby90CCW` | `pnt: Pnt -> Pnt` |
+| `_.Rotated90CW` | `Pt` | `_.Rotated2Dby90CW` | `Pnt` |
+| `Pt.rotate90CW` | `pt: Pt -> Pt` | `Pnt.rotate2Dby90CW` | `pnt: Pnt -> Pnt` |
 | `_.RotateDegrees` | `angDegree: float -> Pt` | — | *a 3D rotation also needs an axis* |
 | `Pt.rotateDegrees` | `angDegree: float -> pt: Pt -> Pt` | — | *a 3D rotation also needs an axis* |
 | `_.RotateDegreesAround` | `cen: Pt -> angDegree: float -> Pt` | — | *a 3D rotation also needs an axis* |
@@ -576,7 +576,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rotation2D.half` | `rotation: Rotation2D -> Rotation2D` | `Quaternion.half` | `rotation: Quaternion -> Quaternion` |
 | `_.Inverse` | `Rotation2D` | `_.Inverse` | `Quaternion` |
 | `Rotation2D.inverse` | `r: Rotation2D -> Rotation2D` | `Quaternion.inverse` | `q: Quaternion -> Quaternion` |
-| — | *quaternion renormalization API* | `_.Normalize` | `unit -> Quaternion` |
+| — | *quaternion renormalization API* | `_.Normalized` | `Quaternion` |
 | — | *quaternion renormalization API* | `Quaternion.normalize` | `q: Quaternion -> Quaternion` |
 | `_.ScaleAngle` | `factor: float -> Rotation2D` | `_.ScaleAngle` | `factor: float -> Quaternion` |
 | `Rotation2D.scaleAngle` | `factor: float -> rotation: Rotation2D -> Rotation2D` | `Quaternion.scaleAngle` | `factor: float -> rotation: Quaternion -> Quaternion` |
@@ -782,7 +782,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Matrix.columnVector2` | `m: Matrix -> Vec` |
 | `_.ColumnVector3` | `Vec` |
 | `Matrix.columnVector3` | `m: Matrix -> Vec` |
-| `_.Decompose` | `unit -> MatrixDecomposition` |
+| `_.Decomposed` | `MatrixDecomposition` |
 | `Matrix.decompose` | `m: Matrix -> MatrixDecomposition` |
 | `_.Determinant` | `float` |
 | `Matrix.determinant` | `m: Matrix -> float` |
@@ -816,7 +816,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `_.ToString` | `unit -> string` |
 | `_.Translation` | `Vec` |
 | `Matrix.translation` | `m: Matrix -> Vec` |
-| `_.TryDecompose` | `unit -> MatrixDecomposition voption` |
+| `_.TryDecomposed` | `MatrixDecomposition voption` |
 | `Matrix.tryDecompose` | `m: Matrix -> MatrixDecomposition voption` |
 | **Other static members** | |
 | `Matrix.addTranslation` | `v: Vec -> m: Matrix -> Matrix` |
@@ -893,7 +893,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `RigidMatrix.columnVector2` | `m: RigidMatrix -> Vec` |
 | `_.ColumnVector3` | `Vec` |
 | `RigidMatrix.columnVector3` | `m: RigidMatrix -> Vec` |
-| `_.Decompose` | `unit -> Quaternion * Vec` |
+| `_.Decomposed` | `Quaternion * Vec` |
 | `RigidMatrix.decompose` | `m: RigidMatrix -> Quaternion * Vec` |
 | `_.Interpolate` | `finish: RigidMatrix * factor: float -> RigidMatrix` |
 | `RigidMatrix.interpolate` | `start: RigidMatrix -> finish: RigidMatrix -> factor: float -> RigidMatrix` |
@@ -1104,7 +1104,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | — | *rays in 3D are mostly skew* | `_.RayClosestPoints` | `lnB: Line3D -> Pnt * Pnt` |
 | — | *rays in 3D are mostly skew* | `Line3D.rayClosestPoints` | `lnA: Line3D -> lnB: Line3D -> Pnt * Pnt` |
 | `_.Reversed` | `Line2D` | `_.Reversed` | `Line3D` |
-| `Line2D.reversed` | `ln: Line2D -> Line2D` | `Line3D.reversed` | `ln: Line3D -> Line3D` |
+| `Line2D.reverse` | `ln: Line2D -> Line2D` | `Line3D.reverse` | `ln: Line3D -> Line3D` |
 | `_.Rotate` | `r: Rotation2D -> Line2D` | `_.Rotate` | `q: Quaternion -> Line3D` |
 | `Line2D.rotate` | `r: Rotation2D -> ln: Line2D -> Line2D` | `Line3D.rotate` | `q: Quaternion -> ln: Line3D -> Line3D` |
 | `_.RotateAround` | `cen: Pt -> r: Rotation2D -> Line2D` | `_.RotateAround` | `cen: Pnt -> q: Quaternion -> Line3D` |
@@ -1554,13 +1554,13 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect2D.evaluateDistance` | `xDistance: float -> yDistance: float -> r: Rect2D -> Pt` | `Rect3D.evaluateDistance` | `xDistance: float -> yDistance: float -> r: Rect3D -> Pnt` |
 | `_.FarCorner` | `Pt` | `_.FarCorner` | `Pnt` |
 | `Rect2D.farCorner` | `r: Rect2D -> Pt` | `Rect3D.farCorner` | `r: Rect3D -> Pnt` |
-| — | *plane or normal* | `_.FlipOnDiagonal02` | `Rect3D` |
+| — | *plane or normal* | `_.FlippedOnDiagonal02` | `Rect3D` |
 | — | *plane or normal* | `Rect3D.flipOnDiagonal02` | `r: Rect3D -> Rect3D` |
-| — | *plane or normal* | `_.FlipOnDiagonal13` | `Rect3D` |
+| — | *plane or normal* | `_.FlippedOnDiagonal13` | `Rect3D` |
 | — | *plane or normal* | `Rect3D.flipOnDiagonal13` | `r: Rect3D -> Rect3D` |
-| — | *plane or normal* | `_.FlipOnLocalX` | `Rect3D` |
+| — | *plane or normal* | `_.FlippedOnLocalX` | `Rect3D` |
 | — | *plane or normal* | `Rect3D.flipOnLocalX` | `r: Rect3D -> Rect3D` |
-| — | *plane or normal* | `_.FlipOnLocalY` | `Rect3D` |
+| — | *plane or normal* | `_.FlippedOnLocalY` | `Rect3D` |
 | — | *plane or normal* | `Rect3D.flipOnLocalY` | `r: Rect3D -> Rect3D` |
 | `_.GetEdge` | `i: int -> Line2D` | `_.GetEdge` | `i: int -> Line3D` |
 | `Rect2D.getEdge` | `i: int -> r: Rect2D -> Line2D` | `Rect3D.getEdge` | `i: int -> r: Rect3D -> Line3D` |
@@ -1622,11 +1622,11 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect2D.rotateDegrees` | `angDegree: float -> r: Rect2D -> Rect2D` | — | *a 3D rotation also needs an axis* |
 | `_.RotateDegreesAround` | `cen: Pt -> angDegree: float -> Rect2D` | — | *a 3D rotation also needs an axis* |
 | `Rect2D.rotateDegreesAround` | `cen: Pt -> angDegree: float -> r: Rect2D -> Rect2D` | — | *a 3D rotation also needs an axis* |
-| `_.RotateOrientation180` | `Rect2D` | `_.RotateOrientation180` | `Rect3D` |
+| `_.RotatedOrientation180` | `Rect2D` | `_.RotatedOrientation180` | `Rect3D` |
 | `Rect2D.rotateOrientation180` | `r: Rect2D -> Rect2D` | `Rect3D.rotateOrientation180` | `r: Rect3D -> Rect3D` |
-| `_.RotateOrientation90CCW` | `Rect2D` | `_.RotateOrientation90CCW` | `Rect3D` |
+| `_.RotatedOrientation90CCW` | `Rect2D` | `_.RotatedOrientation90CCW` | `Rect3D` |
 | `Rect2D.rotateOrientation90CCW` | `r: Rect2D -> Rect2D` | `Rect3D.rotateOrientation90CCW` | `r: Rect3D -> Rect3D` |
-| `_.RotateOrientation90CW` | `Rect2D` | `_.RotateOrientation90CW` | `Rect3D` |
+| `_.RotatedOrientation90CW` | `Rect2D` | `_.RotatedOrientation90CW` | `Rect3D` |
 | `Rect2D.rotateOrientation90CW` | `r: Rect2D -> Rect2D` | `Rect3D.rotateOrientation90CW` | `r: Rect3D -> Rect3D` |
 | `_.RotateRadians` | `angRadians: float -> Rect2D` | — | *a 3D rotation also needs an axis* |
 | `Rect2D.rotateRadians` | `angRadians: float -> r: Rect2D -> Rect2D` | — | *a 3D rotation also needs an axis* |

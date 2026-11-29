@@ -196,6 +196,9 @@ myPoint
 |> Pnt.transform myMatrix
 ```
 
+An instance property that returns a changed copy uses the passive form, and its static counterpart keeps the verb:
+`v.Unitized` and `Vec.unitize v`, `v.Rotated90CCW` and `Vc.rotate90CCW v`, `ln.Reversed` and `Line3D.reverse ln`.
+
 Static functions with several arguments are curried, so they work with `|>` and partial application.
 Configuration comes first and the geometry last: `Rect3D.createFromPlane sizeX sizeY plane`, `Points3D.closestPoint pt points`.
 Natural orders stay: `Vec.create x y z`, `Pnt.lerp start finish factor`.
@@ -404,7 +407,7 @@ let mid = Pt.midPt a b                  // Pt(2.5, 4.0)
 let v = Vc(3.0, 4.0)
 let len = v.Length                       // 5.0
 let half = v.Half                        // Vc(1.5, 2.0)
-let perp = v.Rotate90CCW                 // perpendicular vector
+let perp = v.Rotated90CCW                // perpendicular vector
 
 // Point + vector arithmetic
 let moved = a + v                        // Pt(4.0, 6.0)

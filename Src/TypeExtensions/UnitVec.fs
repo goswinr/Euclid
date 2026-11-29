@@ -101,18 +101,22 @@ module AutoOpenUnitVec =
             Vec(-v.Y, v.X, 0.0)
 
         /// 90-degree rotation counter-clockwise around Z-axis.
-        member inline v.Rotate2Dby90CCW : UnitVec =
+        /// The static counterpart is UnitVec.rotate2Dby90CCW.
+        member inline v.Rotated2Dby90CCW : UnitVec =
             UnitVec.createUnchecked( -v.Y, v.X, v.Z)
 
         /// 90-degree rotation counter-clockwise around Z-axis.
+        /// The instance counterpart is UnitVec.Rotated2Dby90CCW.
         static member inline rotate2Dby90CCW(v:UnitVec) : UnitVec =
             UnitVec.createUnchecked( -v.Y, v.X, v.Z)
 
         /// 90-degree rotation clockwise around Z-axis.
-        member inline v.Rotate2Dby90CW : UnitVec =
+        /// The static counterpart is UnitVec.rotate2Dby90CW.
+        member inline v.Rotated2Dby90CW : UnitVec =
             UnitVec.createUnchecked(  v.Y, -v.X, v.Z)
 
         /// 90-degree rotation clockwise around Z-axis.
+        /// The instance counterpart is UnitVec.Rotated2Dby90CW.
         static member inline rotate2Dby90CW(v:UnitVec) : UnitVec =
             UnitVec.createUnchecked(  v.Y, -v.X, v.Z)
 

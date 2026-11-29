@@ -221,20 +221,24 @@ module AutoOpenPt =
             pt.RotateRadians angRadians
 
         /// 90-degree rotation counter-clockwise.
-        member inline pt.Rotate90CCW : Pt =
+        /// The static counterpart is Pt.rotate90CCW.
+        member inline pt.Rotated90CCW : Pt =
             Pt( -pt.Y, pt.X)
 
         /// 90-degree rotation counter-clockwise.
+        /// The instance counterpart is Pt.Rotated90CCW.
         static member inline rotate90CCW (pt:Pt) : Pt =
-            pt.Rotate90CCW
+            pt.Rotated90CCW
 
         /// 90-degree rotation clockwise.
-        member inline pt.Rotate90CW : Pt =
+        /// The static counterpart is Pt.rotate90CW.
+        member inline pt.Rotated90CW : Pt =
             Pt(pt.Y, -pt.X)
 
         /// 90-degree rotation clockwise.
+        /// The instance counterpart is Pt.Rotated90CW.
         static member inline rotate90CW (pt:Pt) : Pt =
-            pt.Rotate90CW
+            pt.Rotated90CW
 
         /// Rotates the 2D point by a given number of quarter-circles (i.e. multiples of 90
         /// degrees or Pi/2 radians). A positive number rotates counter-clockwise, a

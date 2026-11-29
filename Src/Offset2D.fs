@@ -253,7 +253,7 @@ module Offset2D=
             let len = sqrt (vx * vx + vy * vy)
             if len < 1e-6 then
                 fail $"Offset2D.makeOffsetDirections: point[{i/2}] and point[{i/2-1}] are the same, at Pt({px}, {py}) in \n{toStringXYs xys}."
-            normals.Add (vy / -len) // x = -y, y = x : =Rotate90CCW
+            normals.Add (vy / -len) // x = -y, y = x : =Rotated90CCW
             normals.Add (vx / len)
             px <- x
             py <- y
@@ -361,7 +361,7 @@ module Offset2D=
 
         | UTurn.UseThreshold  ->
             // make the offset point as if the acute angle matches the threshold angle, even if it is more acute
-            let midX = nPrevY - nNextY // nPrev.Rotate90CW + nNext.Rotate90CCW, length almost 2.0, so use *0.5 below
+            let midX = nPrevY - nNextY // nPrev.Rotated90CW + nNext.Rotated90CCW, length almost 2.0, so use *0.5 below
             let midY = nNextX - nPrevX
             let cosHalf =  sqrt ((1.0 + unbox<float> useUTurnBehaviorAbove) / 2.0)  // get the cosine of half the angle from the cosine of the full angle
             let xx = x - midX * (0.5 * dist / cosHalf) // hypotenuse = adjacent / cos(θ); use *0.5 because mid vector length is almost 2.0
@@ -412,7 +412,7 @@ module Offset2D=
             // make the offset point as if the acute angle matches the threshold angle, even if it is more acute
             let cosHalf =  sqrt ((1.0 + unbox<float> useUTurnBehaviorAbove) / 2.0)  // get the cosine of half the angle from the cosine of the full angle
             let sinHalf = sqrt (1.0 - cosHalf * cosHalf)
-            let nMidX = nPrevY - nNextY // nPrev.Rotate90CW + nNext.Rotate90CCW
+            let nMidX = nPrevY - nNextY // nPrev.Rotated90CW + nNext.Rotated90CCW
             let nMidY = nNextX - nPrevX
             let nMidLen = sqrt (nMidX * nMidX + nMidY * nMidY)
             let nMidX = nMidX / nMidLen

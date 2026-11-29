@@ -23,7 +23,8 @@ module AutoOpenMatrix =
     /// The shear is upper triangular, so the X-axis is never sheared.
     /// For a mirroring matrix the scale along the X-axis is negative.
     /// Returns ValueNone if the matrix is projecting,
-    /// or if it is singular, that is if a scale factor is less than 1e-12.</summary>
+    /// or if it is singular, that is if a scale factor is less than 1e-12.
+    /// The instance counterpart is Matrix.TryDecomposed.</summary>
     /// <param name="m">The matrix to decompose.</param>
     /// <returns>ValueSome decomposition, or ValueNone for a projecting or singular matrix.</returns>
     static member tryDecompose (m:Matrix) : MatrixDecomposition voption =
@@ -90,7 +91,8 @@ module AutoOpenMatrix =
     /// The shear is upper triangular, so the X-axis is never sheared.
     /// For a mirroring matrix the scale along the X-axis is negative.
     /// Fails if the matrix is projecting,
-    /// or if it is singular, that is if a scale factor is less than 1e-12.</summary>
+    /// or if it is singular, that is if a scale factor is less than 1e-12.
+    /// The instance counterpart is Matrix.Decomposed.</summary>
     /// <param name="m">The matrix to decompose.</param>
     /// <returns>The decomposition. d.ToMatrix recomposes the matrix.</returns>
     static member decompose (m:Matrix) : MatrixDecomposition =
@@ -102,18 +104,20 @@ module AutoOpenMatrix =
     /// Applied to a point in this order, they give the same transformation as the matrix:
     /// first scale, then shear, then rotate and last translate.
     /// Returns ValueNone if the matrix is projecting,
-    /// or if it is singular, that is if a scale factor is less than 1e-12.</summary>
+    /// or if it is singular, that is if a scale factor is less than 1e-12.
+    /// The static counterpart is Matrix.tryDecompose.</summary>
     /// <returns>ValueSome decomposition, or ValueNone for a projecting or singular matrix.</returns>
-    member m.TryDecompose() : MatrixDecomposition voption =
+    member m.TryDecomposed : MatrixDecomposition voption =
         Matrix.tryDecompose m
 
     /// <summary>Decomposes this affine Matrix into translation, rotation, scale and shear.
     /// Applied to a point in this order, they give the same transformation as the matrix:
     /// first scale, then shear, then rotate and last translate.
     /// Fails if the matrix is projecting,
-    /// or if it is singular, that is if a scale factor is less than 1e-12.</summary>
+    /// or if it is singular, that is if a scale factor is less than 1e-12.
+    /// The static counterpart is Matrix.decompose.</summary>
     /// <returns>The decomposition. d.ToMatrix recomposes the matrix.</returns>
-    member m.Decompose() : MatrixDecomposition =
+    member m.Decomposed : MatrixDecomposition =
         Matrix.decompose m
 
     /// <summary>Recomposes a Matrix from its translation, rotation, scale and shear.

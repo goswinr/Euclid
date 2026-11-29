@@ -681,18 +681,22 @@ module AutoOpenPnt =
             Pnt.rotateOnZAround cen (Rotation2D.createFromDegrees angDegree) pnt
 
         /// 90-degree rotation counter-clockwise around the Z-axis through the World Origin.
-        member inline pnt.Rotate2Dby90CCW : Pnt =
+        /// The static counterpart is Pnt.rotate2Dby90CCW.
+        member inline pnt.Rotated2Dby90CCW : Pnt =
             Pnt(-pnt.Y, pnt.X, pnt.Z)
 
         /// 90-degree rotation counter-clockwise around the Z-axis through the World Origin.
+        /// The instance counterpart is Pnt.Rotated2Dby90CCW.
         static member inline rotate2Dby90CCW (pnt:Pnt) : Pnt =
             Pnt(-pnt.Y, pnt.X, pnt.Z)
 
         /// 90-degree rotation clockwise around the Z-axis through the World Origin.
-        member inline pnt.Rotate2Dby90CW : Pnt =
+        /// The static counterpart is Pnt.rotate2Dby90CW.
+        member inline pnt.Rotated2Dby90CW : Pnt =
             Pnt(pnt.Y, -pnt.X, pnt.Z)
 
         /// 90-degree rotation clockwise around the Z-axis through the World Origin.
+        /// The instance counterpart is Pnt.Rotated2Dby90CW.
         static member inline rotate2Dby90CW (pnt:Pnt) : Pnt =
             Pnt(pnt.Y, -pnt.X, pnt.Z)
 

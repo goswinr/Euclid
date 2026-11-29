@@ -115,18 +115,19 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Vc.matchesOrientation` | `v: Vc -> other: Vc -> bool` |
 | `_.Rotate` | `r: Rotation2D -> Vc` |
 | `Vc.rotate` | `r: Rotation2D -> v: Vc -> Vc` |
-| `_.Rotate90CCW` | `Vc` |
-| `Vc.rotate90CCW` | `v: Vc -> Vc` |
-| `_.Rotate90CW` | `Vc` |
-| `Vc.rotate90CW` | `v: Vc -> Vc` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Vc` |
 | `Vc.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Vc -> Vc` |
+| `_.Rotated90CCW` | `Vc` |
+| `Vc.rotate90CCW` | `v: Vc -> Vc` |
+| `_.Rotated90CW` | `Vc` |
+| `Vc.rotate90CW` | `v: Vc -> Vc` |
 | `_.RotateDegrees` | `angDegree: float -> Vc` |
 | `Vc.rotateDegrees` | `angDegree: float -> v: Vc -> Vc` |
 | `_.RotateRadians` | `angRadians: float -> Vc` |
 | `Vc.rotateRadians` | `angRadians: float -> v: Vc -> Vc` |
 | `_.ToString` | `unit -> string` |
 | `_.Unitized` | `UnitVc` |
+| `Vc.unitize` | `v: Vc -> UnitVc` |
 | `_.WithLength` | `desiredLength: float -> Vc` |
 | `Vc.withLength` | `desiredLength: float -> v: Vc -> Vc` |
 | `_.WithX` | `x: float -> Vc` |
@@ -173,7 +174,6 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Vc.slopePercent` | `v: Vc -> float` |
 | `Vc.slopeRadians` | `v: Vc -> float` |
 | `Vc.tryUnitize` | `v: Vc -> UnitVc voption` |
-| `Vc.unitize` | `v: Vc -> UnitVc` |
 | `Vc.unitizeAsVc` | `v: Vc -> Vc` |
 | `Vc.unitizeOrDefault` | `defaultUnitVector: UnitVc -> v: Vc -> UnitVc` |
 | `Vc.unitizeUnchecked` | `v: Vc -> UnitVc` |
@@ -250,12 +250,12 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `UnitVc.matchesOrientation` | `other: UnitVc -> v: UnitVc -> bool` |
 | `_.Rotate` | `r: Rotation2D -> UnitVc` |
 | `UnitVc.rotate` | `r: Rotation2D -> v: UnitVc -> UnitVc` |
-| `_.Rotate90CCW` | `UnitVc` |
-| `UnitVc.rotate90CCW` | `v: UnitVc -> UnitVc` |
-| `_.Rotate90CW` | `UnitVc` |
-| `UnitVc.rotate90CW` | `v: UnitVc -> UnitVc` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> UnitVc` |
 | `UnitVc.rotateByQuarterCircle` | `numberOfQuarters: int -> v: UnitVc -> UnitVc` |
+| `_.Rotated90CCW` | `UnitVc` |
+| `UnitVc.rotate90CCW` | `v: UnitVc -> UnitVc` |
+| `_.Rotated90CW` | `UnitVc` |
+| `UnitVc.rotate90CW` | `v: UnitVc -> UnitVc` |
 | `_.RotateDegrees` | `angDegree: float -> UnitVc` |
 | `UnitVc.rotateDegrees` | `angDegree: float -> v: UnitVc -> UnitVc` |
 | `_.RotateRadians` | `angRadians: float -> UnitVc` |
@@ -373,14 +373,14 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pt.isValid` | `pt: Pt -> bool` |
 | `_.Rotate` | `r: Rotation2D -> Pt` |
 | `Pt.rotate` | `r: Rotation2D -> p: Pt -> Pt` |
-| `_.Rotate90CCW` | `Pt` |
-| `Pt.rotate90CCW` | `pt: Pt -> Pt` |
-| `_.Rotate90CW` | `Pt` |
-| `Pt.rotate90CW` | `pt: Pt -> Pt` |
 | `_.RotateAround` | `cen: Pt -> r: Rotation2D -> Pt` |
 | `Pt.rotateAround` | `cen: Pt -> r: Rotation2D -> pt: Pt -> Pt` |
 | `_.RotateByQuarterCircle` | `numberOfQuarters: int -> Pt` |
 | `Pt.rotateByQuarterCircle` | `numberOfQuarters: int -> v: Pt -> Pt` |
+| `_.Rotated90CCW` | `Pt` |
+| `Pt.rotate90CCW` | `pt: Pt -> Pt` |
+| `_.Rotated90CW` | `Pt` |
+| `Pt.rotate90CW` | `pt: Pt -> Pt` |
 | `_.RotateDegrees` | `angDegree: float -> Pt` |
 | `Pt.rotateDegrees` | `angDegree: float -> pt: Pt -> Pt` |
 | `_.RotateDegreesAround` | `cen: Pt -> angDegree: float -> Pt` |
@@ -620,7 +620,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `_.RayClosestPoint` | `pt: Pt -> Pt` |
 | `Line2D.rayClosestPoint` | `p: Pt -> ln: Line2D -> Pt` |
 | `_.Reversed` | `Line2D` |
-| `Line2D.reversed` | `ln: Line2D -> Line2D` |
+| `Line2D.reverse` | `ln: Line2D -> Line2D` |
 | `_.Rotate` | `r: Rotation2D -> Line2D` |
 | `Line2D.rotate` | `r: Rotation2D -> ln: Line2D -> Line2D` |
 | `_.RotateAround` | `cen: Pt -> r: Rotation2D -> Line2D` |
@@ -959,11 +959,11 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect2D.rotateDegrees` | `angDegree: float -> r: Rect2D -> Rect2D` |
 | `_.RotateDegreesAround` | `cen: Pt -> angDegree: float -> Rect2D` |
 | `Rect2D.rotateDegreesAround` | `cen: Pt -> angDegree: float -> r: Rect2D -> Rect2D` |
-| `_.RotateOrientation180` | `Rect2D` |
+| `_.RotatedOrientation180` | `Rect2D` |
 | `Rect2D.rotateOrientation180` | `r: Rect2D -> Rect2D` |
-| `_.RotateOrientation90CCW` | `Rect2D` |
+| `_.RotatedOrientation90CCW` | `Rect2D` |
 | `Rect2D.rotateOrientation90CCW` | `r: Rect2D -> Rect2D` |
-| `_.RotateOrientation90CW` | `Rect2D` |
+| `_.RotatedOrientation90CW` | `Rect2D` |
 | `Rect2D.rotateOrientation90CW` | `r: Rect2D -> Rect2D` |
 | `_.RotateRadians` | `angRadians: float -> Rect2D` |
 | `Rect2D.rotateRadians` | `angRadians: float -> r: Rect2D -> Rect2D` |

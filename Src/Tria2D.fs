@@ -127,7 +127,7 @@ type Tria2D =
     /// threshold. The result is scaled by 'dist' and lies on the same side as 'offsetPtCore'.
     /// This mirrors Offset2D.handleUTurn with UTurn.UseThreshold.
     static member inline private offsetPtUTurn (pt:Pt) (dist:float) (nPrev:UnitVc) (nNext:UnitVc) : Pt =
-        let v = nPrev.Rotate90CCW + nNext.Rotate90CW // the offset direction, with length of almost 2.0
+        let v = nPrev.Rotated90CCW + nNext.Rotated90CW // the offset direction, with length of almost 2.0
         let cosHalf = sqrt ((1.0 + float Cosine.``179.0``) / 2.0) // cosine of half the threshold angle = cosine of 89.5 degrees
         pt + v * (0.5 * dist / cosHalf) // hypotenuse = adjacent / cos(angle); *0.5 because v length is almost 2.0
 
@@ -184,8 +184,8 @@ type Tria2D =
         // first get two offset lines to intersect:
         let prevPt = ptToOffset + prevN * prevDist
         let nextPt = ptToOffset + nextN * nextDist
-        let prevDir = prevN.Rotate90CCW // for line-line intersection it doesn't matter which side they are rotated to
-        let nextDir = nextN.Rotate90CCW
+        let prevDir = prevN.Rotated90CCW // for line-line intersection it doesn't matter which side they are rotated to
+        let nextDir = nextN.Rotated90CCW
 
         // Start line-line intersection:
         // first check if the two lines are parallel:

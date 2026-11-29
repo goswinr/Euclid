@@ -2189,6 +2189,7 @@ type Rect2D =
     /// <summary>Returns the same rectangle with a new orientation rotated by 90 degrees clockwise around its center.
     /// This only changes the internal representation of the rectangle, the appearance is not changed.
     /// Origin will be at point 3, X-axis to point 0, Y-axis to point 2.
+    /// The static counterpart is Rect2D.rotateOrientation90CW.
     /// <code>
     ///   local
     ///   Y-axis
@@ -2204,17 +2205,19 @@ type Rect2D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.RotateOrientation90CW : Rect2D =
+    member r.RotatedOrientation90CW : Rect2D =
         Rect2D.createUnchecked(r.OriginX + r.YAxisX, r.OriginY + r.YAxisY, -r.YAxisX, -r.YAxisY, r.XAxisX, r.XAxisY)
 
     /// Returns the same rectangle with orientation rotated 90 degrees clockwise around center.
+    /// The instance counterpart is Rect2D.RotatedOrientation90CW.
     static member inline rotateOrientation90CW (r:Rect2D) : Rect2D =
-        r.RotateOrientation90CW
+        r.RotatedOrientation90CW
 
     /// <summary>Returns the rectangle rotated 180 degrees around its center.
     /// Returns the same rectangle with a new orientation rotated by 180 degrees around its center.
     /// This only changes the internal representation of the rectangle, the appearance is not changed.
     /// Origin will be at point 2, X-axis to point 3, Y-axis to point 1.
+    /// The static counterpart is Rect2D.rotateOrientation180.
     /// <code>
     ///   local
     ///   Y-axis
@@ -2230,16 +2233,18 @@ type Rect2D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.RotateOrientation180 : Rect2D =
+    member r.RotatedOrientation180 : Rect2D =
         Rect2D.createUnchecked(r.OriginX + r.YAxisX + r.XAxisX, r.OriginY + r.YAxisY + r.XAxisY, -r.XAxisX, -r.XAxisY, -r.YAxisX, -r.YAxisY)
 
     /// Returns the same rectangle with orientation rotated 180 degrees around center.
+    /// The instance counterpart is Rect2D.RotatedOrientation180.
     static member inline rotateOrientation180 (r:Rect2D) : Rect2D =
-        r.RotateOrientation180
+        r.RotatedOrientation180
 
     /// <summary>Returns the same rectangle with a new orientation rotated by 90 degrees counter-clockwise around its center.
     /// This only changes the internal representation of the rectangle, the appearance is not changed.
     /// Origin will be at point 1, X-axis to point 2, Y-axis to point 0.
+    /// The static counterpart is Rect2D.rotateOrientation90CCW.
     /// <code>
     ///   local
     ///   Y-axis
@@ -2255,12 +2260,13 @@ type Rect2D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.RotateOrientation90CCW : Rect2D =
+    member r.RotatedOrientation90CCW : Rect2D =
         Rect2D.createUnchecked(r.OriginX + r.XAxisX, r.OriginY + r.XAxisY, r.YAxisX, r.YAxisY, -r.XAxisX, -r.XAxisY)
 
     /// Returns the same rectangle with orientation rotated 90 degrees counter-clockwise around center.
+    /// The instance counterpart is Rect2D.RotatedOrientation90CCW.
     static member inline rotateOrientation90CCW (r:Rect2D) : Rect2D =
-        r.RotateOrientation90CCW
+        r.RotatedOrientation90CCW
 
 
     /// <summary>Returns the 4 Edges of the 2D rectangle in counter-clockwise order, starting at Origin.

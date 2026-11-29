@@ -147,6 +147,7 @@ module AutoOpenVc =
         /// Returns the 2D vector unitized.
         /// Fails with EuclidDivByZeroException if the length of the vector is
         /// less than 1e-12 (UtilEuclid.zeroLengthTolerance).
+        /// The static counterpart is Vc.unitize.
         member inline v.Unitized : UnitVc =
             let x = v.X
             let y = v.Y
@@ -157,6 +158,7 @@ module AutoOpenVc =
         /// Returns the 2D vector unitized.
         /// Fails with EuclidDivByZeroException if the length of the vector is
         /// less than 1e-12 (UtilEuclid.zeroLengthTolerance).
+        /// The instance counterpart is Vc.Unitized.
         static member inline unitize (v:Vc) : UnitVc =
             let x = v.X
             let y = v.Y
@@ -279,21 +281,25 @@ module AutoOpenVc =
 
         /// 90-degree rotation counter-clockwise.
         /// Vc(-y, x)
-        member inline v.Rotate90CCW : Vc =
+        /// The static counterpart is Vc.rotate90CCW.
+        member inline v.Rotated90CCW : Vc =
             Vc( -v.Y, v.X)
 
         /// 90-degree rotation counter-clockwise.
         /// Vc(-y, x)
+        /// The instance counterpart is Vc.Rotated90CCW.
         static member inline rotate90CCW (v:Vc) : Vc =
             Vc( -v.Y, v.X)
 
         /// 90-degree rotation clockwise.
         /// Vc(y, -x)
-        member inline v.Rotate90CW : Vc =
+        /// The static counterpart is Vc.rotate90CW.
+        member inline v.Rotated90CW : Vc =
             Vc(v.Y, -v.X)
 
         /// 90-degree rotation clockwise.
         /// Vc(y, -x)
+        /// The instance counterpart is Vc.Rotated90CW.
         static member inline rotate90CW (v:Vc) : Vc =
             Vc( v.Y, -v.X)
 

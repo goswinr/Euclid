@@ -229,11 +229,13 @@ module AutoOpenLine3D =
         ln.Mid
 
     /// Returns the 3D line reversed.
+    /// The static counterpart is Line3D.reverse.
     member inline ln.Reversed : Line3D =
         Line3D(ln.ToX, ln.ToY, ln.ToZ, ln.FromX, ln.FromY, ln.FromZ)
 
     /// Returns the 3D line reversed.
-    static member inline reversed (ln:Line3D) : Line3D =
+    /// The instance counterpart is Line3D.Reversed.
+    static member inline reverse (ln:Line3D) : Line3D =
         ln.Reversed
 
     /// Extend 3D line by absolute amount at start and end.

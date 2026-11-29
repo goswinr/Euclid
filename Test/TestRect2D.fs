@@ -612,31 +612,31 @@ let tests =
         // ---------------------------------------------------------------------
         // Reorientation (appearance preserved, internal representation changes)
         // ---------------------------------------------------------------------
-        testList "RotateOrientation" [
-            test "RotateOrientation90CW" {
-                let r = rr.RotateOrientation90CW
+        testList "RotatedOrientation" [
+            test "RotatedOrientation90CW" {
+                let r = rr.RotatedOrientation90CW
                 "origin at p3" |> Expect.isTrue (eq r.Origin p3)
                 "center kept"  |> Expect.isTrue (eq r.Center rCenter)
                 "area kept"    |> Expect.isTrue (eqf r.Area 50.)
                 "SizeX swapped" |> Expect.isTrue (eqf r.SizeX 5.)
                 "SizeY swapped" |> Expect.isTrue (eqf r.SizeY 10.)
             }
-            test "RotateOrientation180" {
-                let r = rr.RotateOrientation180
+            test "RotatedOrientation180" {
+                let r = rr.RotatedOrientation180
                 "origin at p2" |> Expect.isTrue (eq r.Origin p2)
                 "center kept"  |> Expect.isTrue (eq r.Center rCenter)
                 "SizeX kept"   |> Expect.isTrue (eqf r.SizeX 10.)
                 "SizeY kept"   |> Expect.isTrue (eqf r.SizeY 5.)
             }
-            test "RotateOrientation90CCW" {
-                let r = rr.RotateOrientation90CCW
+            test "RotatedOrientation90CCW" {
+                let r = rr.RotatedOrientation90CCW
                 "origin at p1" |> Expect.isTrue (eq r.Origin p1)
                 "center kept"  |> Expect.isTrue (eq r.Center rCenter)
                 "SizeX swapped" |> Expect.isTrue (eqf r.SizeX 5.)
                 "SizeY swapped" |> Expect.isTrue (eqf r.SizeY 10.)
             }
             test "four CW reorientations return to start" {
-                let r = rr.RotateOrientation90CW.RotateOrientation90CW.RotateOrientation90CW.RotateOrientation90CW
+                let r = rr.RotatedOrientation90CW.RotatedOrientation90CW.RotatedOrientation90CW.RotatedOrientation90CW
                 "back to start" |> Expect.isTrue (Rect2D.equalsWithin 1e-9 r rr)
             }
         ]

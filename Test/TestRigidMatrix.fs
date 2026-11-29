@@ -766,7 +766,7 @@ let tests =
             "translation" |> Expect.isTrue (Vec.equalsExact t m.Translation)
             "rotation" |> Expect.isTrue (Quaternion.equalsExact q (Quaternion.createFromRigidMatrix m))
             "recomposed" |> Expect.isTrue (RigidMatrix.equalsWithin 1e-12 (RigidMatrix.createFromTranslationAndQuaternion q t) m)
-            let qi, ti = m.Decompose()
+            let qi, ti = m.Decomposed
             "instance member" |> Expect.isTrue (Quaternion.equalsExact qi q && Vec.equalsExact ti t)
         }
 

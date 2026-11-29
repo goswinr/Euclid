@@ -28,7 +28,7 @@ The 2D and 3D tables have thousands of rows. Search them instead of reading them
 - Every member is one table row: `` | `name` | `signature` | ``.
   Instance members, properties and fields start with `_.`, like `_.DistanceTo`. Static members carry their type name, like `Pnt.distance`.
 - So search for `` `Pnt.distance` `` to find one static member, or for `` `Polyline3D.offset `` to find a family of related members.
-- A static member is listed right below the instance member of the same name.
+- A static member is listed right below its instance counterpart, also when its name differs, like `Vc.unitize` below `_.Unitized`.
   The static members without an instance counterpart, mostly factories, follow the bold row **Other static members** near the end of a table.
 - In a signature, `?name` marks an optional parameter, like `?minCosine` in `` | `_.IsParallelTo` | `other: Vc * ?minCosine: float<cosine> -> bool` | ``.
   Leave it out to use its default, `a.IsParallelTo b`, or pass it by name without the `?`, `a.IsParallelTo(b, minCosine = Cosine.``1.0``)`.
@@ -110,6 +110,9 @@ Use it to guess a name, then confirm the name in the tables.
   Its static form drops the `To` for a symmetric relation of two geometries of the same type, and a predicate then starts with `are`: `Vc.areParallel minCosine a b`, `Pnt.distance a b`.
   A static member whose other input has another type keeps `To` and names that type: `Line3D.isParallelToVec minTangent vec ln`.
   A direction between two points says `FromTo`: `Pt.direction2PiFromTo fromPt toPt`.
+- An instance property that returns a changed copy uses the passive form, and its static counterpart keeps the verb:
+  `v.Unitized` and `Vc.unitize v`, `v.Rotated90CCW` and `Vc.rotate90CCW v`, `ln.Reversed` and `Line2D.reverse ln`.
+  Instance methods keep the verb: `ln.Rotate r`, `pt.Move v`.
 - `Sq` means squared, which saves a square root: `Pnt.distanceSq`, `.LengthSq`.
 - `move` is the only translation verb. There is no `translate`.
 - A point containment test says `ContainsPt` or `ContainsPnt`: `Rect2D.containsPt pt rect`, `BBox.containsPnt pnt box`. A plain `Contains` on `BRect` and `BBox` takes another box.

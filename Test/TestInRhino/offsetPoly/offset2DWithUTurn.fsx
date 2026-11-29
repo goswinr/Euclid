@@ -27,14 +27,14 @@ let handleUTurn (pt:Pt, cosine:float, nPrev:UnitVc, nNext:UnitVc, dist:float, re
     | UTurn.Chamfer ->
         // (1.2) special case: sharp U-turn, add a chamfer, i.e., two points instead of one
         let chamferTangent = (nPrev - nNext).Unitized
-        let chamferNormal = chamferTangent.Rotate90CCW
+        let chamferNormal = chamferTangent.Rotated90CCW
         let chamferNormalChecked = if chamferNormal *** nPrev >= 0.0 then chamferNormal else -chamferNormal
         let cos = UnitVc.dot nPrev chamferNormal
         res.Add <| setOffCorner pt dist nPrev                chamferNormalChecked cos // the first chamfer point
         res.Add <| setOffCorner pt dist chamferNormalChecked nNext                cos // the second chamfer point
 
     | UTurn.UseThreshold  ->
-        let midV = nPrev.Rotate90CW + nNext.Rotate90CCW //|> Vc.unitize// the offset vector with length of almost 2.0, so use *0.5 below:
+        let midV = nPrev.Rotated90CW + nNext.Rotated90CCW //|> Vc.unitize// the offset vector with length of almost 2.0, so use *0.5 below:
         // make the offset point as if the acute angle matches the threshold angle, even if it is more acute
         // make sure the angle is not more acute than 179.9 degrees
         //let minCosine = unbox<float> Cosine.``179.9`` // -0.9999..

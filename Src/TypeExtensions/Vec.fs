@@ -209,6 +209,7 @@ module AutoOpenVec =
         /// Returns the 3D vector unitized.
         /// Fails with EuclidDivByZeroException if the length of the vector is
         /// less than 1e-12 (UtilEuclid.zeroLengthTolerance).
+        /// The static counterpart is Vec.unitize.
         member inline v.Unitized : UnitVec =
             let x = v.X
             let y = v.Y
@@ -221,6 +222,7 @@ module AutoOpenVec =
         /// Returns the 3D vector unitized.
         /// Fails with EuclidDivByZeroException if the length of the vector is
         /// less than 1e-12 (UtilEuclid.zeroLengthTolerance).
+        /// The instance counterpart is Vec.Unitized.
         static member inline unitize (v:Vec) : UnitVec =
             let x = v.X
             let y = v.Y
@@ -275,18 +277,22 @@ module AutoOpenVec =
             Vec(-v.Y, v.X, 0.0)
 
         /// 90-degree rotation counter-clockwise around Z-axis.
-        member inline v.Rotate2Dby90CCW : Vec =
+        /// The static counterpart is Vec.rotate2Dby90CCW.
+        member inline v.Rotated2Dby90CCW : Vec =
             Vec( -v.Y, v.X, v.Z)
 
         /// 90-degree rotation counter-clockwise around Z-axis.
+        /// The instance counterpart is Vec.Rotated2Dby90CCW.
         static member inline rotate2Dby90CCW(v:Vec) : Vec =
             Vec( -v.Y, v.X, v.Z)
 
         /// 90-degree rotation clockwise around Z-axis.
-        member inline v.Rotate2Dby90CW : Vec =
+        /// The static counterpart is Vec.rotate2Dby90CW.
+        member inline v.Rotated2Dby90CW : Vec =
             Vec(v.Y, -v.X, v.Z)
 
         /// 90-degree rotation clockwise around Z-axis.
+        /// The instance counterpart is Vec.Rotated2Dby90CW.
         static member inline rotate2Dby90CW(v:Vec) : Vec =
             Vec(  v.Y, -v.X, v.Z)
 

@@ -172,11 +172,11 @@ let tests =
                 "keeps distance to origin" |> Expect.floatClose Accuracy.high (Pnt.distance r Pnt.Origin) (Pnt.distance p Pnt.Origin)
             }
 
-            test "Pnt.Rotate by 90 degrees around Z equals Rotate2Dby90CCW" {
+            test "Pnt.Rotate by 90 degrees around Z equals Rotated2Dby90CCW" {
                 let q = Quaternion.createFromDegreesUnitVec UnitVec.ZAxis 90.0
                 let p = Pnt(3.0, 1.0, 2.0)
                 "rotated" |> Expect.isTrue (Pnt.distance (p.Rotate q) (Pnt(-1.0, 3.0, 2.0)) < 1e-9)
-                "same as Rotate2Dby90CCW" |> Expect.isTrue (Pnt.distance (p.Rotate q) p.Rotate2Dby90CCW < 1e-9)
+                "same as Rotated2Dby90CCW" |> Expect.isTrue (Pnt.distance (p.Rotate q) p.Rotated2Dby90CCW < 1e-9)
             }
 
             test "Pnt.RotateAround matches static and rotates the offset from the center" {
@@ -190,15 +190,15 @@ let tests =
                 "the center itself does not move" |> Expect.isTrue (Pnt.distance (cen.RotateAround cen q) cen < 1e-12)
             }
 
-            test "Pnt.Rotate2Dby90CCW and Rotate2Dby90CW" {
+            test "Pnt.Rotated2Dby90CCW and Rotated2Dby90CW" {
                 let p = Pnt(3.0, -7.0, 11.0)
-                "CCW" |> Expect.isTrue (Pnt.equalsExact p.Rotate2Dby90CCW (Pnt(7.0, 3.0, 11.0)))
-                "CW" |> Expect.isTrue (Pnt.equalsExact p.Rotate2Dby90CW (Pnt(-7.0, -3.0, 11.0)))
-                "CCW then CW" |> Expect.isTrue (Pnt.equalsExact p.Rotate2Dby90CCW.Rotate2Dby90CW p)
-                "static CCW" |> Expect.isTrue (Pnt.equalsExact (Pnt.rotate2Dby90CCW p) p.Rotate2Dby90CCW)
-                "static CW" |> Expect.isTrue (Pnt.equalsExact (Pnt.rotate2Dby90CW p) p.Rotate2Dby90CW)
-                let v = Vec(p.X, p.Y, p.Z).Rotate2Dby90CCW
-                "same as Vec" |> Expect.isTrue (Pnt.equalsExact p.Rotate2Dby90CCW (Pnt(v.X, v.Y, v.Z)))
+                "CCW" |> Expect.isTrue (Pnt.equalsExact p.Rotated2Dby90CCW (Pnt(7.0, 3.0, 11.0)))
+                "CW" |> Expect.isTrue (Pnt.equalsExact p.Rotated2Dby90CW (Pnt(-7.0, -3.0, 11.0)))
+                "CCW then CW" |> Expect.isTrue (Pnt.equalsExact p.Rotated2Dby90CCW.Rotated2Dby90CW p)
+                "static CCW" |> Expect.isTrue (Pnt.equalsExact (Pnt.rotate2Dby90CCW p) p.Rotated2Dby90CCW)
+                "static CW" |> Expect.isTrue (Pnt.equalsExact (Pnt.rotate2Dby90CW p) p.Rotated2Dby90CW)
+                let v = Vec(p.X, p.Y, p.Z).Rotated2Dby90CCW
+                "same as Vec" |> Expect.isTrue (Pnt.equalsExact p.Rotated2Dby90CCW (Pnt(v.X, v.Y, v.Z)))
             }
 
             test "Pnt.RotateByQuarterCircle" {
@@ -208,8 +208,8 @@ let tests =
                     $"static matches member for {n}" |> Expect.isTrue (Pnt.equalsExact r (Pnt.rotateByQuarterCircle n p))
                     $"matches rotateOnZDegrees for {n}" |> Expect.isTrue (Pnt.distance r (Pnt.rotateOnZDegrees (90.0 * float n) p) < 1e-9)
                     $"Z preserved for {n}" |> Expect.equal r.Z p.Z
-                "1 is Rotate2Dby90CCW" |> Expect.isTrue (Pnt.equalsExact (p.RotateByQuarterCircle 1) p.Rotate2Dby90CCW)
-                "-1 is Rotate2Dby90CW" |> Expect.isTrue (Pnt.equalsExact (p.RotateByQuarterCircle(-1)) p.Rotate2Dby90CW)
+                "1 is Rotated2Dby90CCW" |> Expect.isTrue (Pnt.equalsExact (p.RotateByQuarterCircle 1) p.Rotated2Dby90CCW)
+                "-1 is Rotated2Dby90CW" |> Expect.isTrue (Pnt.equalsExact (p.RotateByQuarterCircle(-1)) p.Rotated2Dby90CW)
                 "4 is identity" |> Expect.isTrue (Pnt.equalsExact (p.RotateByQuarterCircle 4) p)
             }
 

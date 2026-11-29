@@ -137,11 +137,13 @@ module AutoOpenLine2D =
         ln.Mid
 
     /// Returns the Line2D reversed.
+    /// The static counterpart is Line2D.reverse.
     member inline ln.Reversed : Line2D =
         Line2D(ln.ToX, ln.ToY, ln.FromX, ln.FromY)
 
     /// Returns the Line2D reversed.
-    static member inline reversed (ln:Line2D) : Line2D =
+    /// The instance counterpart is Line2D.Reversed.
+    static member inline reverse (ln:Line2D) : Line2D =
         ln.Reversed
 
     /// Extend 2D line by absolute amount at start and end.

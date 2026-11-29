@@ -110,15 +110,17 @@ type Quaternion =
     /// However, use this to correct numerical drift after many quaternion multiplications.
     /// This is the same as calling Quaternion.create with the current components.
     /// Returns a renormalized copy of this Quaternion with unit length.
-    member inline q.Normalize() : Quaternion =
+    /// The static counterpart is Quaternion.normalize.
+    member inline q.Normalized : Quaternion =
         Quaternion.create(q.X, q.Y, q.Z, q.W)
 
     /// This method should normally not be needed as Euclid Quaternions are always unitized.
     /// However, use this to correct numerical drift after many quaternion multiplications.
     /// This is the same as calling Quaternion.create with the current components.
     /// Returns a renormalized copy of this Quaternion with unit length.
+    /// The instance counterpart is Quaternion.Normalized.
     static member inline normalize (q:Quaternion) : Quaternion =
-        q.Normalize()
+        q.Normalized
 
     /// Returns the angle in radians.
     member inline q.AngleInRadians : float =
@@ -352,7 +354,7 @@ type Quaternion =
     /// Note: The resulting rotation first does r and then l. This is the opposite order of Matrix.multiply and RigidMatrix.multiply.
     /// Use l.Then(r) for the same application order as in Matrix.multiply (first l, then r).
     /// Note: Repeated multiplications may accumulate floating-point errors that violate the unit-length invariant.
-    /// Use q.Normalize() to renormalize if combining many rotations.
+    /// Use q.Normalized to renormalize if combining many rotations.
     static member multiply (l:Quaternion, r:Quaternion) : Quaternion =
         Quaternion.createUnchecked(
             l.W * r.X + l.X * r.W + l.Y * r.Z - l.Z * r.Y,

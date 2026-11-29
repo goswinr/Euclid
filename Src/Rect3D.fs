@@ -1101,6 +1101,7 @@ type Rect3D =
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// Origin stays at point 0, X-axis points to point 3, Y-axis points to point 1.
     /// So SizeX and SizeY are swapped.
+    /// The static counterpart is Rect3D.flipOnDiagonal02.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1116,7 +1117,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.FlipOnDiagonal02 : Rect3D =
+    member r.FlippedOnDiagonal02 : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX, r.OriginY, r.OriginZ,
             r.YAxisX, r.YAxisY, r.YAxisZ,
@@ -1125,16 +1126,18 @@ type Rect3D =
     /// <summary>Returns the rectangle rotated by 180 degrees around its diagonal from point 0 to 2.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// Origin stays at point 0, X-axis points to point 3, Y-axis points to point 1.
-    /// So SizeX and SizeY are swapped.</summary>
+    /// So SizeX and SizeY are swapped.
+    /// The instance counterpart is Rect3D.FlippedOnDiagonal02.</summary>
     /// <param name="r">The 3D-rectangle to flip.</param>
     /// <returns>A new 3D-rectangle with the opposite normal.</returns>
     static member inline flipOnDiagonal02 (r:Rect3D) : Rect3D =
-        r.FlipOnDiagonal02
+        r.FlippedOnDiagonal02
 
     /// <summary>Returns the rectangle rotated by 180 degrees around its diagonal from point 1 to 3.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// Origin will be at point 2, X-axis points to point 1, Y-axis points to point 3.
     /// So SizeX and SizeY are swapped.
+    /// The static counterpart is Rect3D.flipOnDiagonal13.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1150,7 +1153,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.FlipOnDiagonal13 : Rect3D =
+    member r.FlippedOnDiagonal13 : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX + r.XAxisX + r.YAxisX,
             r.OriginY + r.XAxisY + r.YAxisY,
@@ -1161,17 +1164,19 @@ type Rect3D =
     /// <summary>Returns the rectangle rotated by 180 degrees around its diagonal from point 1 to 3.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// Origin will be at point 2, X-axis points to point 1, Y-axis points to point 3.
-    /// So SizeX and SizeY are swapped.</summary>
+    /// So SizeX and SizeY are swapped.
+    /// The instance counterpart is Rect3D.FlippedOnDiagonal13.</summary>
     /// <param name="r">The 3D-rectangle to flip.</param>
     /// <returns>A new 3D-rectangle with the opposite normal.</returns>
     static member inline flipOnDiagonal13 (r:Rect3D) : Rect3D =
-        r.FlipOnDiagonal13
+        r.FlippedOnDiagonal13
 
     /// <summary>Returns the rectangle rotated by 180 degrees around its center line that is parallel to the local X-axis.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// The X-axis keeps its direction, the Y-axis is reversed.
     /// Origin will be at point 3, X-axis points to point 2, Y-axis points to point 0.
     /// SizeX and SizeY are unchanged.
+    /// The static counterpart is Rect3D.flipOnLocalX.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1187,7 +1192,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.FlipOnLocalX : Rect3D =
+    member r.FlippedOnLocalX : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX + r.YAxisX,
             r.OriginY + r.YAxisY,
@@ -1198,17 +1203,19 @@ type Rect3D =
     /// <summary>Returns the rectangle rotated by 180 degrees around its center line that is parallel to the local X-axis.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// The X-axis keeps its direction, the Y-axis is reversed.
-    /// Origin will be at point 3, X-axis points to point 2, Y-axis points to point 0.</summary>
+    /// Origin will be at point 3, X-axis points to point 2, Y-axis points to point 0.
+    /// The instance counterpart is Rect3D.FlippedOnLocalX.</summary>
     /// <param name="r">The 3D-rectangle to flip.</param>
     /// <returns>A new 3D-rectangle with the opposite normal.</returns>
     static member inline flipOnLocalX (r:Rect3D) : Rect3D =
-        r.FlipOnLocalX
+        r.FlippedOnLocalX
 
     /// <summary>Returns the rectangle rotated by 180 degrees around its center line that is parallel to the local Y-axis.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// The Y-axis keeps its direction, the X-axis is reversed.
     /// Origin will be at point 1, X-axis points to point 0, Y-axis points to point 2.
     /// SizeX and SizeY are unchanged.
+    /// The static counterpart is Rect3D.flipOnLocalY.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1224,7 +1231,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.FlipOnLocalY : Rect3D =
+    member r.FlippedOnLocalY : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX + r.XAxisX,
             r.OriginY + r.XAxisY,
@@ -1235,15 +1242,17 @@ type Rect3D =
     /// <summary>Returns the rectangle rotated by 180 degrees around its center line that is parallel to the local Y-axis.
     /// The four corners stay in place, but the normal points in the opposite direction.
     /// The Y-axis keeps its direction, the X-axis is reversed.
-    /// Origin will be at point 1, X-axis points to point 0, Y-axis points to point 2.</summary>
+    /// Origin will be at point 1, X-axis points to point 0, Y-axis points to point 2.
+    /// The instance counterpart is Rect3D.FlippedOnLocalY.</summary>
     /// <param name="r">The 3D-rectangle to flip.</param>
     /// <returns>A new 3D-rectangle with the opposite normal.</returns>
     static member inline flipOnLocalY (r:Rect3D) : Rect3D =
-        r.FlipOnLocalY
+        r.FlippedOnLocalY
 
     /// <summary>Returns the same rectangle with a new orientation rotated by 90 degrees clockwise around its center.
     /// This only changes the internal representation of the rectangle, the appearance is not changed.
     /// Origin will be at point 3, X-axis to point 0, Y-axis to point 2.
+    /// The static counterpart is Rect3D.rotateOrientation90CW.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1259,7 +1268,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.RotateOrientation90CW : Rect3D =
+    member r.RotatedOrientation90CW : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX + r.YAxisX,
             r.OriginY + r.YAxisY,
@@ -1268,13 +1277,15 @@ type Rect3D =
             r.XAxisX, r.XAxisY, r.XAxisZ)
 
     /// Returns the same rectangle with orientation rotated by 90 degrees clockwise around its center.
+    /// The instance counterpart is Rect3D.RotatedOrientation90CW.
     static member inline rotateOrientation90CW (r:Rect3D) : Rect3D =
-        r.RotateOrientation90CW
+        r.RotatedOrientation90CW
 
     /// <summary>Returns the rectangle rotated 180 degrees around its center.
     /// Returns the same rectangle with a new orientation rotated by 180 degrees around its center.
     /// This only changes the internal representation of the rectangle, the appearance is not changed.
     /// Origin will be at point 2, X-axis to point 3, Y-axis to point 1.
+    /// The static counterpart is Rect3D.rotateOrientation180.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1290,7 +1301,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.RotateOrientation180 : Rect3D =
+    member r.RotatedOrientation180 : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX + r.YAxisX + r.XAxisX,
             r.OriginY + r.YAxisY + r.XAxisY,
@@ -1299,12 +1310,14 @@ type Rect3D =
             -r.YAxisX, -r.YAxisY, -r.YAxisZ)
 
     /// Returns the same rectangle with orientation rotated by 180 degrees around its center.
+    /// The instance counterpart is Rect3D.RotatedOrientation180.
     static member inline rotateOrientation180 (r:Rect3D) : Rect3D =
-        r.RotateOrientation180
+        r.RotatedOrientation180
 
     /// <summary>Returns the same rectangle with a new orientation rotated by 90 degrees counter-clockwise around its center.
     /// This only changes the internal representation of the rectangle, the appearance is not changed.
     /// Origin will be at point 1, X-axis to point 2, Y-axis to point 0.
+    /// The static counterpart is Rect3D.rotateOrientation90CCW.
     /// <code>
     ///   local
     ///   Y-axis
@@ -1320,7 +1333,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    member r.RotateOrientation90CCW : Rect3D =
+    member r.RotatedOrientation90CCW : Rect3D =
         Rect3D.createUnchecked(
             r.OriginX + r.XAxisX,
             r.OriginY + r.XAxisY,
@@ -1329,8 +1342,9 @@ type Rect3D =
             -r.XAxisX, -r.XAxisY, -r.XAxisZ)
 
     /// Returns the same rectangle with orientation rotated by 90 degrees counter-clockwise around its center.
+    /// The instance counterpart is Rect3D.RotatedOrientation90CCW.
     static member inline rotateOrientation90CCW (r:Rect3D) : Rect3D =
-        r.RotateOrientation90CCW
+        r.RotatedOrientation90CCW
 
     /// <summary>Returns the 4 corners of the 3D-rectangle in counter-clockwise order, starting at Origin.
     /// Returns an array of 4 Points: point 0 then 1, 2 and 3.

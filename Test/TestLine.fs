@@ -183,7 +183,7 @@ let testsIsCoincident =
             let dist = rFloat 0.5 5.
             let vec = Vc.XAxis.RotateDegrees(angle) * scale
             let a = Line2D.createFromPtAndVc Pt.Origin vec
-            let normal = a.Vector.Rotate90CCW.Unitized
+            let normal = a.Vector.Rotated90CCW.Unitized
             let offset = Pt.Origin + normal * dist
             let b = Line2D.createFromPtAndVc offset (a.Vector * (rFloat 0.1 2.))
             test (sprintf "IsCoincidentTo random parallel offset %d" i) {

@@ -654,7 +654,7 @@ let tests =
             let scale = 1.001 // slightly larger than 1
             let qBad = Quaternion.create(q1.X * scale, q1.Y * scale, q1.Z * scale, q1.W * scale)
             // qBad is now normalized (create normalizes it), so let's test normalizing it again
-            let qNormalized = qBad.Normalize()
+            let qNormalized = qBad.Normalized
             let magnitude = sqrt(qNormalized.X*qNormalized.X + qNormalized.Y*qNormalized.Y + qNormalized.Z*qNormalized.Z + qNormalized.W*qNormalized.W)
             Expect.floatClose Accuracy.high magnitude 1.0 "normalized quaternion has unit length"
         }
@@ -662,7 +662,7 @@ let tests =
         test "Quaternion Normalize preserves rotation direction" {
             // Start with a valid quaternion and verify normalize keeps it valid
             let q = Quaternion.createFromDegreesVec Vec.ZAxis 60.
-            let qNormalized = q.Normalize()
+            let qNormalized = q.Normalized
             let a = Pnt(1,0,0)
             let result1 = a *** q
             let result2 = a *** qNormalized
@@ -677,7 +677,7 @@ let tests =
                 result <- result *** q
             // After 1000 multiplications, check magnitude before normalization
             let magnitudeBefore = sqrt(result.X*result.X + result.Y*result.Y + result.Z*result.Z + result.W*result.W)
-            let normalized = result.Normalize()
+            let normalized = result.Normalized
             let magnitudeAfter = sqrt(normalized.X*normalized.X + normalized.Y*normalized.Y + normalized.Z*normalized.Z + normalized.W*normalized.W)
             // Magnitude should be closer to 1.0 after normalization
             Expect.floatClose Accuracy.high magnitudeAfter 1.0 "normalized magnitude is exactly 1.0"
@@ -686,7 +686,7 @@ let tests =
 
         test "Quaternion Normalize on already normalized quaternion" {
             let q = Quaternion.createFromDegreesVec Vec.ZAxis 45.
-            let qNormalized = q.Normalize()
+            let qNormalized = q.Normalized
             // Should be very close to the original (already unit length)
             Expect.floatClose Accuracy.high qNormalized.X q.X "normalized X matches original"
             Expect.floatClose Accuracy.high qNormalized.Y q.Y "normalized Y matches original"

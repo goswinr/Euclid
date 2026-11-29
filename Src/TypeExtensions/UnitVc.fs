@@ -184,18 +184,22 @@ module AutoOpenUnitVc =
             v.RotateRadians angRadians
 
         /// 90-degree rotation counter-clockwise.
-        member inline v.Rotate90CCW : UnitVc =
+        /// The static counterpart is UnitVc.rotate90CCW.
+        member inline v.Rotated90CCW : UnitVc =
             UnitVc.createUnchecked( -v.Y, v.X )
 
         /// 90-degree rotation counter-clockwise.
+        /// The instance counterpart is UnitVc.Rotated90CCW.
         static member inline rotate90CCW (v:UnitVc) : UnitVc =
             UnitVc.createUnchecked( -v.Y, v.X )
 
         /// 90-degree rotation clockwise.
-        member inline v.Rotate90CW : UnitVc =
+        /// The static counterpart is UnitVc.rotate90CW.
+        member inline v.Rotated90CW : UnitVc =
             UnitVc.createUnchecked(  v.Y, -v.X )
 
         /// 90-degree rotation clockwise.
+        /// The instance counterpart is UnitVc.Rotated90CW.
         static member inline rotate90CW (v:UnitVc) : UnitVc =
             UnitVc.createUnchecked(  v.Y, -v.X )
 

@@ -11,7 +11,8 @@ module AutoOpenRigidMatrix =
   type RigidMatrix with
 
     /// <summary>Decomposes a RigidMatrix into its rotation and translation.
-    /// The rotation is applied first and the translation second.</summary>
+    /// The rotation is applied first and the translation second.
+    /// The instance counterpart is RigidMatrix.Decomposed.</summary>
     /// <param name="m">The matrix to decompose.</param>
     /// <returns>A tuple of the rotation quaternion and the translation vector.
     /// RigidMatrix.createFromTranslationAndQuaternion recomposes the matrix.</returns>
@@ -19,10 +20,11 @@ module AutoOpenRigidMatrix =
         Quaternion.createFromRigidMatrix m, m.Translation
 
     /// <summary>Decomposes this RigidMatrix into its rotation and translation.
-    /// The rotation is applied first and the translation second.</summary>
+    /// The rotation is applied first and the translation second.
+    /// The static counterpart is RigidMatrix.decompose.</summary>
     /// <returns>A tuple of the rotation quaternion and the translation vector.
     /// RigidMatrix.createFromTranslationAndQuaternion recomposes the matrix.</returns>
-    member m.Decompose() : Quaternion * Vec =
+    member m.Decomposed : Quaternion * Vec =
         RigidMatrix.decompose m
 
     /// <summary>Creates a RigidMatrix that first rotates and then translates.</summary>
