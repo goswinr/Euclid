@@ -74,6 +74,10 @@ let tests =
             let rigidMatrix = RigidMatrix.createFromQuaternion(quat)
             let rotation2D = Rotation2D.createFromRadians(Math.PI / 4.0)
             let freeBox = FreeBox.createFromBox (Box.createFromBounds(-1.5, 2.0, 3.0, 4.0, 5.5, 6.0))
+            let polyline2D = Polyline2D.createFromPoints [| Pt(1.5, -2.25); Pt(7.1, 3.3); Pt(4.0, 9.75) |]
+            let polyline3D = Polyline3D.createFromPoints [| Pnt(1.5, -2.25, 3.5); Pnt(7.1, 3.3, -0.4); Pnt(4.0, 9.75, 12.0) |]
+            let emptyPolyline2D = Polyline2D.createEmpty 0
+            let emptyPolyline3D = Polyline3D.createEmpty 0
 
             let codeStr =
                 [
@@ -102,6 +106,10 @@ let tests =
                 $"RigidMatrix.equalsExact ({rigidMatrix.AsFSharpCode}) (RigidMatrix.createFromQuaternion(Quaternion.createFromVecs Vec.XAxis (Vec(1.0, 2.0, 3.0))))"
                 $"Rotation2D.equalsExact ({rotation2D.AsFSharpCode}) (Rotation2D.createFromRadians(Math.PI / 4.0))"
                 $"Pnt.equalsExact (({freeBox.AsFSharpCode}).Pnt6) (Pnt(4.0, 5.5, 6.0))"
+                $"Polyline2D.equalsExact ({polyline2D.AsFSharpCode}) (Polyline2D.createFromPoints [| Pt(1.5, -2.25); Pt(7.1, 3.3); Pt(4.0, 9.75) |])"
+                $"Polyline3D.equalsExact ({polyline3D.AsFSharpCode}) (Polyline3D.createFromPoints [| Pnt(1.5, -2.25, 3.5); Pnt(7.1, 3.3, -0.4); Pnt(4.0, 9.75, 12.0) |])"
+                $"({emptyPolyline2D.AsFSharpCode}).PointCount = 0"
+                $"({emptyPolyline3D.AsFSharpCode}).PointCount = 0"
                 "]"
                 "|> List.iteri (fun i x ->"
                 "    if not x then"

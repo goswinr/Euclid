@@ -100,9 +100,10 @@ Use it to guess a name, then confirm the name in the tables.
 
 - 2D names say `Pt` and `Vc`, 3D names say `Pnt` and `Vec`: `BRect.MinPt` and `BBox.MinPnt`, `Line2D.isParallelToVc` and `Line3D.isParallelToVec`.
   Indexed point access says `Point` in both: `GetPoint`, `SetPoint`, `MovePoint`.
+  The plural is `Points` in both: `Polyline2D.createFromPoints`, `Polyline3D.createFromPoints`, `Rect3D.createFrom3Points`.
 - `XY` and `XYZ` mean raw float coordinates: `Pnt.distanceToXYZ x y z pnt`, `Polyline2D.moveXY pointIndex x y pl`.
 - Factories start with `create` and name their inputs after `From`:
-  `Line2D.createFromPtAndVc pt vc`, `PPlane.createFrom3Pnts origin xPnt yPnt`. `createCentered…` takes a center point.
+  `Line2D.createFromPtAndVc pt vc`, `PPlane.createFrom3Points origin xPnt yPnt`. `createCentered…` takes a center point.
 - A raw angle argument names its unit: `rotateDegrees`, `rotateRadians`, `Matrix.createRotationZDegrees`.
   A name that ends in `Around` takes a center point as its first argument: `Pt.rotateDegreesAround center degrees pt`.
 - An instance member that relates its geometry to another input ends in `To`: `a.IsParallelTo b`, `p.DistanceTo q`.

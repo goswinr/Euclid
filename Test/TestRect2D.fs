@@ -355,41 +355,41 @@ let tests =
                 "Y axis aligned" |> Expect.isTrue (eqv r.YAxis (Vc(0., 10.)))
             }
             test "createFrom3Points with Y on the left keeps origin" {
-                let r = Rect2D.createFrom3Pts ro p1 p3
+                let r = Rect2D.createFrom3Points ro p1 p3
                 "equals canonical" |> Expect.isTrue (Rect2D.equalsWithin 1e-9 r rr)
             }
             test "createFrom3Points with Y on the right reverses X axis" {
                 // y-point on the right side of the X-axis -> origin moves to the x-point
                 let yRight = Pt(8., -1.)
-                let r = Rect2D.createFrom3Pts ro p1 yRight
+                let r = Rect2D.createFrom3Points ro p1 yRight
                 "origin at x-point" |> Expect.isTrue (eq r.Origin p1)
                 "SizeX" |> Expect.isTrue (eqf r.SizeX 10.)
                 "SizeY" |> Expect.isTrue (eqf r.SizeY 5.)
             }
             test "createFrom3Points rejects collinear points" {
-                "collinear" |> Expect.throws (fun () -> Rect2D.createFrom3Pts ro p1 (Pt(9., 6.)) |> ignore)
+                "collinear" |> Expect.throws (fun () -> Rect2D.createFrom3Points ro p1 (Pt(9., 6.)) |> ignore)
             }
             test "tryCreateFrom3Points returns ValueSome for valid points" {
-                match Rect2D.tryCreateFrom3Pts ro p1 p3 with
+                match Rect2D.tryCreateFrom3Points ro p1 p3 with
                 | ValueSome r -> "equals canonical" |> Expect.isTrue (Rect2D.equalsWithin 1e-9 r rr)
                 | ValueNone   -> "should be ValueSome" |> Expect.isTrue false
             }
             test "tryCreateFrom3Points returns ValueNone for collinear points" {
-                let r = Rect2D.tryCreateFrom3Pts ro p1 (Pt(9., 6.))
+                let r = Rect2D.tryCreateFrom3Points ro p1 (Pt(9., 6.))
                 "ValueNone for collinear" |> Expect.isTrue (ValueOption.isNone r)
             }
             test "createFromDirAndPoints fits the 4 corners" {
                 let pts = System.Collections.Generic.List([p0; p1; p2; p3])
-                let r = Rect2D.createFromPtsAndVc rvx pts
+                let r = Rect2D.createFromPointsAndVc rvx pts
                 "equals canonical" |> Expect.isTrue (Rect2D.equalsWithin 1e-9 r rr)
             }
             test "createFromDirAndPoints with fewer than 2 points throws" {
                 let pts = System.Collections.Generic.List([p0])
-                "single point" |> Expect.throws (fun () -> Rect2D.createFromPtsAndVc rvx pts |> ignore)
+                "single point" |> Expect.throws (fun () -> Rect2D.createFromPointsAndVc rvx pts |> ignore)
             }
             test "createFromDirAndPoints with zero-length direction throws" {
                 let pts = System.Collections.Generic.List([p0; p1; p2; p3])
-                "zero dir" |> Expect.throws (fun () -> Rect2D.createFromPtsAndVc (Vc(0., 0.)) pts |> ignore)
+                "zero dir" |> Expect.throws (fun () -> Rect2D.createFromPointsAndVc (Vc(0., 0.)) pts |> ignore)
             }
         ]
 

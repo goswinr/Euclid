@@ -455,14 +455,14 @@ module AutoOpenPnt =
             sqrt(x*x + y*y)
 
         /// Returns angle between three 3D Points in radians. Range 0.0 to Pi.
-        static member inline anglePiPnts (pntPrev:Pnt) (pntThis:Pnt) (pntNext:Pnt) : float =
-            anglePiOfVecs "Pnt.anglePiPnts"
+        static member inline anglePiPoints (pntPrev:Pnt) (pntThis:Pnt) (pntNext:Pnt) : float =
+            anglePiOfVecs "Pnt.anglePiPoints"
                 (pntPrev.X - pntThis.X) (pntPrev.Y - pntThis.Y) (pntPrev.Z - pntThis.Z)
                 (pntNext.X - pntThis.X) (pntNext.Y - pntThis.Y) (pntNext.Z - pntThis.Z)
 
         /// Returns angle between three 3D Points in degrees. Range 0.0 to 180
-        static member inline angle180Pnts (pntPrev:Pnt) (pntThis:Pnt) (pntNext:Pnt) : float =
-            Pnt.anglePiPnts pntPrev pntThis pntNext |> toDegrees
+        static member inline angle180Points (pntPrev:Pnt) (pntThis:Pnt) (pntNext:Pnt) : float =
+            Pnt.anglePiPoints pntPrev pntThis pntNext |> toDegrees
 
         /// Returns a (not unitized) bisector vector in the middle direction from pntThis.
         /// Code : (pntPrev-pntThis).Unitized  + (pntNext-pntThis).Unitized
@@ -484,10 +484,10 @@ module AutoOpenPnt =
 
         /// For three Points describing a plane return a normal.
         /// The points 'a', 'b' and 'c' in counter-clockwise order return a normal pointing towards the
-        /// viewer (e.g. +Z for points in the XY plane), matching NPlane.createFrom3Pnts and
+        /// viewer (e.g. +Z for points in the XY plane), matching NPlane.createFrom3Points and
         /// Points3D.normalOfPoints. The result is not unitized.
         /// If the returned vector has length zero then the points are in one line.
-        static member normalOf3Pnts (a:Pnt) (b:Pnt) (c:Pnt) : Vec =
+        static member normalOf3Points (a:Pnt) (b:Pnt) (c:Pnt) : Vec =
             // cross product of (b - a) and (c - a)
             let vx = b.X - a.X
             let vy = b.Y - a.Y
@@ -747,12 +747,12 @@ module AutoOpenPnt =
         /// <param name="testPnt">The point to be projected onto the line.</param>
         /// <returns>The parameter along the line direction (fromPnt to toPnt) at which the projection of testPnt falls.
         /// A value of 0.0 corresponds to fromPnt, 1.0 corresponds to toPnt.</returns>
-        static member inline projectedParameterBetweenPnts (fromPnt:Pnt) (toPnt:Pnt) (testPnt:Pnt) : float =
+        static member inline projectedParameterBetweenPoints (fromPnt:Pnt) (toPnt:Pnt) (testPnt:Pnt) : float =
             let vx = toPnt.X - fromPnt.X
             let vy = toPnt.Y - fromPnt.Y
             let vz = toPnt.Z - fromPnt.Z
             let lenSq = vx*vx + vy*vy + vz*vz
-            if isTooTinySq(lenSq) then failTooClose "Pnt.projectedParameterBetweenPnts" fromPnt toPnt
+            if isTooTinySq(lenSq) then failTooClose "Pnt.projectedParameterBetweenPoints" fromPnt toPnt
             (vx * (testPnt.X - fromPnt.X) + vy * (testPnt.Y - fromPnt.Y) + vz * (testPnt.Z - fromPnt.Z)) / lenSq
 
         /// Returns the closer point of the two points to the reference given point.

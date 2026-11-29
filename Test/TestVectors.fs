@@ -268,7 +268,7 @@ let tests =
                 let a = Pnt(0.0, 0.0, 0.0)
                 let b = Pnt(1.0, 0.0, 0.0)
                 let c = Pnt(0.0, 1.0, 0.0)
-                let n = Pnt.normalOf3Pnts a b c |> Vec.unitize
+                let n = Pnt.normalOf3Points a b c |> Vec.unitize
                 "normal is +Z" |> Expect.floatClose tol n.Z 1.0
             }
         ]
@@ -478,7 +478,7 @@ let tests =
             }
 
             test "normalOf3Pts" {
-                expectVec (Pnt.normalOf3Pnts a b c) 1.4100000000000001 4.32 14.239999999999998
+                expectVec (Pnt.normalOf3Points a b c) 1.4100000000000001 4.32 14.239999999999998
             }
 
             test "extendToZLevel" {
@@ -489,10 +489,10 @@ let tests =
             test "projectedParameter" {
                 "Pnt uv"  |> Expect.equal (Pnt.projectedParameterOnUnitVec a (UnitVec.create 0.3 0.4 0.5) c) 2.503158005400378
                 "Pnt vec" |> Expect.equal (Pnt.projectedParameterOnVec a (Vec(0.3, 0.4, 0.5)) c) 3.539999999999999
-                "Pnt pts" |> Expect.equal (Pnt.projectedParameterBetweenPnts a b c) -0.6030534351145038
+                "Pnt pts" |> Expect.equal (Pnt.projectedParameterBetweenPoints a b c) -0.6030534351145038
                 "Pt uv"   |> Expect.equal (Pt.projectedParameterOnUnitVc a2 (UnitVc.create 0.3 0.4) c2) 5.039999999999999
                 "Pt vec"  |> Expect.equal (Pt.projectedParameterOnVc a2 (Vc(0.3, 0.4)) c2) 10.079999999999998
-                "Pt pts"  |> Expect.equal (Pt.projectedParameterBetweenPts a2 b2 c2) -0.5255391600454029
+                "Pt pts"  |> Expect.equal (Pt.projectedParameterBetweenPoints a2 b2 c2) -0.5255391600454029
             }
         ]
         testList "Curried interpolation and dot products" [

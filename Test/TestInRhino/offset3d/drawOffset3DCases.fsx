@@ -17,7 +17,7 @@ open Rhino.Scripting.FSharp
 type rs = RhinoScriptSyntax
 
 let rad (deg:float) = deg * Math.PI / 180.0
-let pl (pts: Pnt list) = Polyline3D.createFromPnts pts
+let pl (pts: Pnt list) = Polyline3D.createFromPoints pts
 let ds (xs: float list) = ResizeArray xs
 let zeros n = ResizeArray (List.replicate n 0.0)
 

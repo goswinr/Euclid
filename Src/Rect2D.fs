@@ -712,24 +712,24 @@ type Rect2D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    static member createFrom3Pts (origin:Pt) (xPt:Pt) (yPt:Pt) : Rect2D =
+    static member createFrom3Points (origin:Pt) (xPt:Pt) (yPt:Pt) : Rect2D =
         let xX = xPt.X - origin.X
         let xY = xPt.Y - origin.Y
         let xLenSq = xX*xX + xY*xY
         if isTooSmallSq xLenSq  then
-            fail $"Rect2D.createFrom3Pts: X-Point {xPt.AsString} too close to origin: X=%s{Format.float xX}|Y=%s{Format.float xY}."
+            fail $"Rect2D.createFrom3Points: X-Point {xPt.AsString} too close to origin: X=%s{Format.float xX}|Y=%s{Format.float xY}."
         let yX = yPt.X - origin.X
         let yY = yPt.Y - origin.Y
         let yLenSq = yX*yX + yY*yY
         if isTooSmallSq yLenSq  then
-            fail $"Rect2D.createFrom3Pts: Y-Point {yPt.AsString} too close to origin: X=%s{Format.float yX}|Y=%s{Format.float yY}."
+            fail $"Rect2D.createFrom3Points: Y-Point {yPt.AsString} too close to origin: X=%s{Format.float yX}|Y=%s{Format.float yY}."
         let xLen = sqrt xLenSq
         let yuX = -xY / xLen
         let yuY =  xX / xLen
-        //if y0 * yv < 0. then EuclidException.Raise "Euclid.Rect2D.createFrom3Pts: Y-Point %s is on right side but should be on the left of X-Point %s." origin.AsString y.AsString
+        //if y0 * yv < 0. then EuclidException.Raise "Euclid.Rect2D.createFrom3Points: Y-Point %s is on right side but should be on the left of X-Point %s." origin.AsString y.AsString
         let dot = yuX*yX + yuY*yY
         if isTooSmall (abs dot) then
-            fail $"Rect2D.createFrom3Pts: Y-Point X=%s{Format.float yX}|Y=%s{Format.float yY} is too close to Xaxis."
+            fail $"Rect2D.createFrom3Points: Y-Point X=%s{Format.float yX}|Y=%s{Format.float yY} is too close to Xaxis."
         let yrX = yuX * dot // get the y point projected on the y axis
         let yrY = yuY * dot
         if dot > 0. then
@@ -760,7 +760,7 @@ type Rect2D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    static member tryCreateFrom3Pts (origin:Pt) (xPt:Pt) (yPt:Pt) : Rect2D voption =
+    static member tryCreateFrom3Points (origin:Pt) (xPt:Pt) (yPt:Pt) : Rect2D voption =
         let xX = xPt.X - origin.X
         let xY = xPt.Y - origin.Y
         let xLenSq = xX*xX + xY*xY
@@ -787,10 +787,10 @@ type Rect2D =
 
     /// Finds the oriented bounding rectangle of a set of points.
     /// The orientation of the X-axis is defined by the direction vector.
-    static member createFromPtsAndVc (dirX:Vc) (pts:IList<Pt>) :Rect2D =
+    static member createFromPointsAndVc (dirX:Vc) (pts:IList<Pt>) :Rect2D =
         let dirXLenSq = dirX.X*dirX.X + dirX.Y*dirX.Y
-        if isTooSmallSq dirXLenSq then failTooSmall "Rect2D.createFromPtsAndVc dirX" dirX
-        if pts.Count < 2 then fail $"Rect2D.createFromPtsAndVc: cannot create a 2D rectangle from {pts.Count} points"
+        if isTooSmallSq dirXLenSq then failTooSmall "Rect2D.createFromPointsAndVc dirX" dirX
+        if pts.Count < 2 then fail $"Rect2D.createFromPointsAndVc: cannot create a 2D rectangle from {pts.Count} points"
         let p0 = pts.[0]
         let yDirX = -dirX.Y
         let yDirY = dirX.X

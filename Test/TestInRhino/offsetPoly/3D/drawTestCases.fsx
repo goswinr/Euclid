@@ -1,6 +1,7 @@
 ﻿#r "C:/Program Files/Rhino 8/System/RhinoCommon.dll" 
 #r "nuget:Rhino.Scripting.FSharp" 
-#r "nuget:Euclid.Rhino"
+#r "D:/Git/_Euclid_/Euclid/bin/Release/net6.0/Euclid.dll"
+#r "D:/Git/_Euclid_/Euclid.Rhino/bin/Release/net8.0/Euclid.Rhino.dll" // the local build
 
 open Euclid
 open System

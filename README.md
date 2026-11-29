@@ -158,10 +158,11 @@ Functions that intersect two rays say `Rays`, like `Line2D.intersectRays` and `X
 
 
 Member names follow the same split:
-2D members that take or return points or vectors usually say `Pt` or `Vc` in their name,
+2D members that take or return a point or a vector usually say `Pt` or `Vc` in their name,
 and their 3D counterparts say `Pnt` or `Vec`.
 For example `BRect.MinPt` and `BBox.MinPnt`, `Tria2D.offsetPt` and `Tria3D.offsetPnt`,
 or `Line2D.isParallelToVc` and `Line3D.isParallelToVec`.
+The plural is `Points` in both dimensions, for example `Polyline2D.createFromPoints` and `Polyline3D.createFromPoints`.
 
 **3D-only Types:**
 
@@ -199,7 +200,7 @@ Static functions with several arguments are curried, so they work with `|>` and 
 Configuration comes first and the geometry last: `Rect3D.createFromPlane sizeX sizeY plane`, `Points3D.closestPoint pt points`.
 Natural orders stay: `Vec.create x y z`, `Pnt.lerp start finish factor`.
 These stay tupled because their argument order is easy to mix up:
-functions with more than three arguments of the same type (like `Quaternion.create` or `FreeBox.createFrom4Pts`),
+functions with more than three arguments of the same type (like `Quaternion.create` or `FreeBox.createFrom4Points`),
 `create...Unchecked` factories, `cross` and the matrix and quaternion `multiply`.
 If the last argument, the geometry, has another type, the function may still be curried, like `Box.offset distBottom distFront distRight distBack distLeft distTop box`.
 
@@ -559,7 +560,7 @@ let proj = npl.ClosestPoint (Pnt(3, 4, 8))       // Pnt(3, 4, 5)
 let ang = npl.Angle90ToVec (Vec(1, 0, 0))         // 0.0 (vector lies in plane)
 
 // Parametrized plane (full coordinate frame with X, Y, Z axes)
-let ppl = PPlane.createFrom3Pnts
+let ppl = PPlane.createFrom3Points
             (Pnt(0, 0, 0))    // origin
             (Pnt(10, 0, 0))   // point on X-axis
             (Pnt(0, 10, 0))   // point on Y-axis side
@@ -624,7 +625,7 @@ let combined = bbox.Union box2
 open Euclid
 
 // Create a 2D polyline
-let pl2d = Polyline2D.createFromPts [Pt(0, 0); Pt(10, 0); Pt(10, 5); Pt(0, 5)]
+let pl2d = Polyline2D.createFromPoints [Pt(0, 0); Pt(10, 0); Pt(10, 5); Pt(0, 5)]
 
 // Polyline properties
 let len = pl2d.Length                      // total length
@@ -642,7 +643,7 @@ copy.Move(Vc(0, 3))                        // instance members change the polyli
 let movedPl = Polyline2D.move (Vc(0, 3)) pl2d // static functions return a new polyline
 
 // 3D polyline
-let pl3d = Polyline3D.createFromPnts [Pnt(0,0,0); Pnt(10,0,0); Pnt(10,5,3)]
+let pl3d = Polyline3D.createFromPoints [Pnt(0,0,0); Pnt(10,0,0); Pnt(10,5,3)]
 let totalLen = pl3d.Length
 ```
 
@@ -691,8 +692,8 @@ let result =
     |> Pnt.transform combined
 
 // Matrix from plane to plane
-let fromPlane = PPlane.createFrom3Pnts (Pnt(0,0,0)) (Pnt(1,0,0)) (Pnt(0,1,0))
-let toPlane   = PPlane.createFrom3Pnts (Pnt(5,5,0)) (Pnt(6,5,0)) (Pnt(5,6,0))
+let fromPlane = PPlane.createFrom3Points (Pnt(0,0,0)) (Pnt(1,0,0)) (Pnt(0,1,0))
+let toPlane   = PPlane.createFrom3Points (Pnt(5,5,0)) (Pnt(6,5,0)) (Pnt(5,6,0))
 let planeXform = Matrix.createPlaneToPlane fromPlane toPlane
 
 // Mirror about a plane

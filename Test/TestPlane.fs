@@ -45,7 +45,7 @@ let tests =
                 let a = Pnt(0., 0., 0.)
                 let b = Pnt(1., 0., 0.)
                 let c = Pnt(0., 1., 0.)
-                let plane = NPlane.createFrom3Pnts a b c
+                let plane = NPlane.createFrom3Points a b c
                 Expect.isTrue (eqPnt plane.Origin a) "Origin should be at first point"
                 // Normal should be perpendicular to both (b-a) and (c-a)
                 let normal = plane.Normal
@@ -57,7 +57,7 @@ let tests =
                 let a = Pnt(0., 0., 0.)
                 let b = Pnt(1., 0., 0.)
                 let c = Pnt(2., 0., 0.)
-                Expect.throws (fun () -> NPlane.createFrom3Pnts a b c |> ignore) "Should throw for collinear points"
+                Expect.throws (fun () -> NPlane.createFrom3Points a b c |> ignore) "Should throw for collinear points"
             }
 
             test "WorldXY is at world origin with Z normal" {

@@ -29,14 +29,14 @@ let inline expectNotEqPts (a:Pt) (b:Pt) : string -> unit=
     #endif
 
 
-let plClosed = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
-let plOpen = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.)]
+let plClosed = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
+let plOpen = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.)]
 
 // Additional test polylines
-let plTriangle = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(2.5,4.33); Pt(0.,0.)]
-let plLine = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.)]
-let plLShape = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(5.,3.); Pt(2.,3.); Pt(2.,5.); Pt(0.,5.)]
-let plSinglePoint = Polyline2D.createFromPts [Pt(1.,1.)]
+let plTriangle = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(2.5,4.33); Pt(0.,0.)]
+let plLine = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.)]
+let plLShape = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(5.,3.); Pt(2.,3.); Pt(2.,5.); Pt(0.,5.)]
+let plSinglePoint = Polyline2D.createFromPoints [Pt(1.,1.)]
 let plEmpty = Polyline2D.createEmpty(10)
 
 
@@ -232,7 +232,7 @@ let tests =
 
 
             test "WindingNumber - various cases" {
-                let square = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
+                let square = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
 
                 // Inside point
                 let inside = Pt(5., 5.)
@@ -309,7 +309,7 @@ let tests =
         testList "Static Methods" [
 
             test "create methods" {
-                let fromSeq = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,1.)]
+                let fromSeq = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,1.)]
                 let empty = Polyline2D.createEmpty(10)
 
                 Expect.equal fromSeq.PointCount 2 "created from sequence has correct count"
@@ -323,7 +323,7 @@ let tests =
             }
 
             test "tryFind point helpers" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,1.); Pt(10.,1.); Pt(5.,3.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,1.); Pt(10.,1.); Pt(5.,3.)]
 
                 match Polyline2D.tryFind (fun x _ -> x = 5.0) pl with
                 | ValueSome pt -> "first matching point" |> expectEqPts pt (Pt(5.,1.))
@@ -466,7 +466,7 @@ let tests =
 
             test "collinear segments offset" {
                 // Create a polyline with collinear segments (zigzag on same line)
-                let plCollinear = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(10.,0.); Pt(15.,0.); Pt(20.,0.)]
+                let plCollinear = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(10.,0.); Pt(15.,0.); Pt(20.,0.)]
                 let o = Polyline2D.offset 2. plCollinear
                 "collinear offset point count" |> Expect.equal o.PointCount plCollinear.PointCount
                 "collinear offset pt 0" |> (expectEqPts o.AsPoints.[0] (Pt(0.,2.)))
@@ -479,7 +479,7 @@ let tests =
 
             // test "collinear segments with different offset distances" {
             //     // Test collinear segments with different offset distances per segment
-            //     let plCollinear = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(20.,0.); Pt(30.,0.)]
+            //     let plCollinear = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(20.,0.); Pt(30.,0.)]
             //     let distances = [| 1.; 2.; 3. |] // Different distance for each segment
             //     let o = Polyline2D.offset (plCollinear, distances)
             //     "collinear different offsets point count" |> Expect.equal o.PointCount plCollinear.PointCount
@@ -494,7 +494,7 @@ let tests =
 
             test "L-shape with collinear extension" {
                 // Create an L-shape with collinear segments extending the arms
-                let plLExtended = Polyline2D.createFromPts [
+                let plLExtended = Polyline2D.createFromPoints [
                     Pt(0.,0.); Pt(5.,0.); Pt(10.,0.);  // Horizontal collinear segments
                     Pt(10.,5.); Pt(10.,10.)            // Vertical segments
                 ]
@@ -506,7 +506,7 @@ let tests =
 
             test "rect with collinear segments offset" {
 
-                let plOpen = Polyline2D.createFromPts [
+                let plOpen = Polyline2D.createFromPoints [
                     Pt(0.,0.)
                     Pt(5.,0.)
                     Pt(10.,0.)
@@ -532,10 +532,10 @@ let tests =
 
 
 // Test polylines with duplicate points
-let plWithDuplicates = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,0.); Pt(10.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,10.); Pt(0.,0.)]
-let plConsecutiveDuplicates = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,5.); Pt(5.,5.); Pt(5.,5.); Pt(10.,10.)]
-let plAllDuplicates = Polyline2D.createFromPts [Pt(1.,1.); Pt(1.,1.); Pt(1.,1.); Pt(1.,1.)]
-let plStartEndDuplicate = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.); Pt(0.,5.); Pt(0.,0.); Pt(0.,0.)]
+let plWithDuplicates = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,0.); Pt(10.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,10.); Pt(0.,0.)]
+let plConsecutiveDuplicates = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,5.); Pt(5.,5.); Pt(5.,5.); Pt(10.,10.)]
+let plAllDuplicates = Polyline2D.createFromPoints [Pt(1.,1.); Pt(1.,1.); Pt(1.,1.); Pt(1.,1.)]
+let plStartEndDuplicate = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.); Pt(0.,5.); Pt(0.,0.); Pt(0.,0.)]
 
 let testsDup =
     testList "Polyline2D Extended Tests" [
@@ -637,13 +637,13 @@ let testsDup =
 
         test "duplicate points - edge cases" {
             // Test polyline with only two identical points
-            let plTwoDuplicates = Polyline2D.createFromPts [Pt(1.,1.); Pt(1.,1.)]
+            let plTwoDuplicates = Polyline2D.createFromPoints [Pt(1.,1.); Pt(1.,1.)]
             Expect.equal plTwoDuplicates.PointCount 2 "two duplicate points"
             Expect.equal plTwoDuplicates.SegmentCount 1 "one zero-length segment"
             "length is zero" |> Expect.isTrue (abs(plTwoDuplicates.Length) < 1e-9)
 
             // Test behavior with single point repeated many times
-            let plManyDuplicates = Polyline2D.createFromPts (List.replicate 10 (Pt(3.,3.)))
+            let plManyDuplicates = Polyline2D.createFromPoints (List.replicate 10 (Pt(3.,3.)))
             Expect.equal plManyDuplicates.PointCount 10 "many duplicate points preserved"
             "all points are same" |> expectEqPts plManyDuplicates.AsPoints.[0] plManyDuplicates.AsPoints.[9]
         }
@@ -662,7 +662,7 @@ let testsDup =
 
         test "nearly duplicate points" {
             // Points that are very close but not exactly the same
-            let plNearlyDup = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,1e-12); Pt(10.,0.); Pt(10.,1e-12); Pt(0.,0.)  ]
+            let plNearlyDup = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,1e-12); Pt(10.,0.); Pt(10.,1e-12); Pt(0.,0.)  ]
             Expect.equal plNearlyDup.PointCount 5 "nearly duplicate points preserved"
             "should be closed" |> Expect.isTrue plNearlyDup.IsClosed
         }
@@ -691,7 +691,7 @@ let testsDup =
 
         testList "Polyline2D remove Uturns" [
             test "removeUturns simple U" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.); Pt(5.,1.); Pt(9.,1.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.); Pt(5.,1.); Pt(9.,1.)]
                 let simplified = Polyline2D.removeUTurns Cosine.``179.99`` pl
                 Expect.equal simplified.PointCount 4 "should remove the U-turn point"
                 Expect.equal pl.PointCount 5 "input should be unchanged"
@@ -699,11 +699,11 @@ let testsDup =
             }
 
             test "removeUTurnsDeeply " {
-                let input = Polyline2D.createFromPts [| Pt(367.51025839920425, 2485.8582078421523); Pt(390.6908203303326, 2934.4702593328134); Pt(378.78095441167375, 2674.6796509622122); Pt(383.9582306518063, 2759.6732692377213); Pt(833.2165539365033, 2783.9037269221644); Pt(1022.2972159629621, 2946.319167380789); Pt(1284.101209538059, 2825.113614799726);
+                let input = Polyline2D.createFromPoints [| Pt(367.51025839920425, 2485.8582078421523); Pt(390.6908203303326, 2934.4702593328134); Pt(378.78095441167375, 2674.6796509622122); Pt(383.9582306518063, 2759.6732692377213); Pt(833.2165539365033, 2783.9037269221644); Pt(1022.2972159629621, 2946.319167380789); Pt(1284.101209538059, 2825.113614799726);
                                 Pt(955.7761998003084, 2982.681424979096); Pt(983.9156549202881, 3238.860723379728); Pt(790.6306752886735, 3302.522046036172); Pt(1029.1688842784836, 3230.42368061803); Pt(1138.8504401805505, 3195.1415017963864); Pt(1247.7649921951906, 3159.0923190873154); Pt(894.1762000913242, 3274.909906088799); Pt(941.7304411118008, 3259.569828340258);
                                 Pt(1060.4455983546752, 3534.242442693297); Pt(1076.8083479531188, 3602.4205660201455); Pt(1360.4293409928073, 3464.700756899912); Pt(1117.4915124820616, 3584.8646992634817)
                                  |]
-                let expected = Polyline2D.createFromPts [| Pt(367.51025839920425, 2485.8582078421523); Pt(383.9582306518063, 2759.6732692377213); Pt(833.2165539365033, 2783.9037269221644); Pt(1022.2972159629621, 2946.319167380789); Pt(955.7761998003084, 2982.681424979096); Pt(983.9156549202881, 3238.860723379728); Pt(941.7304411118008, 3259.569828340258);
+                let expected = Polyline2D.createFromPoints [| Pt(367.51025839920425, 2485.8582078421523); Pt(383.9582306518063, 2759.6732692377213); Pt(833.2165539365033, 2783.9037269221644); Pt(1022.2972159629621, 2946.319167380789); Pt(955.7761998003084, 2982.681424979096); Pt(983.9156549202881, 3238.860723379728); Pt(941.7304411118008, 3259.569828340258);
                                 Pt(1060.4455983546752, 3534.242442693297); Pt(1076.8083479531188, 3602.4205660201455); Pt(1117.4915124820616, 3584.8646992634817)
                                 |]
                 let simplified = Polyline2D.removeUTurnsDeeply Cosine.``170.0`` input
@@ -717,14 +717,14 @@ let testsDup =
 
             test "removeUTurns U-turn at seam keeps closed polyline closed" {
                 // closed polyline whose shared start/end vertex is itself a sharp U-turn
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(5.,0.001); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(5.,0.001); Pt(0.,0.)]
                 Expect.isTrue pl.IsClosed "input should be closed"
                 let simplified = Polyline2D.removeUTurns Cosine.``179.9`` pl
                 Expect.isTrue simplified.IsClosed "closed polyline must stay closed after removing seam U-turn"
             }
 
             test "removeUTurnsDeeply U-turn at seam keeps closed polyline closed" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(5.,0.001); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(5.,0.001); Pt(0.,0.)]
                 Expect.isTrue pl.IsClosed "input should be closed"
                 let simplified = pl.Duplicate()
                 simplified.RemoveUTurnsDeeply Cosine.``179.9``
@@ -737,7 +737,7 @@ let testsDup =
         testList "RemoveDuplicate" [
 
             test "removeDuplicatePointsFaithfully3" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.993,0.); Pt(1.0,0.002); Pt(1.,1.) ]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.993,0.); Pt(1.0,0.002); Pt(1.,1.) ]
                 let cleaned = Polyline2D.removeDuplicatePointsFaithfully 0.01 pl
                 Expect.equal pl.PointCount 4 "input should be unchanged"
                 // printfn $"cleaned points: {cleaned.AsFSharpCode}"
@@ -748,7 +748,7 @@ let testsDup =
             }
 
             test "removeDuplicatePointsFaithfully4" {
-                let pl = Polyline2D.createFromPts [Pt(0.,1.); Pt(0.,0.); Pt(0.994,0.); Pt(1.0,0.002); Pt(1.,1.) ]
+                let pl = Polyline2D.createFromPoints [Pt(0.,1.); Pt(0.,0.); Pt(0.994,0.); Pt(1.0,0.002); Pt(1.,1.) ]
                 let cleaned = pl.Duplicate()
                 cleaned.RemoveDuplicatePointsFaithfully 0.01
                 Expect.equal cleaned.PointCount 4 "one point removed as duplicate within tolerance"
@@ -759,20 +759,20 @@ let testsDup =
 
 
             test "removeDuplicatePoints" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.999,0.); Pt(1.0,0.001); Pt(1.,1.) ]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.999,0.); Pt(1.0,0.001); Pt(1.,1.) ]
                 let cleaned = Polyline2D.removeDuplicatePoints 0.005 pl
                 Expect.equal cleaned.PointCount 3 "first point of duplicates kept"
                 Expect.equal pl.PointCount 4 "input should be unchanged"
             }
 
             test "removeDuplicatePoints open" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,0.); Pt(1.,0.); Pt(1.,0.); Pt(2.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,0.); Pt(1.,0.); Pt(1.,0.); Pt(2.,0.)]
                 let cleaned = Polyline2D.removeDuplicatePoints 1e-9 pl
                 Expect.equal cleaned.PointCount 3 "duplicates removed keeping endpoints"
                 Expect.isFalse cleaned.IsClosed "open polyline remains open"
             }
             test "removeDuplicatePoints closed" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(1.,1.); Pt(0.,1.); Pt(0.,1.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(1.,1.); Pt(0.,1.); Pt(0.,1.); Pt(0.,0.)]
                 let cleaned = pl.Duplicate()
                 cleaned.RemoveDuplicatePoints 1e-9
                 // last duplicate before closing removed but closure preserved
@@ -780,7 +780,7 @@ let testsDup =
                 Expect.isTrue cleaned.IsClosed "should stay closed"
             }
             test "removeDuplicatePointsAndReport returns an empty list and an unchanged copy" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.)]
                 let cleaned, duplicates = Polyline2D.removeDuplicatePointsAndReport 0.01 pl
                 Expect.equal duplicates.Count 0 "no duplicate points"
                 Expect.isTrue (Polyline2D.equalsExact cleaned pl) "copy has the same points"
@@ -788,7 +788,7 @@ let testsDup =
             }
             test "removeDuplicatePointsAndReport lists identical consecutive duplicates once" {
                 let duplicate = Pt(0.005,0.)
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); duplicate; duplicate; Pt(1.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); duplicate; duplicate; Pt(1.,0.)]
                 let duplicates = pl.RemoveDuplicatePointsAndReport 0.01
                 Expect.equal pl.PointCount 2 "duplicate points removed in place"
                 Expect.equal duplicates.Count 1 "each duplicate run listed once"
@@ -796,7 +796,7 @@ let testsDup =
             }
             test "removeDuplicatePointsAndReport reports matching duplicates from separate runs" {
                 let duplicate = Pt(0.005,0.)
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); duplicate; Pt(1.,0.); Pt(0.,0.); duplicate; Pt(2.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); duplicate; Pt(1.,0.); Pt(0.,0.); duplicate; Pt(2.,0.)]
                 let cleaned, duplicates = Polyline2D.removeDuplicatePointsAndReport 0.01 pl
                 Expect.equal cleaned.PointCount 4 "only consecutive duplicate points removed"
                 Expect.equal pl.PointCount 6 "input should be unchanged"
@@ -805,14 +805,14 @@ let testsDup =
                 expectEqPts duplicates.[1] duplicate "later occurrence returned"
             }
             test "removeDuplicateAndCollinearPoints square" {
-                let pl = Polyline2D.createFromPts [ Pt(2.,0.); Pt(4.,0.); Pt(4.,2.); Pt(4.,4.); Pt(2.,4.); Pt(0.,4.); Pt(0.,2.); Pt(0.,0.); Pt(2.,0.)]
+                let pl = Polyline2D.createFromPoints [ Pt(2.,0.); Pt(4.,0.); Pt(4.,2.); Pt(4.,4.); Pt(2.,4.); Pt(0.,4.); Pt(0.,2.); Pt(0.,0.); Pt(2.,0.)]
                 let simplified = Polyline2D.removeDuplicateAndCollinearPoints Cosine.``0.1`` 1e-9 pl
                 Expect.equal simplified.PointCount 5 $"no collinear simplification with loose angle tolerance {simplified.AsFSharpCode}"
                 Expect.isTrue simplified.IsClosed "remains closed"
                 Expect.equal pl.PointCount 9 "input should be unchanged"
             }
             test "removeDuplicateAndCollinearPoints open line with repeats" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(3.,0.); Pt(3.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(3.,0.); Pt(3.,0.)]
                 let simplified = pl.Duplicate()
                 simplified.RemoveDuplicateAndCollinearPoints Cosine.``0.1`` 1e-9
                 Expect.equal simplified.PointCount 2 "duplicate end removed; interior collinear points removed"
@@ -821,7 +821,7 @@ let testsDup =
             }
             test "collinear start/end segments closed polygon" {
                 // square with duplicated first edge points and last edge points before closure
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(2.,2.); Pt(2.,4.); Pt(1.,4.); Pt(0.,4.); Pt(0.,2.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(2.,2.); Pt(2.,4.); Pt(1.,4.); Pt(0.,4.); Pt(0.,2.); Pt(0.,0.)]
                 let simplified = Polyline2D.removeDuplicateAndCollinearPoints Cosine.``0.1`` 1e-9 pl
                 // currently interior collinear points retained
                 Expect.isTrue simplified.IsClosed "closed retained"
@@ -829,13 +829,13 @@ let testsDup =
             }
             test "almost collinear tiny angle retained" {
                 // create slight bend ~0.01 degrees so cosine almost 1
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(20.,0.2); Pt(30.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(20.,0.2); Pt(30.,0.)]
                 let simplified = Polyline2D.removeDuplicateAndCollinearPoints Cosine.``0.01`` 1e-9 pl
                 Expect.equal simplified.PointCount 4 "almost straight kept"
             }
             test "open U-turn 180 collapse prevented (since method only removes collinear not u-turn)" {
                 // a U-turn creates 180 change; algorithm compares cosine; using points making a sharp reversal
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(5.,0.); Pt(0.,0.); Pt(-5.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(5.,0.); Pt(0.,0.); Pt(-5.,0.)]
                 let simplified = Polyline2D.removeDuplicateAndCollinearPoints Cosine.``0.1`` 1e-9 pl
                 // current implementation removes duplicates and also collapses collinear first half leaving endpoints
                 Expect.equal simplified.PointCount 3 "collapsed to endpoints after duplicate removal"
@@ -890,7 +890,7 @@ let testsDup =
                         //let v = (rand.NextDouble() - 0.5) * 1e-3 // add some small numerical jiggle
                         //Pt(p.X+v, p.Y+v)
                         //)
-                    |> Polyline2D.createFromPts
+                    |> Polyline2D.createFromPoints
 
                 let expectedInside =
                     [|
@@ -984,7 +984,7 @@ let testsDup =
 
 /// A closed quadrilateral that is rotated and away from the origin, for the MovePoint tests.
 let movePtQuad () =
-    Polyline2D.createFromPts [Pt(12.5, 7.25); Pt(17.75, 9.5); Pt(15.25, 14.75); Pt(10.5, 12.25); Pt(12.5, 7.25)]
+    Polyline2D.createFromPoints [Pt(12.5, 7.25); Pt(17.75, 9.5); Pt(15.25, 14.75); Pt(10.5, 12.25); Pt(12.5, 7.25)]
 
 /// The vector the MovePoint tests move by.
 let movePtVc = Vc(0.3, -1.7)
@@ -998,19 +998,19 @@ let testsComprehensive =
 
         testList "SetPoint" [
             test "set vertex on open polyline" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(3.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(3.,0.)]
                 pl.SetPoint (1, Pt(1.,5.))
                 "vertex 1 changed" |> expectEqPts pl.AsPoints.[1] (Pt(1.,5.))
                 "vertex 0 unchanged" |> expectEqPts pl.AsPoints.[0] (Pt(0.,0.))
             }
             test "set first vertex on closed polyline updates last" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
                 pl.SetXYPreservingClosure (0, 1., 1.)
                 "first vertex updated" |> expectEqPts pl.AsPoints.[0] (Pt(1.,1.))
                 "last vertex updated too" |> expectEqPts pl.AsPoints.[4] (Pt(1.,1.))
             }
             test "set last vertex on closed polyline updates first" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
                 pl.SetXYPreservingClosure (4, 2., 2.)
                 "last vertex updated" |> expectEqPts pl.AsPoints.[4] (Pt(2.,2.))
                 "first vertex updated too" |> expectEqPts pl.AsPoints.[0] (Pt(2.,2.))
@@ -1028,7 +1028,7 @@ let testsComprehensive =
                     expectSamePt (pl.GetPoint i) orig.[i] $"point {i} unchanged"
             }
             test "SetPointPreservingClosure on an open polyline or an inner point sets only that point" {
-                let pl = Polyline2D.createFromPts [Pt(12.5, 7.25); Pt(17.75, 9.5); Pt(15.25, 14.75); Pt(10.5, 12.25)]
+                let pl = Polyline2D.createFromPoints [Pt(12.5, 7.25); Pt(17.75, 9.5); Pt(15.25, 14.75); Pt(10.5, 12.25)]
                 pl.SetPointPreservingClosure (0, Pt(11.75, 6.5))
                 expectSamePt pl.LastPoint (Pt(10.5, 12.25)) "last point of open polyline unchanged"
                 let closed = movePtQuad ()
@@ -1038,13 +1038,13 @@ let testsComprehensive =
                 expectSamePt (closed.GetPoint 2) (Pt(16.5, 15.25)) "inner point set"
             }
             test "SetPointPreservingClosure on a single point polyline" {
-                let pl = Polyline2D.createFromPts [Pt(-3.5, 8.25)]
+                let pl = Polyline2D.createFromPoints [Pt(-3.5, 8.25)]
                 pl.SetPointPreservingClosure (0, Pt(4.75, -1.5))
                 expectSamePt pl.FirstPoint (Pt(4.75, -1.5)) "point set"
                 "still one point" |> Expect.equal pl.PointCount 1
             }
             // test "point property setters on closed polyline keep endpoints paired" {
-            //     let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
+            //     let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,10.); Pt(0.,0.)]
             //     pl.Start <- Pt(3.,3.)
             //     "start setter updates first" |> expectEqPts pl.Points.[0] (Pt(3.,3.))
             //     "start setter updates last" |> expectEqPts pl.Points.[4] (Pt(3.,3.))
@@ -1053,12 +1053,12 @@ let testsComprehensive =
             //     "last point setter updates last" |> expectEqPts pl.Points.[4] (Pt(4.,4.))
             // }
             test "set vertex out of range throws" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.)]
                 Expect.throws (fun () -> pl.SetPoint (-1, Pt(0.,0.))) "negative index"
                 Expect.throws (fun () -> pl.SetPoint (2, Pt(0.,0.))) "too large index"
             }
             test "point getters and setters throw on a pointIndex out of range" {
-                let pl = Polyline2D.createFromPts [Pt(3.,4.); Pt(6.,4.); Pt(6.,8.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,4.); Pt(6.,4.); Pt(6.,8.)]
                 for i in [ -1; pl.PointCount ] do
                     Expect.throws (fun () -> pl.GetX i |> ignore) $"GetX {i}"
                     Expect.throws (fun () -> pl.GetY i |> ignore) $"GetY {i}"
@@ -1138,7 +1138,7 @@ let testsComprehensive =
                 "polyline still closed" |> Expect.isTrue pl.IsClosed
             }
             test "MovePointPreservingClosure on an open polyline moves only the point" {
-                let pl = Polyline2D.createFromPts [Pt(12.5, 7.25); Pt(17.75, 9.5); Pt(15.25, 14.75); Pt(10.5, 12.25)]
+                let pl = Polyline2D.createFromPoints [Pt(12.5, 7.25); Pt(17.75, 9.5); Pt(15.25, 14.75); Pt(10.5, 12.25)]
                 pl.MovePointPreservingClosure (0, movePtVc)
                 "first point moved" |> expectEqPts pl.FirstPoint (Pt(12.5, 7.25) + movePtVc)
                 expectSamePt pl.LastPoint (Pt(10.5, 12.25)) "last point unchanged"
@@ -1153,7 +1153,7 @@ let testsComprehensive =
                 "same coordinates" |> Expect.isTrue (Seq.forall2 (=) pl.XYs orig.XYs)
             }
             test "moving the point of a single point polyline" {
-                let pl = Polyline2D.createFromPts [Pt(-3.5, 8.25)]
+                let pl = Polyline2D.createFromPoints [Pt(-3.5, 8.25)]
                 pl.MovePoint (0, movePtVc)
                 pl.MovePointPreservingClosure (0, movePtVc)
                 "point moved twice" |> expectEqPts pl.FirstPoint (Pt(-3.5, 8.25) + movePtVc + movePtVc)
@@ -1174,20 +1174,20 @@ let testsComprehensive =
 
         testList "SecondPoint and SecondLastPoint" [
             test "get second point" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
                 "second point" |> expectEqPts pl.SecondPoint (Pt(1.,2.))
             }
             test "set second point" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
                 pl.SecondPoint <- Pt(9.,9.)
                 "second point set" |> expectEqPts pl.AsPoints.[1] (Pt(9.,9.))
             }
             test "get second last point" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
                 "second last point" |> expectEqPts pl.SecondLastPoint (Pt(1.,2.))
             }
             test "set second last point" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,2.); Pt(3.,4.)]
                 pl.SecondLastPoint <- Pt(7.,7.)
                 "second last point set" |> expectEqPts pl.AsPoints.[1] (Pt(7.,7.))
             }
@@ -1207,12 +1207,12 @@ let testsComprehensive =
                 Expect.isFalse (plOpen.IsAlmostClosed 1e-6) "open should not be almost closed"
             }
             test "nearly closed within tolerance" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.0001)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.0001)]
                 Expect.isTrue (pl.IsAlmostClosed 0.001) "nearly closed within tolerance"
                 Expect.isFalse (pl.IsAlmostClosed 0.00001) "nearly closed outside tolerance"
             }
             test "too few points" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,0.)]
                 Expect.isFalse (pl.IsAlmostClosed 1.0) "two points should not be almost closed"
             }
         ]
@@ -1294,7 +1294,7 @@ let testsComprehensive =
         testList "AsFSharpCode" [
             test "produces valid code string" {
                 let code = plLine.AsFSharpCode
-                Expect.stringContains code "Polyline2D.createFromPts" "should contain create"
+                Expect.stringContains code "Polyline2D.createFromPoints" "should contain create"
             }
         ]
 
@@ -1313,7 +1313,7 @@ let testsComprehensive =
                 Expect.isFalse (obj.ReferenceEquals(closed, plClosed)) "returns a new Polyline2D even if already closed"
             }
             test "close nearly closed polyline snaps last" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.00000001)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.00000001)]
                 let closed = Polyline2D.close 1e-6 pl
                 Expect.isTrue closed.IsClosed "should be closed"
                 "last snapped to first" |> expectEqPts closed.AsPoints.[0] closed.AsPoints.[closed.PointCount - 1]
@@ -1332,7 +1332,7 @@ let testsComprehensive =
                 Expect.isTrue pl.IsClosed "should be closed after close"
             }
             test "close on nearly closed snaps" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.00000001)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.00000001)]
                 pl.Close(1e-6)
                 "last snapped to first" |> expectEqPts pl.AsPoints.[0] pl.AsPoints.[pl.PointCount - 1]
                 // Should not add extra point, just snap
@@ -1348,14 +1348,14 @@ let testsComprehensive =
                 Expect.isFalse (Polyline2D.equalsWithin  1e-9 plOpen plClosed) "open vs closed not equal"
             }
             test "almost equal within tolerance" {
-                let pl1 = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.)]
-                let pl2 = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.0001,0.)]
+                let pl1 = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.)]
+                let pl2 = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.0001,0.)]
                 Expect.isTrue (Polyline2D.equalsWithin  0.001 pl1 pl2) "within tolerance"
                 Expect.isFalse (Polyline2D.equalsWithin  0.00001 pl1 pl2) "outside tolerance"
             }
             test "different counts not equal" {
-                let pl1 = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.)]
-                let pl2 = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.)]
+                let pl1 = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.)]
+                let pl2 = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.)]
                 Expect.isFalse (Polyline2D.equalsWithin  1e-9 pl1 pl2) "different counts"
             }
         ]
@@ -1464,7 +1464,7 @@ let testsComprehensive =
 
 
             test "coordinate accessors and setters use float storage" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,1.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,1.)]
                 Expect.equal (pl.GetX 1) 1.0 "x accessor"
                 Expect.equal (pl.GetY 1) 1.0 "y accessor"
                 pl.SetXY (1, 2.0, 3.0)
@@ -1474,7 +1474,7 @@ let testsComprehensive =
                 "added point" |> expectEqPts pl.AsPoints.[2] (Pt(4.,5.))
             }
             test "coordinatesUnsafeInternal returns live buffer" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,1.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,1.)]
                 let cs = Polyline2D.xys pl
                 cs.Add 2.0
                 cs.Add 2.0
@@ -1492,22 +1492,22 @@ let testsComprehensive =
 
         testList "EvaluateAt edge cases" [
             test "evaluate at near-integer snaps to vertex" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
                 let pt = pl.EvaluateAt(0.9999999)  // close to 1.0
                 "near integer snaps" |> expectEqPts pt (Pt(10.,0.))
             }
             test "evaluate at exactly last parameter" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
                 let pt = pl.EvaluateAt(2.0)
                 "at last" |> expectEqPts pt (Pt(10.,10.))
             }
             test "evaluate at near zero negative" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.)]
                 let pt = pl.EvaluateAt(-0.0000001)  // within tolerance
                 "near zero negative" |> expectEqPts pt (Pt(0.,0.))
             }
             test "evaluate at beyond end throws" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.)]
                 Expect.throws (fun () -> pl.EvaluateAt(1.01) |> ignore) "beyond end throws"
             }
         ]
@@ -1551,16 +1551,16 @@ let testsComprehensive =
 
         testList "Area and orientation edge cases" [
             test "isCounterClockwise fails on zero area" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(0.,0.)]
                 Expect.throws (fun () -> pl.IsCounterClockwise |> ignore) "zero area ccw throws"
             }
             test "isClockwise fails on zero area" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.); Pt(2.,0.); Pt(0.,0.)]
                 Expect.throws (fun () -> pl.IsClockwise |> ignore) "zero area cw throws"
             }
             test "clockwise polyline" {
                 // Reverse of CCW square
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,10.); Pt(10.,10.); Pt(10.,0.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,10.); Pt(10.,10.); Pt(10.,0.); Pt(0.,0.)]
                 Expect.isTrue pl.IsClockwise "CW square"
                 Expect.isFalse pl.IsCounterClockwise "CW square not CCW"
                 "negative signed area" |> Expect.isTrue (pl.SignedArea < 0.0)
@@ -1600,14 +1600,14 @@ let testsComprehensive =
         ]
 
         testList "tryFindSelfIntersection" [
-            test "createFromPts copies points and supports empty input" {
+            test "createFromPoints copies points and supports empty input" {
                 let pts = ResizeArray [Pt(13.,27.);Pt(18.,31.)]
-                let pl = Polyline2D.createFromPts(pts)
+                let pl = Polyline2D.createFromPoints(pts)
                 pts.[0] <- Pt(0.,0.)
                 "copied coordinates" |> expectEqPts (pl.GetPoint 0) (Pt(13.,27.))
-                Expect.equal (Polyline2D.createFromPts(Seq.empty<Pt>)).PointCount 0 "empty sequence"
-                Expect.equal (Polyline2D.createFromPts([Pt(13.,27.)])).PointCount 1 "single point"
-                Expect.throws (fun () -> Polyline2D.createFromPts(Unchecked.defaultof<seq<Pt>>) |> ignore) "null sequence"
+                Expect.equal (Polyline2D.createFromPoints(Seq.empty<Pt>)).PointCount 0 "empty sequence"
+                Expect.equal (Polyline2D.createFromPoints([Pt(13.,27.)])).PointCount 1 "single point"
+                Expect.throws (fun () -> Polyline2D.createFromPoints(Unchecked.defaultof<seq<Pt>>) |> ignore) "null sequence"
                 Expect.isValueNone (Polyline2D.tryFindSelfIntersection pl) "single segment has no self intersection"
             }
             test "no intersection in simple polyline" {
@@ -1620,7 +1620,7 @@ let testsComprehensive =
                 Expect.isValueNone result "L-shape open polyline has no self intersection"
             }
             test "self intersection in figure-8" {
-                let fig8 = Polyline2D.createFromPts [
+                let fig8 = Polyline2D.createFromPoints [
                     Pt(0.,0.); Pt(10.,10.); Pt(10.,0.); Pt(0.,10.); Pt(0.,0.)
                 ]
                 let result = Polyline2D.tryFindSelfIntersection fig8
@@ -1633,14 +1633,14 @@ let testsComprehensive =
             }
             test "touching segments" {
                 // Two segments that share an endpoint but overlap via a separate crossing
-                let pl = Polyline2D.createFromPts [
+                let pl = Polyline2D.createFromPoints [
                     Pt(0.,0.); Pt(5.,5.); Pt(10.,0.); Pt(5.,5.); Pt(0.,10.)
                 ]
                 let result = Polyline2D.tryFindSelfIntersection pl
                 Expect.isValueSome result "touching segments should find intersection"
             }
             test "first and last segment intersect in open polyline" {
-                let pl = Polyline2D.createFromPts [
+                let pl = Polyline2D.createFromPoints [
                     Pt(0.,0.); Pt(10.,0.); Pt(10.,3.); Pt(10.,5.); Pt(2.,-2.)
                 ]
                 let result = Polyline2D.tryFindSelfIntersection pl
@@ -1655,19 +1655,19 @@ let testsComprehensive =
 
         testList "Close member" [
             test "close in place with close ends snaps" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.0001)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.); Pt(0.,0.0001)]
                 pl.Close(0.001)
                 "last snapped to first" |> expectEqPts pl.AsPoints.[pl.PointCount - 1] (Pt(0.,0.))
                 Expect.equal pl.PointCount 4 "no point added, snapped"
             }
             test "close in place with far ends adds point" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
                 pl.Close(0.001)
                 Expect.equal pl.PointCount 4 "point added"
                 "added first as last" |> expectEqPts pl.AsPoints.[3] (Pt(0.,0.))
             }
             test "close in place fails with less than 3 points" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,0.)]
                 Expect.throws (fun () -> pl.Close(0.001)) "less than 3 points"
                 Expect.equal pl.PointCount 2 "polyline unchanged after failing"
             }
@@ -1753,7 +1753,7 @@ let testsComprehensive =
                 Expect.equal result.PointCount plOpen.PointCount "no duplicates, same count"
             }
             test "all same points" {
-                let pl = Polyline2D.createFromPts [Pt(1.,1.); Pt(1.,1.); Pt(1.,1.)]
+                let pl = Polyline2D.createFromPoints [Pt(1.,1.); Pt(1.,1.); Pt(1.,1.)]
                 let result = Polyline2D.removeDuplicatePoints 1e-9 pl
                 Expect.equal result.PointCount 1 "all same reduces to 1"
                 Expect.equal pl.PointCount 3 "input should be unchanged"
@@ -1807,7 +1807,7 @@ let testsSpecial =
             }
             test "open 3-point corner has no self intersection" {
                 // first and last segment are adjacent (share the middle vertex), so their corner is not a crossing
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.)]
                 let result = Polyline2D.tryFindSelfIntersection pl
                 Expect.isValueNone result "an open corner of two adjacent segments is not a self intersection"
             }
@@ -1817,7 +1817,7 @@ let testsSpecial =
                 Expect.isValueNone (Polyline2D.tryFindSelfIntersection plLine) "single segment has no self intersection"
             }
             test "closed figure-8 is still detected" {
-                let fig8 = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,10.); Pt(10.,0.); Pt(0.,10.); Pt(0.,0.)]
+                let fig8 = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,10.); Pt(10.,0.); Pt(0.,10.); Pt(0.,0.)]
                 let result = Polyline2D.tryFindSelfIntersection fig8
                 Expect.isValueSome result "a real crossing must still be found"
                 match result with
@@ -1826,30 +1826,30 @@ let testsSpecial =
             }
             test "non-adjacent touching segments are reported" {
                 // two non-adjacent segments meet at (5,5)
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,5.); Pt(10.,0.); Pt(5.,5.); Pt(0.,10.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,5.); Pt(10.,0.); Pt(5.,5.); Pt(0.,10.)]
                 Expect.isValueSome (Polyline2D.tryFindSelfIntersection pl) "non-adjacent touching segments should be found"
             }
         ]
 
         testList "IsClosed special cases" [
             test "three point back-and-forth is closed" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,1.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,1.); Pt(0.,0.)]
                 Expect.isTrue pl.IsClosed "first equals last with 3 points is closed"
             }
             test "two identical points are not closed" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,0.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,0.)]
                 Expect.isFalse pl.IsClosed "fewer than 3 points is never closed"
             }
         ]
 
         testList "SignedArea and Area on open polylines" [
             test "signed area of open CCW triangle includes closing segment" {
-                let openTri = Polyline2D.createFromPts [Pt(0.,0.); Pt(4.,0.); Pt(0.,3.)]
+                let openTri = Polyline2D.createFromPoints [Pt(0.,0.); Pt(4.,0.); Pt(0.,3.)]
                 "open triangle signed area" |> Expect.isTrue (abs(openTri.SignedArea - 6.0) < 1e-9)
                 "open triangle area" |> Expect.isTrue (abs(openTri.Area - 6.0) < 1e-9)
             }
             test "signed area of open CW triangle is negative" {
-                let openTri = Polyline2D.createFromPts [Pt(0.,0.); Pt(0.,3.); Pt(4.,0.)]
+                let openTri = Polyline2D.createFromPoints [Pt(0.,0.); Pt(0.,3.); Pt(4.,0.)]
                 "open CW triangle signed area" |> Expect.isTrue (openTri.SignedArea < 0.0)
                 "open CW triangle area is positive" |> Expect.isTrue (abs(openTri.Area - 6.0) < 1e-9)
             }
@@ -1884,14 +1884,14 @@ let testsSpecial =
 
         testList "Duplicate and Clone independence" [
             test "mutating a duplicate does not affect the original" {
-                let orig = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,1.)]
+                let orig = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,1.)]
                 let dup = orig.Duplicate()
                 dup.SetXY(0, 9., 9.)
                 "original unchanged" |> expectEqPts orig.AsPoints.[0] (Pt(0.,0.))
                 "duplicate changed" |> expectEqPts dup.AsPoints.[0] (Pt(9.,9.))
             }
             test "AsPoints returns a copy" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(1.,1.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(1.,1.)]
                 let pts = pl.AsPoints
                 pts.[0] <- Pt(9.,9.)
                 "polyline unchanged after mutating AsPoints copy" |> expectEqPts pl.AsPoints.[0] (Pt(0.,0.))
@@ -1982,7 +1982,7 @@ let testsSpecial =
 
         testList "removeUTurns no-op" [
             test "polyline without U-turns keeps all points" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.); Pt(0.,5.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(5.,0.); Pt(5.,5.); Pt(0.,5.)]
                 let r = Polyline2D.removeUTurns Cosine.``179.0`` pl
                 Expect.isFalse (obj.ReferenceEquals(r.XYs, pl.XYs)) "returns a copy even without U-turns"
                 Expect.equal r.PointCount pl.PointCount "no U-turns, point count preserved"
@@ -2022,7 +2022,7 @@ let testsSpecial =
 
         testList "removeDuplicatePoints keeps first point" [
             test "two near-duplicate points collapse to the first point" {
-                let pl = Polyline2D.createFromPts [Pt(1.,1.); Pt(1.0000001, 1.)]
+                let pl = Polyline2D.createFromPoints [Pt(1.,1.); Pt(1.0000001, 1.)]
                 let result = Polyline2D.removeDuplicatePoints 1e-6 pl
                 Expect.equal result.PointCount 1 "collapses to one point"
                 "kept point is the first point" |> expectEqPts result.AsPoints.[0] (Pt(1.,1.))
@@ -2031,7 +2031,7 @@ let testsSpecial =
 
         testList "tryFindSelfIntersection" [
             test "bowtie intersection point and segment indices" {
-                let bowtie = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,10.); Pt(10.,0.); Pt(0.,10.)]
+                let bowtie = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,10.); Pt(10.,0.); Pt(0.,10.)]
                 match Polyline2D.tryFindSelfIntersection bowtie with
                 | ValueSome (pt, i, j) ->
                     Expect.equal (i, j) (0, 2) "intersecting segment indices"
@@ -2049,7 +2049,7 @@ let testsSpecial =
                 [ for k in 0 .. 5 ->
                     let a = (13. + float (k * 144)) * System.Math.PI / 180.
                     Pt(37. + 10. * cos a, -21. + 10. * sin a) ]
-                |> Polyline2D.createFromPts
+                |> Polyline2D.createFromPoints
             test "closed pentagram has five crossings in index order" {
                 let res = Polyline2D.findAllSelfIntersections pentagram
                 let indices = [ for (_, i, j) in res -> i, j ]
@@ -2071,9 +2071,9 @@ let testsSpecial =
                     Expect.equal (Polyline2D.findAllSelfIntersections pl).Count 0 "no self intersection"
             }
             test "touching and duplicate points" {
-                let touching = Polyline2D.createFromPts [Pt(3.,4.); Pt(13.,14.); Pt(13.,4.); Pt(8.,9.)]
+                let touching = Polyline2D.createFromPoints [Pt(3.,4.); Pt(13.,14.); Pt(13.,4.); Pt(8.,9.)]
                 Expect.equal (Polyline2D.findAllSelfIntersections touching).Count 1 "non-adjacent endpoint contact"
-                let duplicate = Polyline2D.createFromPts [Pt(3.,4.); Pt(13.,14.); Pt(13.,14.); Pt(13.,4.); Pt(3.,14.)]
+                let duplicate = Polyline2D.createFromPoints [Pt(3.,4.); Pt(13.,14.); Pt(13.,14.); Pt(13.,4.); Pt(3.,14.)]
                 Expect.isTrue ((Polyline2D.findAllSelfIntersections duplicate).Count >= 1) "duplicate does not hide crossing"
             }
         ]
@@ -2086,7 +2086,7 @@ let testsSpecial =
                 Expect.floatClose Accuracy.veryHigh plSinglePoint.SignedArea 0.0 "single point has zero area"
             }
             test "removeDuplicateAndCollinearPoints fails when all points are duplicates" {
-                let pl = Polyline2D.createFromPts [Pt(1.,1.); Pt(1.,1.); Pt(1.,1.)]
+                let pl = Polyline2D.createFromPoints [Pt(1.,1.); Pt(1.,1.); Pt(1.,1.)]
                 Expect.throws (fun () -> Polyline2D.removeDuplicateAndCollinearPoints Cosine.``0.1`` 1e-6 pl |> ignore) "all duplicates should fail with a clear error"
             }
             test "FindLabelPoint fails on zero or negative precision" {
@@ -2097,7 +2097,7 @@ let testsSpecial =
 
         testList "instance transform methods match their statics" [
             test "Move, MoveX and MoveY instance methods" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(10.,0.); Pt(10.,10.)]
                 let moved = pl.Duplicate()
                 moved.Move(Vc(5.,3.))
                 let translated = Polyline2D.move (Vc(5.,3.)) pl
@@ -2112,7 +2112,7 @@ let testsSpecial =
                 "MoveY - first point" |> expectEqPts movedY.Start (Pt(0.,3.))
             }
             test "Rotate instance method matches static rotate" {
-                let pl = Polyline2D.createFromPts [Pt(10.,0.); Pt(10.,10.)]
+                let pl = Polyline2D.createFromPoints [Pt(10.,0.); Pt(10.,10.)]
                 let r = Rotation2D.createFromDegrees 90.
                 let rotated = pl.Duplicate()
                 rotated.Rotate r
@@ -2121,7 +2121,7 @@ let testsSpecial =
                 "Rotate matches static" |> expectEqPts rotated.End rotatedStatic.End
             }
             test "RotateAround keeps the center fixed and matches the static" {
-                let pl = Polyline2D.createFromPts [Pt(0.,0.); Pt(2.,0.); Pt(2.,2.); Pt(0.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(0.,0.); Pt(2.,0.); Pt(2.,2.); Pt(0.,2.)]
                 let cen = pl.Center
                 let r = Rotation2D.createFromDegrees 90.
                 let rotated = pl.Duplicate()
@@ -2135,14 +2135,14 @@ let testsSpecial =
 
         testList "Operations mutate in place" [
             test "transformations keep the same coordinate list" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
                 let xys = pl.XYs
                 pl.Move(Vc(-2.,5.))
                 pl.RotateAround (Pt(4.,6.)) (Rotation2D.createFromDegrees 30.)
                 pl.ScaleOn (Pt(1.,-1.)) 1.5
                 Expect.isTrue (obj.ReferenceEquals(xys, pl.XYs)) "same coordinate list"
                 let expected =
-                    Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
+                    Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
                     |> Polyline2D.move (Vc(-2.,5.))
                     |> Polyline2D.rotateAround (Pt(4.,6.)) (Rotation2D.createFromDegrees 30.)
                     |> Polyline2D.scaleOn (Pt(1.,-1.)) 1.5
@@ -2150,7 +2150,7 @@ let testsSpecial =
                 "first point moved" |> expectNotEqPts pl.Start (Pt(3.,2.))
             }
             test "RemoveDuplicatePoints shrinks the same coordinate list" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(3.001,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(3.001,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.)]
                 let xys = pl.XYs
                 pl.RemoveDuplicatePoints 0.01
                 Expect.isTrue (obj.ReferenceEquals(xys, pl.XYs)) "same coordinate list"
@@ -2158,19 +2158,19 @@ let testsSpecial =
                 "end point kept" |> expectEqPts pl.End (Pt(7.,8.))
             }
             test "RemoveDuplicatePointsFaithfully and RemoveDuplicateAndCollinearPoints shrink the same coordinate list" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(9.004,4.002); Pt(7.,8.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(9.004,4.002); Pt(7.,8.)]
                 let xys = pl.XYs
                 pl.RemoveDuplicatePointsFaithfully 0.01
                 Expect.isTrue (obj.ReferenceEquals(xys, pl.XYs)) "same coordinate list after RemoveDuplicatePointsFaithfully"
                 Expect.equal pl.PointCount 3 "one duplicate removed"
-                let line = Polyline2D.createFromPts [Pt(3.,2.); Pt(5.,3.); Pt(7.,4.); Pt(7.,4.); Pt(9.,5.)]
+                let line = Polyline2D.createFromPoints [Pt(3.,2.); Pt(5.,3.); Pt(7.,4.); Pt(7.,4.); Pt(9.,5.)]
                 let lineXys = line.XYs
                 line.RemoveDuplicateAndCollinearPoints Cosine.``0.1`` 1e-9
                 Expect.isTrue (obj.ReferenceEquals(lineXys, line.XYs)) "same coordinate list after RemoveDuplicateAndCollinearPoints"
                 Expect.equal line.PointCount 2 "collinear and duplicate points removed"
             }
             test "EnsureClockwise and EnsureCounterClockwise reverse in place" {
-                let ccw = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
+                let ccw = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
                 let xys = ccw.XYs
                 Expect.isTrue ccw.IsCounterClockwise "test input should be counter-clockwise"
                 ccw.EnsureCounterClockwise()
@@ -2181,7 +2181,7 @@ let testsSpecial =
                 "reversed in place" |> expectEqPts (ccw.GetPoint 1) (Pt(7.,8.))
             }
             test "RemoveUTurns without U-turns keeps the polyline unchanged" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(3.,2.)]
                 let xys = pl.XYs
                 pl.RemoveUTurns Cosine.``170.0``
                 Expect.isTrue (obj.ReferenceEquals(xys, pl.XYs)) "same coordinate list"
@@ -2189,7 +2189,7 @@ let testsSpecial =
             }
             test "RemoveUTurnsDeeply leaves the polyline unchanged when a later pass fails" {
                 // the first pass removes the spike, the second pass leaves too few points and fails
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(13.,2.5); Pt(3.2,3.); Pt(3.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(13.,2.5); Pt(3.2,3.); Pt(3.,2.)]
                 let once = Polyline2D.removeUTurns Cosine.``170.0`` pl
                 Expect.equal once.PointCount 3 "a single pass removes the spike"
                 Expect.throws (fun () -> pl.RemoveUTurnsDeeply Cosine.``170.0``) "repeated passes fail"
@@ -2197,7 +2197,7 @@ let testsSpecial =
                 "spike still there" |> expectEqPts (pl.GetPoint 1) (Pt(13.,2.5))
             }
             test "RemoveDuplicateAndCollinearPoints leaves the polyline unchanged when it fails" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(3.,2.); Pt(3.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(3.,2.); Pt(3.,2.)]
                 Expect.throws (fun () -> pl.RemoveDuplicateAndCollinearPoints Cosine.``0.1`` 1e-6) "all points are duplicates"
                 Expect.equal pl.PointCount 3 "point count unchanged"
             }
@@ -2207,8 +2207,8 @@ let testsSpecial =
 
             test "all static transformations and clean up functions leave the input unchanged" {
                 // a closed counter-clockwise polygon off the origin, with one duplicate point
-                let withDuplicate () = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
-                let withoutDuplicate () = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)] // U-turn removal fails on duplicates
+                let withDuplicate () = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
+                let withoutDuplicate () = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)] // U-turn removal fails on duplicates
                 let check (name:string) (original:unit -> Polyline2D) (op:Polyline2D -> Polyline2D) =
                     let pl = original ()
                     let xys = pl.XYs
@@ -2245,7 +2245,7 @@ let testsSpecial =
             }
 
             test "static functions give the same result as their instance members" {
-                let original () = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
+                let original () = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
                 let r = Rotation2D.createFromDegrees 30.
                 let cen = Pt(4.,6.)
                 let check (name:string) (op:Polyline2D -> Polyline2D) (inPlace:Polyline2D -> unit) =
@@ -2263,7 +2263,7 @@ let testsSpecial =
             }
 
             test "ensureClockwise returns a reversed copy of a counter-clockwise polyline" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
                 Expect.isTrue pl.IsCounterClockwise "test input should be counter-clockwise"
                 let cw = Polyline2D.ensureClockwise pl
                 Expect.isTrue cw.IsClockwise "result should be clockwise"
@@ -2273,7 +2273,7 @@ let testsSpecial =
             }
 
             test "removeDuplicatePointsAndReport returns the cleaned copy and the removed points" {
-                let pl = Polyline2D.createFromPts [Pt(3.,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
+                let pl = Polyline2D.createFromPoints [Pt(3.,2.); Pt(9.,4.); Pt(9.,4.); Pt(7.,8.); Pt(5.,6.); Pt(3.,2.)]
                 let cleaned, removed = Polyline2D.removeDuplicatePointsAndReport 0.01 pl
                 Expect.equal cleaned.PointCount 5 "one duplicate removed from the copy"
                 Expect.equal removed.Count 1 "one removed point reported"

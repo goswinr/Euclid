@@ -111,11 +111,11 @@ type Poly =
             let normals = Offset2D.makeOffsetDirections closedPts
             let res  = offsetWithDirections(closedPts, normals, constantOffsetDistance,  uTurnBehavior, useUTurnBehaviorAbove)
             res.Pop() |> ignore // remove last point to open the polyline again
-            Polyline2D.createFromPts res
+            Polyline2D.createFromPoints res
         else
             let normals = Offset2D.makeOffsetDirections pts
             offsetWithDirections(pts , normals, constantOffsetDistance, uTurnBehavior, useUTurnBehaviorAbove)
-            |> Polyline2D.createFromPts
+            |> Polyline2D.createFromPoints
 
 
 
@@ -125,7 +125,7 @@ for i=0 to 25 do
     let x = 0.1 + x * 0.3
     let a = Pt(x, 0)
     let c = Pt(-x, 0)
-    let pl = Polyline2D.createFromPts [Pt.divPt(b, a, 9); b; Pt.divPt(b, c, 9) ]
+    let pl = Polyline2D.createFromPoints [Pt.divPt(b, a, 9); b; Pt.divPt(b, c, 9) ]
     //pl.RhPolylineCurve |> rs.Ot.Add |> rs.setLayer $"pl"
 
     //let o = Polyline2D.offset(pl, -0.22, uTurnBehavior=Offset2D.UTurn.UseThreshold, useUTurnBehaviorAbove=Cosine.``160.0``)

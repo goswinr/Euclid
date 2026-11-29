@@ -457,8 +457,8 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pnt.withZ` | `z: float -> pnt: Pnt -> Pnt` |
 | **Other static members** | |
 | `Pnt.add` | `a: Pnt -> b: Pnt -> Pnt` |
-| `Pnt.angle180Pnts` | `pntPrev: Pnt -> pntThis: Pnt -> pntNext: Pnt -> float` |
-| `Pnt.anglePiPnts` | `pntPrev: Pnt -> pntThis: Pnt -> pntNext: Pnt -> float` |
+| `Pnt.angle180Points` | `pntPrev: Pnt -> pntThis: Pnt -> pntNext: Pnt -> float` |
+| `Pnt.anglePiPoints` | `pntPrev: Pnt -> pntThis: Pnt -> pntNext: Pnt -> float` |
 | `Pnt.bisector` | `pntPrev: Pnt -> pntThis: Pnt -> pntNext: Pnt -> Vec` |
 | `Pnt.closestOfTwo` | `pnt1: Pnt -> pnt2: Pnt -> referencePoint: Pnt -> Pnt` |
 | `Pnt.create` | `x: float -> y: float -> z: float -> Pnt` |
@@ -483,12 +483,12 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pnt.moveX` | `x: float -> pnt: Pnt -> Pnt` |
 | `Pnt.moveY` | `y: float -> pnt: Pnt -> Pnt` |
 | `Pnt.moveZ` | `z: float -> pnt: Pnt -> Pnt` |
-| `Pnt.normalOf3Pnts` | `a: Pnt -> b: Pnt -> c: Pnt -> Vec` |
+| `Pnt.normalOf3Points` | `a: Pnt -> b: Pnt -> c: Pnt -> Vec` |
 | `Pnt.normalOfTwoPointsInXY` | `fromPnt: Pnt -> toPnt: Pnt -> Vec` |
 | `Pnt.notEqualsWithin` | `tol: float -> a: Pnt -> b: Pnt -> bool` |
 | `Pnt.Origin` | `Pnt` |
 | `Pnt.pointAtDistance` | `fromPnt: Pnt -> dirPnt: Pnt -> distance: float -> Pnt` |
-| `Pnt.projectedParameterBetweenPnts` | `fromPnt: Pnt -> toPnt: Pnt -> testPnt: Pnt -> float` |
+| `Pnt.projectedParameterBetweenPoints` | `fromPnt: Pnt -> toPnt: Pnt -> testPnt: Pnt -> float` |
 | `Pnt.projectedParameterOnUnitVec` | `fromPnt: Pnt -> uv: UnitVec -> testPnt: Pnt -> float` |
 | `Pnt.projectedParameterOnVec` | `fromPnt: Pnt -> v: Vec -> testPnt: Pnt -> float` |
 | `Pnt.projectToXYPlane` | `pnt: Pnt -> Pnt` |
@@ -667,7 +667,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | **Other static members** | |
 | `PPlane.angle90ToUnitVec` | `v: UnitVec -> pl: PPlane -> float` |
 | `PPlane.create` | `xAxis: UnitVec -> yAxis: UnitVec -> zAxis: UnitVec -> origin: Pnt -> PPlane` |
-| `PPlane.createFrom3Pnts` | `origin: Pnt -> xPnt: Pnt -> yPnt: Pnt -> PPlane` |
+| `PPlane.createFrom3Points` | `origin: Pnt -> xPnt: Pnt -> yPnt: Pnt -> PPlane` |
 | `PPlane.createFromAxesUnchecked` | `origin: Pnt * xAxis: UnitVec * yAxis: UnitVec * zAxis: UnitVec -> PPlane` |
 | `PPlane.createFromNormal` | `normal: Vec -> origin: Pnt -> PPlane` |
 | `PPlane.createFromUnitNormal` | `normal: UnitVec -> origin: Pnt -> PPlane` |
@@ -1414,7 +1414,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `NPlane.transformRigid` | `m: RigidMatrix -> pl: NPlane -> NPlane` |
 | **Other static members** | |
 | `NPlane.angle90ToUnitVec` | `v: UnitVec -> pl: NPlane -> float` |
-| `NPlane.createFrom3Pnts` | `a: Pnt -> b: Pnt -> c: Pnt -> NPlane` |
+| `NPlane.createFrom3Points` | `a: Pnt -> b: Pnt -> c: Pnt -> NPlane` |
 | `NPlane.createFromNormal` | `normal: Vec -> pnt: Pnt -> NPlane` |
 | `NPlane.createFromPPlane` | `p: PPlane -> NPlane` |
 | `NPlane.createFromUnitNormal` | `normal: UnitVec -> pnt: Pnt -> NPlane` |
@@ -1591,7 +1591,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect3D.yCorner` | `r: Rect3D -> Pnt` |
 | **Other static members** | |
 | `Rect3D.createCenteredFromPlane` | `sizeX: float -> sizeY: float -> pl: PPlane -> Rect3D` |
-| `Rect3D.createFrom3Pnts` | `origin: Pnt -> xPnt: Pnt -> yPnt: Pnt -> Rect3D` |
+| `Rect3D.createFrom3Points` | `origin: Pnt -> xPnt: Pnt -> yPnt: Pnt -> Rect3D` |
 | `Rect3D.createFromBounds2D` | `minX: float * minY: float * maxX: float * maxY: float -> Rect3D` |
 | `Rect3D.createFromPlane` | `sizeX: float -> sizeY: float -> pl: PPlane -> Rect3D` |
 | `Rect3D.createFromVecs` | `x: Vec -> y: Vec -> origin: Pnt -> Rect3D` |
@@ -1626,7 +1626,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect3D.subDivide` | `xCount: int -> yCount: int -> xGap: float -> yGap: float -> rect: Rect3D -> Rect3D array array` |
 | `Rect3D.subDivideMaxLength` | `rect: Rect3D * xMaxLen: float * yMaxLen: float * xGap: float * yGap: float -> Rect3D array array` |
 | `Rect3D.subDivideMinLength` | `rect: Rect3D * xMinLen: float * yMinLen: float * xGap: float * yGap: float -> Rect3D array array` |
-| `Rect3D.tryCreateFrom3Pnts` | `origin: Pnt -> xPnt: Pnt -> yPnt: Pnt -> Rect3D voption` |
+| `Rect3D.tryCreateFrom3Points` | `origin: Pnt -> xPnt: Pnt -> yPnt: Pnt -> Rect3D voption` |
 | `Rect3D.tryIntersectLine` | `ln: Line3D -> r: Rect3D -> Pnt voption` |
 | `Rect3D.tryIntersectRay` | `ln: Line3D -> r: Rect3D -> float voption` |
 
@@ -1865,8 +1865,8 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Box.createFromAxesUnchecked` | `origin: Pnt * xAxis: Vec * yAxis: Vec * zAxis: Vec -> Box` |
 | `Box.createFromBounds` | `minX: float * minY: float * minZ: float * maxX: float * maxY: float * maxZ: float -> Box` |
 | `Box.createFromPlane` | `sizeX: float -> sizeY: float -> sizeZ: float -> plane: PPlane -> Box` |
-| `Box.createFromPntsAndPlane` | `pl: PPlane -> pts: IList<Pnt> -> Box` |
-| `Box.createFromPntsAndVecs` | `dirX: Vec -> dirY: Vec -> pts: IList<Pnt> -> Box` |
+| `Box.createFromPointsAndPlane` | `pl: PPlane -> pts: IList<Pnt> -> Box` |
+| `Box.createFromPointsAndVecs` | `dirX: Vec -> dirY: Vec -> pts: IList<Pnt> -> Box` |
 | `Box.createFromRect2D` | `zLow: float -> zHigh: float -> r: Rect2D -> Box` |
 | `Box.createFromRect3D` | `zLow: float -> zHigh: float -> r: Rect3D -> Box` |
 | `Box.createUnchecked` | `originX: float * originY: float * originZ: float * xAxisX: float * xAxisY: float * xAxisZ: float * yAxisX: float * yAxisY: float * yAxisZ: float * zAxisX: float * zAxisY: float * zAxisZ: float -> Box` |
@@ -2060,9 +2060,9 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `_.XYZs` | `float array` |
 | `FreeBox.xyzs` | `b: FreeBox -> float array` |
 | **Other static members** | |
-| `FreeBox.createFrom4PtArray` | `zMin: float -> zMax: float -> pts: Pt array -> FreeBox` |
-| `FreeBox.createFrom4Pts` | `zMin: float * zMax: float * a: Pt * b: Pt * c: Pt * d: Pt -> FreeBox` |
-| `FreeBox.createFrom8PntArray` | `pts: Pnt array -> FreeBox` |
+| `FreeBox.createFrom4PointArray` | `zMin: float -> zMax: float -> pts: Pt array -> FreeBox` |
+| `FreeBox.createFrom4Points` | `zMin: float * zMax: float * a: Pt * b: Pt * c: Pt * d: Pt -> FreeBox` |
+| `FreeBox.createFrom8PointArray` | `pts: Pnt array -> FreeBox` |
 | `FreeBox.createFromBox` | `box: Box -> FreeBox` |
 | `FreeBox.createFromXYZs` | `xyzs: float array -> FreeBox` |
 
@@ -2524,7 +2524,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Polyline3D.createFromMembersxy` | `xyObjs: ^T seq -> Polyline3D` |
 | `Polyline3D.createFromMembersXYZ` | `xyzObjs: ^T seq -> Polyline3D` |
 | `Polyline3D.createFromMembersxyz` | `xyzObjs: ^T seq -> Polyline3D` |
-| `Polyline3D.createFromPnts` | `points: Pnt seq -> Polyline3D` |
+| `Polyline3D.createFromPoints` | `points: Pnt seq -> Polyline3D` |
 | `Polyline3D.createFromRect3D` | `r: Rect3D -> Polyline3D` |
 | `Polyline3D.createFromXYZs` | `xyzs: ResizeArray<float> -> Polyline3D` |
 | `Polyline3D.end'` | `pl: Polyline3D -> Pnt` |

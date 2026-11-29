@@ -499,7 +499,7 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
             p.AsPoints
             |> ResizeArr.map _.AsFSharpCode
             |> String.concat "; "
-        $"Polyline3D.create [| {ptsAsCode} |]"
+        $"Polyline3D.createFromPoints [| {ptsAsCode} |]"
 
     /// Format a 3D polyline into an F# code string that can be used to recreate the polyline.
     static member inline asFSharpCode (pl:Polyline3D) : string =
@@ -2063,9 +2063,9 @@ type Polyline3D private (xyzs: ResizeArray<float>) =
 
     /// Create a new Polyline3D by copying over all points.
     /// This will allocate a new ResizeArray and copy all points.
-    static member createFromPnts(points: seq<Pnt>) : Polyline3D =
+    static member createFromPoints(points: seq<Pnt>) : Polyline3D =
         if isNull points then
-            failNull "Polyline3D" "points"
+            failNull "Polyline3D.createFromPoints" "points"
         let xyzs = ResizeArray<float>()
         for pnt in points do
             xyzs.Add pnt.X

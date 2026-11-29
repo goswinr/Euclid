@@ -110,7 +110,7 @@ let d2 = npl.DistanceToPntSigned (Pnt(3, 4, 2))
 let proj = npl.ClosestPoint (Pnt(3, 4, 8))
 let ang = npl.Angle90ToVec (Vec(1, 0, 0))
 let ppl =
-    PPlane.createFrom3Pnts
+    PPlane.createFrom3Points
         (Pnt(0, 0, 0))
         (Pnt(10, 0, 0))
         (Pnt(0, 10, 0))
@@ -141,7 +141,7 @@ let inside = bbox.ContainsPnt(Pnt(5, 4, 2))
 let combined = bbox.Union box2
 
 // Polylines
-let pl2d = Polyline2D.createFromPts [ Pt(0, 0); Pt(10, 0); Pt(10, 5); Pt(0, 5) ]
+let pl2d = Polyline2D.createFromPoints [ Pt(0, 0); Pt(10, 0); Pt(10, 5); Pt(0, 5) ]
 let lenPolyline = pl2d.Length
 let count = pl2d.PointCount
 let segs = pl2d.SegmentCount
@@ -151,7 +151,7 @@ pl2d.SetPoint (2, Pt(12, 5))
 let copy = pl2d.Duplicate()
 copy.Move(Vc(0, 3))
 let movedPl = Polyline2D.move (Vc(0, 3)) pl2d
-let pl3d = Polyline3D.createFromPnts [ Pnt(0, 0, 0); Pnt(10, 0, 0); Pnt(10, 5, 3) ]
+let pl3d = Polyline3D.createFromPoints [ Pnt(0, 0, 0); Pnt(10, 0, 0); Pnt(10, 5, 3) ]
 let totalLen = pl3d.Length
 
 // Transformations with Matrices
@@ -171,8 +171,8 @@ let result =
     |> Pnt.rotateOnZDegrees 90.0
     |> Pnt.scale 2.0
     |> Pnt.transform combinedTransform
-let fromPlane = PPlane.createFrom3Pnts (Pnt(0,0,0)) (Pnt(1,0,0)) (Pnt(0,1,0))
-let toPlane = PPlane.createFrom3Pnts (Pnt(5,5,0)) (Pnt(6,5,0)) (Pnt(5,6,0))
+let fromPlane = PPlane.createFrom3Points (Pnt(0,0,0)) (Pnt(1,0,0)) (Pnt(0,1,0))
+let toPlane = PPlane.createFrom3Points (Pnt(5,5,0)) (Pnt(6,5,0)) (Pnt(5,6,0))
 let planeXform = Matrix.createPlaneToPlane fromPlane toPlane
 let mirror = Matrix.createMirror fromPlane
 

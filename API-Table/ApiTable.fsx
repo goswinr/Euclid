@@ -117,7 +117,7 @@ let only2DMembers = [
     "Vc"        , @"^AngleToX(180|Pi)$"                          , "signed angle in a fixed 2D plane"
     "UnitVc"    , @"^AngleToX(180|Pi)$"                          , "signed angle in a fixed 2D plane"
     "Rect2D"    , @"^(TryClipLine|ClipLine)$"                     , "clipping in a fixed plane"
-    "Rect2D"    , @"^Create(Centered)?From(Unit)?Vc$|^CreateFrom(Line|PtsAndVc)$", "a 3D rectangle also needs a normal"
+    "Rect2D"    , @"^Create(Centered)?From(Unit)?Vc$|^CreateFrom(Line|PointsAndVc)$", "a 3D rectangle also needs a normal"
     "BRect"     , @"^PointsLooped$"                               , "a box has no single perimeter"
     ""          , @"Left|Right"                                   , "side of a line"
     ""          , @"(?<![0-9])CC?W(?![a-z])|Clockwise|Winding|Signed", "orientation in the plane"

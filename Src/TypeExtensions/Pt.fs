@@ -459,14 +459,14 @@ module AutoOpenPt =
             Pt (pt.X, pt.Y+y)
 
         /// Returns angle between three 2D Points in radians. Range 0.0 to Pi.
-        static member inline anglePiPts (ptPrev:Pt) (ptThis:Pt) (ptNext:Pt) : float =
-            anglePiOfVcs "Pt.anglePiPts"
+        static member inline anglePiPoints (ptPrev:Pt) (ptThis:Pt) (ptNext:Pt) : float =
+            anglePiOfVcs "Pt.anglePiPoints"
                 (ptPrev.X - ptThis.X) (ptPrev.Y - ptThis.Y)
                 (ptNext.X - ptThis.X) (ptNext.Y - ptThis.Y)
 
         /// Returns angle between three 2D Points in degrees. Range 0.0 to 180
-        static member inline angle180Pts (ptPrev:Pt) (ptThis:Pt) (ptNext:Pt) : float =
-            Pt.anglePiPts ptPrev ptThis ptNext |> toDegrees
+        static member inline angle180Points (ptPrev:Pt) (ptThis:Pt) (ptNext:Pt) : float =
+            Pt.anglePiPoints ptPrev ptThis ptNext |> toDegrees
 
         /// Returns a (not unitized) bisector vector in the middle direction from ptThis.
         /// Code : (ptPrev-ptThis).Unitized  + (ptNext-ptThis).Unitized
@@ -600,11 +600,11 @@ module AutoOpenPt =
         /// <param name="testPt">The point to be projected onto the line.</param>
         /// <returns>The parameter along the line direction (fromPt to toPt) at which the projection of testPt falls.
         /// A value of 0.0 corresponds to fromPt, 1.0 corresponds to toPt.</returns>
-        static member inline projectedParameterBetweenPts (fromPt:Pt) (toPt:Pt) (testPt:Pt) : float =
+        static member inline projectedParameterBetweenPoints (fromPt:Pt) (toPt:Pt) (testPt:Pt) : float =
             let vx = toPt.X - fromPt.X
             let vy = toPt.Y - fromPt.Y
             let lenSq = vx*vx + vy*vy
-            if isTooTinySq(lenSq) then failTooClose "Pt.projectedParameterBetweenPts" fromPt toPt
+            if isTooTinySq(lenSq) then failTooClose "Pt.projectedParameterBetweenPoints" fromPt toPt
             (vx * (testPt.X - fromPt.X) + vy * (testPt.Y - fromPt.Y)) / lenSq
 
         /// Returns the closer point of the two points to the reference given point.

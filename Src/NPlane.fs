@@ -422,7 +422,7 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
     /// Point 'a' becomes the origin.
     /// Normal is calculated as cross product (c-b) × (a-b) following the right-hand rule.
     /// Fails if the three points are collinear.
-    static member inline createFrom3Pnts (a:Pnt) (b:Pnt) (c:Pnt) : NPlane =
+    static member inline createFrom3Points (a:Pnt) (b:Pnt) (c:Pnt) : NPlane =
         let ux = c.X - b.X
         let uy = c.Y - b.Y
         let uz = c.Z - b.Z
@@ -434,7 +434,7 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
         let nz = ux * vy - uy * vx
         let lSq = XYZ.lengthSq nx ny nz
         if isTooSmallSq lSq then
-            failCollinear "NPlane.createFrom3Pnts" a b c
+            failCollinear "NPlane.createFrom3Points" a b c
         let f = 1.0 / sqrt lSq
         NPlane.createUnchecked(a.X, a.Y, a.Z, nx*f, ny*f, nz*f)
 

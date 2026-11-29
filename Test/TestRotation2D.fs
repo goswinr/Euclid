@@ -20,7 +20,7 @@ let gRot = Rotation2D.createFromDegrees gDeg
 let gPt = Pt(15.5, -3.25)
 let gLn = Line2D(Pt(14.0, -5.0), Pt(19.0, -2.5))
 let gRect = Rect2D.createFromVcs (Vc(4.0, 3.0)) (Vc(-1.5, 2.0)) (Pt(13.0, -4.0))
-let gPl () = Polyline2D.createFromPts [Pt(14., -5.); Pt(19., -2.5); Pt(17., 1.); Pt(14., -5.)]
+let gPl () = Polyline2D.createFromPoints [Pt(14., -5.); Pt(19., -2.5); Pt(17., 1.); Pt(14., -5.)]
 /// Rotates around a center by translating to the origin, rotating with Vc.rotate and translating back.
 let refRotAround (cen:Pt) (r:Rotation2D) (p:Pt) = cen + Vc.rotate r (p - cen)
 
@@ -866,8 +866,8 @@ let tests =
             }
 
             test "Polyline2D rotate instance members change it in place, statics return a new one" {
-                let expectedOrigin = Polyline2D.createFromPts ((gPl ()).AsPoints |> Seq.map (Pt.rotate gRot))
-                let expectedAround = Polyline2D.createFromPts ((gPl ()).AsPoints |> Seq.map (refRotAround gCen gRot))
+                let expectedOrigin = Polyline2D.createFromPoints ((gPl ()).AsPoints |> Seq.map (Pt.rotate gRot))
+                let expectedAround = Polyline2D.createFromPoints ((gPl ()).AsPoints |> Seq.map (refRotAround gCen gRot))
                 let checkInPlace name (expected:Polyline2D) (f:Polyline2D -> unit) =
                     let pl = gPl ()
                     f pl
@@ -889,20 +889,20 @@ let tests =
             }
 
             test "Polyline2D rotateDegreesAround with empty, single and duplicate points" {
-                let empty = Polyline2D.createFromPts []
+                let empty = Polyline2D.createFromPoints []
                 let rotatedEmpty = Polyline2D.rotateDegreesAround gCen gDeg empty
                 Expect.equal rotatedEmpty.PointCount 0 "empty stays empty"
-                let single = Polyline2D.createFromPts [gPt]
+                let single = Polyline2D.createFromPoints [gPt]
                 single.RotateDegreesAround gCen gDeg
                 Expect.isTrue (eqPt (single.GetPoint 0) (refRotAround gCen gRot gPt)) "single point is rotated"
-                let dup = Polyline2D.createFromPts [gPt; gPt]
+                let dup = Polyline2D.createFromPoints [gPt; gPt]
                 let rotatedDup = Polyline2D.rotateRadiansAround gCen gRad dup
                 Expect.isTrue (eqPt (rotatedDup.GetPoint 0) (rotatedDup.GetPoint 1)) "duplicate points stay duplicates"
                 Expect.isTrue (eqPt (dup.GetPoint 0) gPt) "input is not rotated"
             }
 
             test "Polyline2D.scaleOn returns a new one, ScaleOn changes it in place" {
-                let expected = Polyline2D.createFromPts ((gPl ()).AsPoints |> Seq.map (Pt.scaleOn gCen 1.5))
+                let expected = Polyline2D.createFromPoints ((gPl ()).AsPoints |> Seq.map (Pt.scaleOn gCen 1.5))
                 let pl = gPl ()
                 Expect.isTrue (eqPl expected (Polyline2D.scaleOn gCen 1.5 pl)) "scaleOn"
                 Expect.isTrue (eqPl (gPl ()) pl) "scaleOn should not change the input"

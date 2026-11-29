@@ -1648,13 +1648,13 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    static member createFrom3Pnts (origin:Pnt) (xPnt:Pnt) (yPnt:Pnt) : Rect3D =
+    static member createFrom3Points (origin:Pnt) (xPnt:Pnt) (yPnt:Pnt) : Rect3D =
         let x = xPnt - origin
-        if isTooSmallSq x.LengthSq  then fail $"Rect3D.createFrom3Pnts: X-Point {xPnt.AsString} too close to origin: {origin.AsString}."
+        if isTooSmallSq x.LengthSq  then fail $"Rect3D.createFrom3Points: X-Point {xPnt.AsString} too close to origin: {origin.AsString}."
         let y = yPnt - origin
-        if isTooSmallSq y.LengthSq  then fail $"Rect3D.createFrom3Pnts: Y-Point {yPnt.AsString} too close to origin: {origin.AsString}."
+        if isTooSmallSq y.LengthSq  then fail $"Rect3D.createFrom3Points: Y-Point {yPnt.AsString} too close to origin: {origin.AsString}."
         let z = Vec.cross(x,y)
-        if isTooSmallSq z.LengthSq  then fail $"Rect3D.createFrom3Pnts: Y-Point {yPnt.AsString} is too close to Xaxis."
+        if isTooSmallSq z.LengthSq  then fail $"Rect3D.createFrom3Points: Y-Point {yPnt.AsString} is too close to Xaxis."
         let yu = Vec.cross(z, x).Unitized
         let yr = yu * (yu *** y) // get the y point projected on the y axis
         Rect3D.createFromVecsUnchecked(origin, x, yr)
@@ -1678,7 +1678,7 @@ type Rect3D =
     ///   +------------+-----> X-axis
     ///  0-Origin       1
     /// </code></summary>
-    static member tryCreateFrom3Pnts (origin:Pnt) (xPnt:Pnt) (yPnt:Pnt) : Rect3D voption =
+    static member tryCreateFrom3Points (origin:Pnt) (xPnt:Pnt) (yPnt:Pnt) : Rect3D voption =
         let x = xPnt - origin
         if isTooSmallSq x.LengthSq  then ValueNone
         else
@@ -1695,7 +1695,7 @@ type Rect3D =
     /// Creates a new 3D rectangle( = oriented bounding rectangle ) to contain the projections of all given points.
     /// But not the corners of the reference rectangle.
     /// Keeps the same plane and the same X- and Y-axis orientation as the input rectangle.
-    /// For a 3D oriented bounding box use the Box.createFromPntsAndPlane function.
+    /// For a 3D oriented bounding box use the Box.createFromPointsAndPlane function.
     static member fitToPoints (pts:IList<Pnt>) (refRect:Rect3D) : Rect3D =
         let xLen = XYZ.length refRect.XAxisX refRect.XAxisY refRect.XAxisZ
         if isTooTiny xLen then

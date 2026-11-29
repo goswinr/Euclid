@@ -42,7 +42,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 5., 0.); Pnt(0., 5., 0.)
                     Pnt(0., 0., 3.); Pnt(10., 0., 3.); Pnt(10., 5., 3.); Pnt(0., 5., 3.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 Expect.equal box.XYZs.Length 24 "Should have 24 floats"
                 Expect.equal box.AsPoints.Length 8 "Should have 8 points"
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "Pnt0 should match input"
@@ -51,14 +51,14 @@ let tests =
 
             test "createFromEightPoints rejects wrong number of points" {
                 let pts = [| Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 5., 0.) |]
-                Expect.throws (fun () -> FreeBox.createFrom8PntArray pts |> ignore) "Should throw with wrong number of points"
+                Expect.throws (fun () -> FreeBox.createFrom8PointArray pts |> ignore) "Should throw with wrong number of points"
             }
 
         ]
 
         testList "Flat coordinate array" [
             test "XYZs holds the 24 interleaved coordinates" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 Expect.equal box.XYZs.Length 24 "Should have 24 floats"
                 for i = 0 to 23 do
                     Expect.isTrue (eqFloat box.XYZs.[i] rotatedXYZs.[i]) $"Coordinate {i} should match"
@@ -79,20 +79,20 @@ let tests =
             }
 
             test "XYZs is the live internal buffer" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 box.XYZs.[21] <- -4.5 // the x of Pnt7
                 Expect.isTrue (eqFloat box.Pnt7.X -4.5) "Writing to XYZs should change Pnt7"
             }
 
             test "AsPoints is a copy, not the live buffer" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let pts = box.AsPoints
                 pts.[0] <- Pnt(99., 99., 99.)
                 Expect.isTrue (eqPnt box.Pnt0 rotatedPts.[0]) "Pnt0 should be unchanged"
             }
 
             test "GetX, GetY and GetZ read single coordinates" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 for i = 0 to 7 do
                     Expect.isTrue (eqFloat (box.GetX i) rotatedPts.[i].X) $"GetX {i} should match"
                     Expect.isTrue (eqFloat (box.GetY i) rotatedPts.[i].Y) $"GetY {i} should match"
@@ -100,14 +100,14 @@ let tests =
             }
 
             test "GetX, GetY and GetZ throw on an invalid index" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 Expect.throws (fun () -> box.GetX 8 |> ignore) "GetX should throw for index 8"
                 Expect.throws (fun () -> box.GetY -1 |> ignore) "GetY should throw for a negative index"
                 Expect.throws (fun () -> box.GetZ 8 |> ignore) "GetZ should throw for index 8"
             }
 
             test "Pnt0X to Pnt7Z getters match the corner points" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 Expect.isTrue (eqFloat box.Pnt0X  5.) "Pnt0X"
                 Expect.isTrue (eqFloat box.Pnt0Y  3.) "Pnt0Y"
                 Expect.isTrue (eqFloat box.Pnt0Z  2.) "Pnt0Z"
@@ -123,7 +123,7 @@ let tests =
             }
 
             test "Pnt0X to Pnt7Z read the same values as the corner points" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let xs = [| box.Pnt0X; box.Pnt1X; box.Pnt2X; box.Pnt3X; box.Pnt4X; box.Pnt5X; box.Pnt6X; box.Pnt7X |]
                 let ys = [| box.Pnt0Y; box.Pnt1Y; box.Pnt2Y; box.Pnt3Y; box.Pnt4Y; box.Pnt5Y; box.Pnt6Y; box.Pnt7Y |]
                 let zs = [| box.Pnt0Z; box.Pnt1Z; box.Pnt2Z; box.Pnt3Z; box.Pnt4Z; box.Pnt5Z; box.Pnt6Z; box.Pnt7Z |]
@@ -134,7 +134,7 @@ let tests =
             }
 
             test "Pnt0X to Pnt7Z setters write into the flat array" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 box.Pnt0X <- -1.5
                 box.Pnt0Y <- -2.5
                 box.Pnt0Z <- -3.5
@@ -155,7 +155,7 @@ let tests =
             }
 
             test "static pnt0X to pnt7Z accessors" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 Expect.isTrue (eqFloat (FreeBox.pnt0X box) rotatedPts.[0].X) "pnt0X"
                 Expect.isTrue (eqFloat (FreeBox.pnt0Y box) rotatedPts.[0].Y) "pnt0Y"
                 Expect.isTrue (eqFloat (FreeBox.pnt0Z box) rotatedPts.[0].Z) "pnt0Z"
@@ -165,7 +165,7 @@ let tests =
             }
 
             test "Pt setters write into the flat array" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 box.Pnt3 <- Pnt(-1.5, 2.5, -3.5)
                 Expect.isTrue (eqFloat box.XYZs.[ 9] -1.5) "XYZs.[9] should be the new x"
                 Expect.isTrue (eqFloat box.XYZs.[10]  2.5) "XYZs.[10] should be the new y"
@@ -174,7 +174,7 @@ let tests =
             }
 
             test "SetPoint and SetXYZ write into the flat array" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 box.SetPoint 5 (Pnt(1., 2., 3.))
                 Expect.isTrue (eqPnt box.Pnt5 (Pnt(1., 2., 3.))) "SetPoint should set Pnt5"
                 box.SetXYZ 6 4. 5. 6.
@@ -183,7 +183,7 @@ let tests =
             }
 
             test "Duplicate has its own array" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let copy = box.Duplicate()
                 copy.Pnt0 <- Pnt(0., 0., 0.)
                 Expect.isTrue (eqPnt box.Pnt0 rotatedPts.[0]) "The original should be unchanged"
@@ -191,7 +191,7 @@ let tests =
             }
 
             test "Transformations mutate the same 24 float array" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let xyzs = box.XYZs
                 let q = Quaternion.createFromDegreesUnitVec UnitVec.XAxis 30.
                 let movedPt0 = rotatedPts.[0] + Vec(1., 2., 3.)
@@ -206,7 +206,7 @@ let tests =
             }
 
             test "Transforming a Duplicate leaves the original unchanged" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let copy = box.Duplicate()
                 copy.RotateAround (Pnt(7., -4., 3.)) (Quaternion.createFromDegreesUnitVec UnitVec.ZAxis 35.)
                 copy.Move(Vec(-2., 5., 1.))
@@ -229,7 +229,7 @@ let tests =
         testList "Creation from 2D Points" [
             test "createFromFour2DPoints with valid points" {
                 let pts = [| Pt(0., 0.); Pt(10., 0.); Pt(10., 5.); Pt(0., 5.) |]
-                let box = FreeBox.createFrom4PtArray 2. 8. pts
+                let box = FreeBox.createFrom4PointArray 2. 8. pts
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(0., 0., 2.))) "Pnt0 should be at zMin"
                 Expect.isTrue (eqPnt box.Pnt4 (Pnt(0., 0., 8.))) "Pnt4 should be at zMax"
 
@@ -237,15 +237,15 @@ let tests =
 
             test "createFromFour2DPoints rejects wrong number of points" {
                 let pts = [| Pt(0., 0.); Pt(10., 0.); Pt(10., 5.) |]
-                Expect.throws (fun () -> FreeBox.createFrom4PtArray 2. 8. pts |> ignore) "Should throw with wrong number of points"
+                Expect.throws (fun () -> FreeBox.createFrom4PointArray 2. 8. pts |> ignore) "Should throw with wrong number of points"
             }
 
-            test "createFrom4Pts" {
+            test "createFrom4Points" {
                 let a = Pt(0., 0.)
                 let b = Pt(10., 0.)
                 let c = Pt(10., 5.)
                 let d = Pt(0., 5.)
-                let box = FreeBox.createFrom4Pts(2., 8., a, b, c, d)
+                let box = FreeBox.createFrom4Points(2., 8., a, b, c, d)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(0., 0., 2.))) "Pnt0 should be at zMin"
                 Expect.isTrue (eqPnt box.Pnt4 (Pnt(0., 0., 8.))) "Pnt4 should be at zMax"
             }
@@ -257,7 +257,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 5., 0.); Pnt(0., 5., 0.)
                     Pnt(0., 0., 3.); Pnt(10., 0., 3.); Pnt(10., 5., 3.); Pnt(0., 5., 3.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 Expect.isTrue (eqPnt (box.GetPoint 0) pts.[0]) "GetPoint 0 should return Pnt0"
                 Expect.isTrue (eqPnt (box.GetPoint 7) pts.[7]) "GetPoint 7 should return Pnt7"
             }
@@ -267,7 +267,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 5., 0.); Pnt(0., 5., 0.)
                     Pnt(0., 0., 3.); Pnt(10., 0., 3.); Pnt(10., 5., 3.); Pnt(0., 5., 3.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 Expect.throws (fun () -> box.GetPoint 8 |> ignore) "Should throw for index 8"
                 Expect.throws (fun () -> box.GetPoint -1 |> ignore) "Should throw for negative index"
             }
@@ -277,7 +277,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 5., 0.); Pnt(0., 5., 0.)
                     Pnt(0., 0., 3.); Pnt(10., 0., 3.); Pnt(10., 5., 3.); Pnt(0., 5., 3.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "Pnt0 should match"
                 Expect.isTrue (eqPnt box.Pnt1 pts.[1]) "Pnt1 should match"
                 Expect.isTrue (eqPnt box.Pnt2 pts.[2]) "Pnt2 should match"
@@ -289,7 +289,7 @@ let tests =
             }
 
             test "MovePoint moves only the corner at the index" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let v = Vec(0.3, -1.7, 2.9)
                 box.MovePoint 6 v
                 Expect.isTrue (eqPnt box.Pnt6 (rotatedPts.[6] + v)) "corner 6 moved"
@@ -301,15 +301,15 @@ let tests =
             }
 
             test "MoveXYZ gives the same coordinates as MovePoint" {
-                let a = FreeBox.createFrom8PntArray rotatedPts
-                let b = FreeBox.createFrom8PntArray rotatedPts
+                let a = FreeBox.createFrom8PointArray rotatedPts
+                let b = FreeBox.createFrom8PointArray rotatedPts
                 a.MovePoint 0 (Vec(0.3, -1.7, 2.9))
                 b.MoveXYZ 0 0.3 (-1.7) 2.9
                 Expect.isTrue (Array.forall2 (=) a.XYZs b.XYZs) "same coordinates"
             }
 
             test "static movePoint and moveXYZ take the point index first" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 FreeBox.movePoint 7 (Vec(0.5, -2.0, 1.25)) box
                 Expect.isTrue (eqPnt box.Pnt7 (Pnt(2.5, 5., 10.25))) "movePoint moved corner 7"
                 FreeBox.moveXYZ 1 0.5 (-2.0) 1.25 box
@@ -317,14 +317,14 @@ let tests =
             }
 
             test "MovePoint by a zero vector leaves the box unchanged" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 box.MovePoint 3 (Vec(0., 0., 0.))
                 box.MoveXYZ 4 0. 0. 0.
                 Expect.isTrue (Array.forall2 (=) box.XYZs rotatedXYZs) "same coordinates"
             }
 
             test "MovePoint with invalid index throws" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 for i in [ -1; 8 ] do
                     Expect.throws (fun () -> box.MovePoint i (Vec(1., 1., 1.))) $"MovePoint {i}"
                     Expect.throws (fun () -> box.MoveXYZ i 1. 1. 1.) $"MoveXYZ {i}"
@@ -338,7 +338,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 5., 0.); Pnt(0., 5., 0.)
                     Pnt(0., 0., 3.); Pnt(10., 0., 3.); Pnt(10., 5., 3.); Pnt(0., 5., 3.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let isReverseOf (fwd:Line3D) (rev:Line3D) = eqPnt fwd.From rev.To && eqPnt fwd.To rev.From
                 Expect.isTrue (isReverseOf box.Edge01 box.Edge10) "Edge10 should be the reverse of Edge01"
                 Expect.isTrue (isReverseOf box.Edge12 box.Edge21) "Edge21 should be the reverse of Edge12"
@@ -355,7 +355,7 @@ let tests =
             }
 
             test "GetLine returns the line between any two different corners" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let pts = box.AsPoints
                 for i in 0..7 do
                     for j in 0..7 do
@@ -367,7 +367,7 @@ let tests =
             }
 
             test "GetLine matches the named edges" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 let same (a:Line3D) (b:Line3D) = eqPnt a.From b.From && eqPnt a.To b.To
                 Expect.isTrue (same (box.GetLine 0 1) box.Edge01) "GetLine(0, 1) should be Edge01"
                 Expect.isTrue (same (box.GetLine 1 0) box.Edge10) "GetLine(1, 0) should be Edge10"
@@ -377,7 +377,7 @@ let tests =
             }
 
             test "GetLine fails on equal or out of range indices" {
-                let box = FreeBox.createFrom8PntArray rotatedPts
+                let box = FreeBox.createFrom8PointArray rotatedPts
                 Expect.throws (fun () -> box.GetLine 3 3 |> ignore) "Equal indices should throw"
                 Expect.throws (fun () -> box.GetLine (-1) 2 |> ignore) "Negative start index should throw"
                 Expect.throws (fun () -> box.GetLine 2 8 |> ignore) "End index 8 should throw"
@@ -391,7 +391,7 @@ let tests =
                     Pnt(1., 2., 3.); Pnt(11., 2., 3.); Pnt(11., 7., 3.); Pnt(1., 7., 3.)
                     Pnt(1., 2., 6.); Pnt(11., 2., 6.); Pnt(11., 7., 6.); Pnt(1., 7., 6.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.Scale 2.
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(2., 4., 6.))) "Pnt0 should be scaled"
                 Expect.isTrue (eqPnt box.Pnt6 (Pnt(22., 14., 12.))) "Pnt6 should be scaled"
@@ -402,7 +402,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let center = Pnt(5., 5., 5.)
                 box.ScaleOn center 2.
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(-5., -5., -5.))) "Pnt0 should be scaled around center"
@@ -414,7 +414,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.Scale 0.5
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(0., 0., 0.))) "Pnt0 should remain at origin"
                 Expect.isTrue (eqPnt box.Pnt6 (Pnt(5., 5., 5.))) "Pnt6 should be halved"
@@ -425,7 +425,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.Move(Vec(5., 3., 2.))
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be moved"
                 Expect.isTrue (eqPnt box.Pnt6 (Pnt(15., 13., 12.))) "Pnt6 should be moved"
@@ -436,7 +436,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.MoveX(5.)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(5., 0., 0.))) "Pnt0 should be moved in X"
             }
@@ -446,7 +446,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.MoveY(3.)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(0., 3., 0.))) "Pnt0 should be moved in Y"
             }
@@ -456,7 +456,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.MoveZ(2.)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(0., 0., 2.))) "Pnt0 should be moved in Z"
             }
@@ -466,7 +466,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let moved = FreeBox.move (Vec(5., 3., 2.)) box
                 Expect.isTrue (eqPnt moved.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be moved"
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "input box should be unchanged"
@@ -478,7 +478,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let moved = FreeBox.move (Vec(5., 3., 2.)) box
                 Expect.isTrue (eqPnt moved.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be translated"
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "input box should be unchanged"
@@ -489,7 +489,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let movedX = FreeBox.moveX 5. box
                 Expect.isTrue (eqPnt movedX.Pnt0 (Pnt(5., 0., 0.))) "moveX should work"
                 let movedXY = FreeBox.moveY 3. movedX
@@ -506,7 +506,7 @@ let tests =
                     Pnt(1., 2., 3.); Pnt(11., 2., 3.); Pnt(11., 7., 3.); Pnt(1., 7., 3.)
                     Pnt(1., 2., 6.); Pnt(11., 2., 6.); Pnt(11., 7., 6.); Pnt(1., 7., 6.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.Transform(Matrix.Identity)
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "Pnt0 should be unchanged with identity"
             }
@@ -516,7 +516,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let m = Matrix.createTranslation(Vec(5., 3., 2.))
                 box.Transform(m)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be translated"
@@ -527,7 +527,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let m = Matrix.createTranslation(Vec(5., 3., 2.))
                 let transformed = FreeBox.transform m box
                 Expect.isTrue (eqPnt transformed.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be translated"
@@ -539,7 +539,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let m = RigidMatrix.createTranslation(Vec(5., 3., 2.))
                 box.TransformRigid(m)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be translated"
@@ -550,7 +550,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(10., 0., 0.); Pnt(10., 10., 0.); Pnt(0., 10., 0.)
                     Pnt(0., 0., 10.); Pnt(10., 0., 10.); Pnt(10., 10., 10.); Pnt(0., 10., 10.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let m = RigidMatrix.createTranslation(Vec(5., 3., 2.))
                 let transformed = FreeBox.transformRigid m box
                 Expect.isTrue (eqPnt transformed.Pnt0 (Pnt(5., 3., 2.))) "Pnt0 should be translated"
@@ -562,7 +562,7 @@ let tests =
                     Pnt(1., 2., 3.); Pnt(11., 2., 3.); Pnt(11., 7., 3.); Pnt(1., 7., 3.)
                     Pnt(1., 2., 6.); Pnt(11., 2., 6.); Pnt(11., 7., 6.); Pnt(1., 7., 6.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 box.Rotate(Quaternion.Identity)
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "Pnt0 should be unchanged with identity quaternion"
             }
@@ -572,7 +572,7 @@ let tests =
                     Pnt(1., 0., 0.); Pnt(2., 0., 0.); Pnt(2., 1., 0.); Pnt(1., 1., 0.)
                     Pnt(1., 0., 1.); Pnt(2., 0., 1.); Pnt(2., 1., 1.); Pnt(1., 1., 1.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let q = Quaternion.createFromDegreesUnitVec UnitVec.ZAxis 90.
                 box.Rotate(q)
                 Expect.isTrue (eqPnt box.Pnt0 (Pnt(0., 1., 0.))) "Pnt0 should be rotated 90 degrees"
@@ -583,7 +583,7 @@ let tests =
                     Pnt(1., 0., 0.); Pnt(2., 0., 0.); Pnt(2., 1., 0.); Pnt(1., 1., 0.)
                     Pnt(1., 0., 1.); Pnt(2., 0., 1.); Pnt(2., 1., 1.); Pnt(1., 1., 1.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let q = Quaternion.createFromDegreesUnitVec UnitVec.ZAxis 90.
                 let rotated = FreeBox.rotate q box
                 Expect.isTrue (eqPnt rotated.Pnt0 (Pnt(0., 1., 0.))) "Pnt0 should be rotated 90 degrees"
@@ -595,7 +595,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(2., 0., 0.); Pnt(2., 2., 0.); Pnt(0., 2., 0.)
                     Pnt(0., 0., 2.); Pnt(2., 0., 2.); Pnt(2., 2., 2.); Pnt(0., 2., 2.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let center = Pnt(1., 1., 1.)
                 let q = Quaternion.createFromDegreesUnitVec UnitVec.ZAxis 90.
                 box.RotateAround center q
@@ -609,7 +609,7 @@ let tests =
                     Pnt(0., 0., 0.); Pnt(2., 0., 0.); Pnt(2., 2., 0.); Pnt(0., 2., 0.)
                     Pnt(0., 0., 2.); Pnt(2., 0., 2.); Pnt(2., 2., 2.); Pnt(0., 2., 2.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let center = Pnt(1., 1., 1.)
                 let q = Quaternion.createFromDegreesUnitVec UnitVec.ZAxis 90.
                 let rotated = FreeBox.rotateAround center q box
@@ -622,7 +622,7 @@ let tests =
                     Pnt(1., 2., 3.); Pnt(11., 2., 3.); Pnt(11., 7., 3.); Pnt(1., 7., 3.)
                     Pnt(1., 2., 6.); Pnt(11., 2., 6.); Pnt(11., 7., 6.); Pnt(1., 7., 6.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let scaled = FreeBox.scale 2. box
                 Expect.isTrue (eqPnt scaled.Pnt0 (Pnt(2., 4., 6.))) "Pnt0 should be scaled"
                 Expect.isTrue (eqPnt box.Pnt0 pts.[0]) "input box should be unchanged"
@@ -633,7 +633,7 @@ let tests =
                     Pnt(1., 2., 3.); Pnt(11., 2., 3.); Pnt(11., 7., 3.); Pnt(1., 7., 3.)
                     Pnt(1., 2., 6.); Pnt(11., 2., 6.); Pnt(11., 7., 6.); Pnt(1., 7., 6.)
                 |]
-                let box = FreeBox.createFrom8PntArray pts
+                let box = FreeBox.createFrom8PointArray pts
                 let cen = Pnt(4., -2., 5.)
                 let scaled = FreeBox.scaleOn cen 1.5 box
                 Expect.isTrue (eqPnt box.Pnt6 pts.[6]) "input box should be unchanged"

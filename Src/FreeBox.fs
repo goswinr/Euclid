@@ -548,7 +548,7 @@ type FreeBox private (xyzs:float[]) =
     /// Format FreeBox into an F# code string that can be used to recreate the box.
     member b.AsFSharpCode : string =
         let ps = b.AsPoints
-        $"FreeBox.createFrom8PntArray([| {ps[0].AsFSharpCode}; {ps[1].AsFSharpCode}; {ps[2].AsFSharpCode}; {ps[3].AsFSharpCode}; {ps[4].AsFSharpCode}; {ps[5].AsFSharpCode}; {ps[6].AsFSharpCode}; {ps[7].AsFSharpCode} |])"
+        $"FreeBox.createFrom8PointArray([| {ps[0].AsFSharpCode}; {ps[1].AsFSharpCode}; {ps[2].AsFSharpCode}; {ps[3].AsFSharpCode}; {ps[4].AsFSharpCode}; {ps[5].AsFSharpCode}; {ps[6].AsFSharpCode}; {ps[7].AsFSharpCode} |])"
 
     /// Format FreeBox into an F# code string that can be used to recreate the box.
     static member inline asFSharpCode (b:FreeBox) : string = b.AsFSharpCode
@@ -894,11 +894,11 @@ type FreeBox private (xyzs:float[]) =
 
     /// Creates a FreeBox from an array of 8 points. The points can be in arbitrary position in space.
     /// The points are copied into a flat array of 24 floats.
-    static member createFrom8PntArray (pts:Pnt[]) : FreeBox =
+    static member createFrom8PointArray (pts:Pnt[]) : FreeBox =
         if isNull pts then
-            failNull "FreeBox.createFrom8PntArray" "pts"
+            failNull "FreeBox.createFrom8PointArray" "pts"
         if pts.Length <> 8 then
-            fail $"FreeBox.createFrom8PntArray must be initialized with 8 points, but got {pts.Length}."
+            fail $"FreeBox.createFrom8PointArray must be initialized with 8 points, but got {pts.Length}."
         let xyzs = Array.zeroCreate<float> coordinateCount
         for i = 0 to 7 do
             setCoordXYZ i pts.[i].X pts.[i].Y pts.[i].Z xyzs
@@ -918,11 +918,11 @@ type FreeBox private (xyzs:float[]) =
         FreeBox xyzs
 
     /// Creates a FreeBox from a zMin and zMax value and an array of four 2D points.
-    static member createFrom4PtArray (zMin:float) (zMax:float) (pts:Pt[]) : FreeBox =
+    static member createFrom4PointArray (zMin:float) (zMax:float) (pts:Pt[]) : FreeBox =
         if isNull pts then
-            failNull "FreeBox.createFrom4PtArray" "pts"
+            failNull "FreeBox.createFrom4PointArray" "pts"
         if pts.Length <> 4 then
-            fail $"FreeBox.createFrom4PtArray must be initialized with 4 points, but got {pts.Length}."
+            fail $"FreeBox.createFrom4PointArray must be initialized with 4 points, but got {pts.Length}."
         let xyzs = Array.zeroCreate<float> coordinateCount
         for i = 0 to 3 do
             let p = pts.[i]
@@ -932,7 +932,7 @@ type FreeBox private (xyzs:float[]) =
 
     /// Creates a FreeBox from a zMin and zMax value and four 2D points in counter-clockwise order.
     /// This is tupled because it takes four points.
-    static member createFrom4Pts (zMin:float, zMax:float, a:Pt, b:Pt, c:Pt, d:Pt) : FreeBox =
+    static member createFrom4Points (zMin:float, zMax:float, a:Pt, b:Pt, c:Pt, d:Pt) : FreeBox =
         //       7               6
         //       +---------------+
         //      /|              /|

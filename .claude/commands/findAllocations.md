@@ -29,7 +29,7 @@ The flat-storage types (`FreeBox`, `Polyline2D`, `Polyline3D`) and the float-fie
 - **Skip:**
   - `ToString`, `AsString`, `AsFSharpCode` and JSON converters.
   - Failure branches.
-  - Constructors that are called rarely (`PPlane.create*`, `Rect3D.createFrom3Pnts`, `Matrix.createLookAt`, `createRotationFromVecs`).
+  - Constructors that are called rarely (`PPlane.create*`, `Rect3D.createFrom3Points`, `Matrix.createLookAt`, `createRotationFromVecs`).
   - Code where the struct is the actual result.
 
 ## 2. Source patterns to grep for
@@ -129,7 +129,7 @@ Float helpers that already exist (use or extend them, don't duplicate them):
 
 Report each one and fix it in its own commit, with a test and an entry under `### Fixed` in `CHANGELOG.md`. Kinds of bug found this way so far:
 
-- A min/max loop started at index 1 while its accumulators started at `Double.MaxValue` / `Double.MinValue`, so the first point was ignored (`Box.createFromPntsAndPlane`).
+- A min/max loop started at index 1 while its accumulators started at `Double.MaxValue` / `Double.MinValue`, so the first point was ignored (`Box.createFromPointsAndPlane`).
 - An offset point was moved along the normal instead of the line direction (`Tria3D.tryOffsetPntVar`). Its tests only checked +d / −d round trips, which the wrong formula passed too.
 
 Report problems in obsolete code instead of fixing them silently. For example, the `Points.offsetInCorner` wrappers pass the wrong arguments to `Tria3D.tryOffsetPntVar`.
@@ -144,7 +144,7 @@ Report problems in obsolete code instead of fixing them silently. For example, t
 **Known candidates left on purpose (low value):**
 
 - `Box.tryGetBoxBetween`
-- the `PPlane.create*` constructors and `Rect3D.createFrom3Pnts`
+- the `PPlane.create*` constructors and `Rect3D.createFrom3Points`
 - `RigidMatrix.create` and the `createRotationFromVecs` constructors
 - `Pnt.offsetTwoPt` and `Line3D.offset`
 - the `Tria2D`/`Tria3D` offset helpers

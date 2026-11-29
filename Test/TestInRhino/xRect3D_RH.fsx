@@ -19,7 +19,7 @@ open Euclid
 let o = Pnt(0.0, 0.0, 0.0)
 let x = Pnt(1.0, 0.0, 0.0)
 let y = Pnt(0.0, 1.0, 0.0)
-let r = Rect3D.createFrom3Points(o, x , y)
+let r = Rect3D.createFrom3Points o x y
 let l = Line3D(x |> Pnt.moveZ 0.1, y|> Pnt.moveZ -0.1)
 
 

@@ -400,8 +400,8 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pt.withZ` | `z: float -> pt: Pt -> Pnt` |
 | **Other static members** | |
 | `Pt.add` | `a: Pt -> b: Pt -> Pt` |
-| `Pt.angle180Pts` | `ptPrev: Pt -> ptThis: Pt -> ptNext: Pt -> float` |
-| `Pt.anglePiPts` | `ptPrev: Pt -> ptThis: Pt -> ptNext: Pt -> float` |
+| `Pt.angle180Points` | `ptPrev: Pt -> ptThis: Pt -> ptNext: Pt -> float` |
+| `Pt.anglePiPoints` | `ptPrev: Pt -> ptThis: Pt -> ptNext: Pt -> float` |
 | `Pt.bisector` | `ptPrev: Pt -> ptThis: Pt -> ptNext: Pt -> Vc` |
 | `Pt.closestOfTwo` | `pt1: Pt -> pt2: Pt -> referencePoint: Pt -> Pt` |
 | `Pt.create` | `x: float -> y: float -> Pt` |
@@ -424,7 +424,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Pt.notEqualsWithin` | `tol: float -> a: Pt -> b: Pt -> bool` |
 | `Pt.Origin` | `Pt` |
 | `Pt.pointAtDistance` | `fromPt: Pt -> dirPt: Pt -> distance: float -> Pt` |
-| `Pt.projectedParameterBetweenPts` | `fromPt: Pt -> toPt: Pt -> testPt: Pt -> float` |
+| `Pt.projectedParameterBetweenPoints` | `fromPt: Pt -> toPt: Pt -> testPt: Pt -> float` |
 | `Pt.projectedParameterOnUnitVc` | `fromPt: Pt -> uv: UnitVc -> testPt: Pt -> float` |
 | `Pt.projectedParameterOnVc` | `fromPt: Pt -> v: Vc -> testPt: Pt -> float` |
 | `Pt.scale` | `f: float -> pt: Pt -> Pt` |
@@ -1002,10 +1002,10 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect2D.clipLine` | `line: Line2D -> rect: Rect2D -> Line2D` |
 | `Rect2D.createCenteredFromUnitVc` | `sizeX: float -> sizeY: float -> directionX: UnitVc -> center: Pt -> Rect2D` |
 | `Rect2D.createCenteredFromVc` | `sizeY: float -> x: Vc -> center: Pt -> Rect2D` |
-| `Rect2D.createFrom3Pts` | `origin: Pt -> xPt: Pt -> yPt: Pt -> Rect2D` |
+| `Rect2D.createFrom3Points` | `origin: Pt -> xPt: Pt -> yPt: Pt -> Rect2D` |
 | `Rect2D.createFromBounds` | `minX: float * minY: float * maxX: float * maxY: float -> Rect2D` |
 | `Rect2D.createFromLine` | `offRight: float -> offLeft: float -> line: Line2D -> Rect2D` |
-| `Rect2D.createFromPtsAndVc` | `dirX: Vc -> pts: IList<Pt> -> Rect2D` |
+| `Rect2D.createFromPointsAndVc` | `dirX: Vc -> pts: IList<Pt> -> Rect2D` |
 | `Rect2D.createFromUnitVc` | `sizeX: float -> sizeY: float -> directionX: UnitVc -> origin: Pt -> Rect2D` |
 | `Rect2D.createFromVc` | `sizeY: float -> x: Vc -> origin: Pt -> Rect2D` |
 | `Rect2D.createFromVcs` | `x: Vc -> y: Vc -> origin: Pt -> Rect2D` |
@@ -1039,7 +1039,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Rect2D.subDivideMaxLength` | `rect: Rect2D * xMaxLen: float * yMaxLen: float * xGap: float * yGap: float -> Rect2D array array` |
 | `Rect2D.subDivideMinLength` | `rect: Rect2D * xMinLen: float * yMinLen: float * xGap: float * yGap: float -> Rect2D array array` |
 | `Rect2D.tryClipLine` | `line: Line2D -> rect: Rect2D -> Line2D voption` |
-| `Rect2D.tryCreateFrom3Pts` | `origin: Pt -> xPt: Pt -> yPt: Pt -> Rect2D voption` |
+| `Rect2D.tryCreateFrom3Points` | `origin: Pt -> xPt: Pt -> yPt: Pt -> Rect2D voption` |
 | `Rect2D.tryIntersectLine` | `line: Line2D -> rect: Rect2D -> (float * float) voption` |
 | `Rect2D.tryIntersectRay` | `ray: Line2D -> rect: Rect2D -> (float * float) voption` |
 
@@ -1412,7 +1412,7 @@ Generated from the sources by `API-Table/ApiTable.fsx`. Do not edit by hand.
 | `Polyline2D.createFromBRectCW` | `r: BRect -> Polyline2D` |
 | `Polyline2D.createFromMembersXY` | `xyObjs: ^T seq -> Polyline2D` |
 | `Polyline2D.createFromMembersxy` | `xyObjs: ^T seq -> Polyline2D` |
-| `Polyline2D.createFromPts` | `points: Pt seq -> Polyline2D` |
+| `Polyline2D.createFromPoints` | `points: Pt seq -> Polyline2D` |
 | `Polyline2D.createFromRectCCW` | `r: Rect2D -> Polyline2D` |
 | `Polyline2D.createFromRectCW` | `r: Rect2D -> Polyline2D` |
 | `Polyline2D.createFromXYs` | `xys: ResizeArray<float> -> Polyline2D` |

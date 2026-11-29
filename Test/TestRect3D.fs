@@ -107,7 +107,7 @@ let tests =
             let y = Pnt(-8,5,4)
             let l = Line3D(o,x)
             let d = l.DistanceRayPoint y
-            let r = Rect3D.createFrom3Pnts o x y
+            let r = Rect3D.createFrom3Points o x y
             "Rect3D.SizeX" |> Expect.isTrue (equ r.SizeX l.Length)
             "Rect3D.SizeY" |> Expect.isTrue (equ r.SizeY d)
         }

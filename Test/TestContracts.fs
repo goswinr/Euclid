@@ -76,7 +76,7 @@ let tests =
                 "BBox same" |> Expect.isTrue (BBox.equalsExact b b)
                 "BBox expanded" |> Expect.isFalse (BBox.equalsExact b (BBox.expand 1e-9 b))
                 "BBox expanded within" |> Expect.isTrue (BBox.equalsWithin 1e-6 b (BBox.expand 1e-9 b))
-                let pl = PPlane.createFrom3Pnts (placeXYZ 0. 0. 0.) (placeXYZ 1. 0. 0.) (placeXYZ 0. 1. 0.)
+                let pl = PPlane.createFrom3Points (placeXYZ 0. 0. 0.) (placeXYZ 1. 0. 0.) (placeXYZ 0. 1. 0.)
                 "PPlane same" |> Expect.isTrue (PPlane.equalsExact pl pl)
                 "PPlane moved" |> Expect.isFalse (PPlane.equalsExact pl (PPlane.move (Vec(0., 0., 1e-9)) pl))
                 "Matrix same" |> Expect.isTrue (Matrix.equalsExact Matrix.Identity Matrix.Identity)
@@ -87,13 +87,13 @@ let tests =
 
             test "Polyline3D.equalsWithin and equalsExact" {
                 let pts = [ placeXYZ 0. 0. 0.; placeXYZ 5. 0. 0.; placeXYZ 5. 4. 0. ]
-                let a = Polyline3D.createFromPnts pts
-                let b = Polyline3D.createFromPnts (pts |> List.map (fun p -> Pnt(p.X + 0.5, p.Y - 0.5, p.Z + 0.5)))
+                let a = Polyline3D.createFromPoints pts
+                let b = Polyline3D.createFromPoints (pts |> List.map (fun p -> Pnt(p.X + 0.5, p.Y - 0.5, p.Z + 0.5)))
                 "within 0.6 per coordinate" |> Expect.isTrue (Polyline3D.equalsWithin 0.6 a b)
                 "not within 0.4" |> Expect.isFalse (Polyline3D.equalsWithin 0.4 a b)
                 "not exact" |> Expect.isFalse (Polyline3D.equalsExact a b)
-                "exact copy" |> Expect.isTrue (Polyline3D.equalsExact a (Polyline3D.createFromPnts pts))
-                "different point count" |> Expect.isFalse (Polyline3D.equalsWithin 1.0 a (Polyline3D.createFromPnts pts.Tail))
+                "exact copy" |> Expect.isTrue (Polyline3D.equalsExact a (Polyline3D.createFromPoints pts))
+                "different point count" |> Expect.isFalse (Polyline3D.equalsWithin 1.0 a (Polyline3D.createFromPoints pts.Tail))
                 // the constructors of Pnt and Vec reject NaN in DEBUG builds, but a Polyline3D can hold it
                 let n1 = Polyline3D.createFromXYZs (ResizeArray [ nan; 1.; 2. ])
                 let n2 = Polyline3D.createFromXYZs (ResizeArray [ nan; 1.; 2. ])
@@ -104,12 +104,12 @@ let tests =
 
             test "Polyline2D.equalsWithin and equalsExact" {
                 let pts = [ place2 0. 0.; place2 5. 0.; place2 5. 4. ]
-                let a = Polyline2D.createFromPts pts
-                let b = Polyline2D.createFromPts (pts |> List.map (fun p -> Pt(p.X + 0.5, p.Y - 0.5)))
+                let a = Polyline2D.createFromPoints pts
+                let b = Polyline2D.createFromPoints (pts |> List.map (fun p -> Pt(p.X + 0.5, p.Y - 0.5)))
                 "within 0.6 per coordinate" |> Expect.isTrue (Polyline2D.equalsWithin 0.6 a b)
                 "not within 0.4" |> Expect.isFalse (Polyline2D.equalsWithin 0.4 a b)
                 "not exact" |> Expect.isFalse (Polyline2D.equalsExact a b)
-                "exact copy" |> Expect.isTrue (Polyline2D.equalsExact a (Polyline2D.createFromPts pts))
+                "exact copy" |> Expect.isTrue (Polyline2D.equalsExact a (Polyline2D.createFromPoints pts))
             }
 
             test "Quaternion.equalsRotationWithin accepts the negated quaternion" {
@@ -147,9 +147,9 @@ let tests =
         testList "operation fails where tryOperation returns ValueNone" [
 
             test "PPlane intersections" {
-                let a = PPlane.createFrom3Pnts (placeXYZ 0. 0. 0.) (placeXYZ 1. 0. 0.) (placeXYZ 0. 1. 0.)
-                let b = PPlane.createFrom3Pnts (placeXYZ 0. 0. 0.) (placeXYZ 1. 0. 0.) (placeXYZ 0. 0. 1.)
-                let parallelPl = PPlane.createFrom3Pnts (placeXYZ 0. 0. 5.) (placeXYZ 1. 0. 5.) (placeXYZ 0. 1. 5.)
+                let a = PPlane.createFrom3Points (placeXYZ 0. 0. 0.) (placeXYZ 1. 0. 0.) (placeXYZ 0. 1. 0.)
+                let b = PPlane.createFrom3Points (placeXYZ 0. 0. 0.) (placeXYZ 1. 0. 0.) (placeXYZ 0. 0. 1.)
+                let parallelPl = PPlane.createFrom3Points (placeXYZ 0. 0. 5.) (placeXYZ 1. 0. 5.) (placeXYZ 0. 1. 5.)
                 match PPlane.tryIntersect a b with
                 | ValueSome ln -> "intersect same as tryIntersect" |> Expect.isTrue (Line3D.equalsExact ln (PPlane.intersect a b))
                 | ValueNone -> failtest "expected ValueSome"
