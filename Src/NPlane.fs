@@ -434,8 +434,6 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
     static member inline transformRigid (m:RigidMatrix) (pl:NPlane) : NPlane =
         pl.TransformRigid m
 
-#if !FABLE_COMPILER
-
     /// Checks if two 3D planes are equal within tolerance.
     /// The tolerance applies to each coordinate of the origin and of the normal separately, not to the Euclidean distance between them.
     /// Use NPlane.equalsExact to check for an exact match.
@@ -605,6 +603,8 @@ type NPlane = // NPlane to avoid a name clash with Rhino Plane
             NPlane.createUnchecked(pl.OriginX + pl.NormalX*dist, pl.OriginY + pl.NormalY*dist, pl.OriginZ + pl.NormalZ*dist, pl.NormalX, pl.NormalY, pl.NormalZ)
         else
             NPlane.createUnchecked(pl.OriginX - pl.NormalX*dist, pl.OriginY - pl.NormalY*dist, pl.OriginZ - pl.NormalZ*dist, pl.NormalX, pl.NormalY, pl.NormalZ)
+
+#if !FABLE_COMPILER
 
 /// Serializes an NPlane as its origin and normal components with System.Text.Json.
 and internal NPlaneJsonConverter() =
