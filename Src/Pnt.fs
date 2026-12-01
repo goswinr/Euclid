@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes:
 // The structs types in this file only have the constructors, the ToString override and operators define in this file.
@@ -58,7 +58,6 @@ type Pnt =
         let y = Format.float p.Y
         let z = Format.float p.Z
         $"Euclid.Pnt: X=%s{x}|Y=%s{y}|Z=%s{z}"
-
 
     /// Format 3D point into string with nice floating point number formatting of X, Y and Z
     /// But without full type name as in pnt.ToString()
@@ -132,6 +131,7 @@ type Pnt =
         Pnt(pnt.X/d, pnt.Y/d, pnt.Z/d)
 
 #if !FABLE_COMPILER
+
 /// Serializes a Pnt as its X, Y, and Z coordinates with System.Text.Json.
 and internal PntJsonConverter() =
     inherit JsonConverter<Pnt>()
@@ -182,3 +182,4 @@ https://github.com/Horusiath/fsharp.core.extensions/blob/62b102e84325e89b0a6c406
 it's a part of implementation of persistent vector data type,
 similar to FSharpX persistent vector, but it's 4.5 times faster and not allocating anything on heap when executed in loops.
 *)
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes: see file Pt.fs for more details
 open System
@@ -115,6 +115,7 @@ type Vc =
         Vc(v.X/d, v.Y/d)
 
 #if !FABLE_COMPILER
+
 /// Serializes a Vc as its X and Y components with System.Text.Json.
 and internal VcJsonConverter() =
     inherit JsonConverter<Vc>()

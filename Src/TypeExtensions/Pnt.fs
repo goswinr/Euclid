@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -101,7 +101,6 @@ module AutoOpenPnt =
         static member inline withZ z (pnt:Pnt) : Pnt =
             Pnt(pnt.X, pnt.Y, z)
 
-
         /// Returns the distance between two 3D points.
         /// The static counterpart is Pnt.distance.
         member inline p.DistanceTo (b:Pnt) : float =
@@ -141,7 +140,6 @@ module AutoOpenPnt =
         static member inline distanceSq (a:Pnt) (b:Pnt) : float =
             a.DistanceToSq b
 
-
         /// Returns the squared distance between a 3D point and given x, y, z coordinates.
         member inline p.DistanceToXYZSq (x:float, y:float, z:float) : float =
             let dx = p.X - x
@@ -152,10 +150,6 @@ module AutoOpenPnt =
         /// Returns the squared distance between a 3D point and given x, y, z coordinates.
         static member inline distanceToXYZSq (x:float) (y:float) (z:float) (p:Pnt) : float =
             p.DistanceToXYZSq (x, y, z)
-
-
-
-
 
         /// Returns the distance from Origin (0, 0, 0)
         member inline pnt.DistanceFromOrigin : float =
@@ -326,8 +320,6 @@ module AutoOpenPnt =
 
     // #endregion
     // #region Static members
-
-
 
         /// Checks if two 3D points are equal within tolerance.
         /// The tolerance applies to the X, Y and Z coordinates separately, not to the Euclidean distance between the points.
@@ -583,6 +575,13 @@ module AutoOpenPnt =
         static member inline rotate (q:Quaternion) (pnt:Pnt) : Pnt =
             pnt *** q  // operator * is defined in Quaternion.fs
 
+        /// <summary>Rotate the 3D point by a Quaternion around a given center point.</summary>
+        /// <param name="cen">The center point of the rotation.</param>
+        /// <param name="q">The rotation to apply.</param>
+        /// <returns>The rotated 3D point.</returns>
+        member inline pnt.RotateAround (cen:Pnt) (q:Quaternion) : Pnt =
+            Pnt.rotateAround cen q pnt
+
         /// <summary>Rotate a 3D point by a Quaternion around a given center point.</summary>
         /// <param name="cen">The center point of the rotation.</param>
         /// <param name="q">The rotation to apply.</param>
@@ -607,14 +606,6 @@ module AutoOpenPnt =
                 , iy * qw + iw * - qy + iz * - qx - ix * - qz  + cen.Y
                 , iz * qw + iw * - qz + ix * - qy - iy * - qx  + cen.Z
                 )
-
-        /// <summary>Rotate the 3D point by a Quaternion around a given center point.</summary>
-        /// <param name="cen">The center point of the rotation.</param>
-        /// <param name="q">The rotation to apply.</param>
-        /// <returns>The rotated 3D point.</returns>
-        member inline pnt.RotateAround (cen:Pnt) (q:Quaternion) : Pnt =
-            Pnt.rotateAround cen q pnt
-
 
         /// Rotate the 3D point around X-axis, from Y to Z-axis, counter-clockwise looking from right.
         static member rotateOnX (r:Rotation2D) (p:Pnt) : Pnt =
@@ -667,7 +658,6 @@ module AutoOpenPnt =
         static member inline rotateOnZDegrees (angDegree) (pnt:Pnt) : Pnt =
             Pnt.rotateOnZ (Rotation2D.createFromDegrees angDegree) pnt
 
-
         /// Rotate the 3D point in degrees around center point and an X-aligned axis, from Y to Z-axis, counter-clockwise looking from right.
         static member inline rotateOnXDegreesAround (cen:Pnt) (angDegree) (pnt:Pnt) : Pnt =
             Pnt.rotateOnXAround cen (Rotation2D.createFromDegrees angDegree) pnt
@@ -719,8 +709,6 @@ module AutoOpenPnt =
             | 3 -> Pnt(pnt.Y, -pnt.X, pnt.Z)
             | _ -> pnt // should never happen because of the modulo % 4 operation
 
-
-
         /// <summary>
         /// Projects a test point onto an endless line defined by an origin point and a unit direction vector.
         /// </summary>
@@ -770,3 +758,4 @@ module AutoOpenPnt =
                 pnt2
 
         // #endregion
+

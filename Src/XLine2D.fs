@@ -1,4 +1,4 @@
-
+﻿
 namespace Euclid
 
 open System
@@ -1081,7 +1081,6 @@ type XLine2D =
     static member inline parameterA (lineA:Line2D) (lineB:Line2D) : float =
         XLineXY.parameterA ( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY )
 
-
     /// <summary> Returns the intersection parameters on both rays.
     /// Returns NaN or Infinity for zero length or parallel lines.</summary>
     /// <param name="lineA"> First ray.</param>
@@ -1092,8 +1091,6 @@ type XLine2D =
     static member inline parameters (lineA:Line2D) (lineB:Line2D) : float*float =
         XLineXY.parameters( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY )
 
-
-
     /// <summary> Checks if two 2D-lines intersect within the parameter range 0.0 to 1.0 (with 1e-6 tolerance) on both lines.</summary>
     /// <param name="lineA"> First line.</param>
     /// <param name="lineB"> Second line.</param>
@@ -1103,7 +1100,6 @@ type XLine2D =
     /// <remarks> This does not check for an explicit angle tolerance, so overlapping almost parallel lines may return TRUE.</remarks>
     static member inline doIntersect (lineA:Line2D) (lineB:Line2D) : bool =
         XLineXY.doIntersect( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY )
-
 
     /// <summary> Checks if two 2D-lines both have intersection parameters within the given ranges for each line</summary>
     /// <param name="minParameterA"> The minimum parameter value of the range, inclusive.</param>
@@ -1117,7 +1113,6 @@ type XLine2D =
     /// </returns>
     static member inline isWithinRanges (minParameterA, maxParameterA, minParameterB, maxParameterB, lineA: Line2D, lineB: Line2D): bool =
         XLineXY.isWithinRanges( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY, minParameterA, maxParameterA, minParameterB, maxParameterB )
-
 
     /// <summary> Checks if 2D lines are not only parallel and coincident but are also overlapping or at least touching at their ends.
     /// Use XLine2D.doOverlap for the default tolerance of 1e-6.</summary>
@@ -1135,8 +1130,6 @@ type XLine2D =
     /// <param name="lineB"> The second line.</param>
     static member inline doOverlap (lineA:Line2D) (lineB:Line2D) : bool =
         XLine2D.doOverlapWithin 1e-6 lineA lineB
-
-
 
     /// <summary> Gets the square distance between two finite lines. Works on Parallel lines too.</summary>
     /// <param name="lineA"> The first line.</param>
@@ -1165,7 +1158,6 @@ type XLine2D =
     // #endregion
     // #region Options
 
-
     /// <summary> Returns the intersection parameter on the first ray (A) where ray A and ray B intersect.</summary>
     /// <param name="lineA"> First ray.</param>
     /// <param name="lineB"> Second ray.</param>
@@ -1173,7 +1165,6 @@ type XLine2D =
     /// or ValueNone if the parameter is bigger than 1e12 or if they are parallel or coincident.</returns>
     static member inline tryParameterA (lineA:Line2D) (lineB:Line2D) : float voption =
         XLineXY.tryParameterA (lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY )
-
 
     /// <summary> Returns the intersection point of two rays if it is within the given parameter range for line A.</summary>
     /// <param name="lineA"> First line.</param>
@@ -1185,7 +1176,6 @@ type XLine2D =
     /// </returns>
     static member inline tryIntersectInRangeA (minParameterA) (maxParameterA) (lineA:Line2D) (lineB:Line2D) : Pt voption =
         XLineXY.tryIntersectInRangeA( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY, minParameterA, maxParameterA )
-
 
     /// <summary> Returns the intersection point of two rays if it is within the given parameter ranges for line A and line B.</summary>
     /// <param name="minParameterA"> The minimum parameter value of the range, inclusive.</param>
@@ -1200,7 +1190,6 @@ type XLine2D =
     static member inline tryIntersectInRanges (minParameterA, maxParameterA, minParameterB, maxParameterB, lineA: Line2D, lineB: Line2D): Pt voption =
         XLineXY.tryIntersectInRanges( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY, minParameterA, maxParameterA, minParameterB, maxParameterB )
 
-
     /// <summary> Returns the intersection point of two finite line segments if they intersect.</summary>
     /// <param name="lineA"> First finite line segment.</param>
     /// <param name="lineB"> Second finite line segment.</param>
@@ -1209,7 +1198,6 @@ type XLine2D =
     /// <remarks> This method uses a small tolerance of 1e-6 to account for numerical inaccuracies when checking the 0..1 range.</remarks>
     static member inline tryIntersect (lineA:Line2D) (lineB:Line2D) : Pt voption =
         XLineXY.tryIntersect( lineA.FromX, lineA.FromY, lineB.FromX, lineB.FromY, lineA.VectorX, lineA.VectorY, lineB.VectorX, lineB.VectorY )
-
 
     /// <summary> Tries to get intersection point of two rays (rays are 2D lines extended infinitely).
     /// Use XLine2D.tryIntersectRays for the default tangent of 0.25 degrees.</summary>
@@ -1236,8 +1224,6 @@ type XLine2D =
 
     // #endregion
     // #region Discriminated Unions
-
-
 
     /// <summary> Tries to get intersection parameters of two rays (rays are 2D lines extended infinitely).
     /// The optional parameters can be given by name. Use XLine2D.classifyRayIntersectionParameters for the defaults.</summary>
@@ -1444,7 +1430,6 @@ type XLine2D =
     // #endregion
     // #region XEndsTouching
 
-
     /// <summary>Checks if the two finite 2D lines are touching each other at exactly one of their end points
     /// within the given tolerance.
     /// Use XLine2D.classifyEndsTouching for the default tolerance of 1e-6.</summary>
@@ -1495,3 +1480,4 @@ type XLine2D =
     /// </returns>
     static member classifyEndsTouching (a:Line2D) (b:Line2D) : XEnds =
         XLine2D.classifyEndsTouchingWithin 1e-6 a b
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes: see file Pt.fs for more details
 
@@ -128,7 +128,6 @@ type UnitVc =
     static member inline dot (a:UnitVc) (b:UnitVc) : float =
         a.X * b.X + a.Y * b.Y
 
-
     /// The 2D Cross Product.
     /// It is also known as the Determinant, or the sine of the angle between the two vectors.
     /// In 2D it is just a scalar equal to the signed area of the parallelogram spanned by the input vectors.
@@ -137,7 +136,6 @@ type UnitVc =
     /// (while the dot product is the cosine)
     static member inline cross (a:UnitVc, b:UnitVc) : float =
         a.X*b.Y - a.Y*b.X
-
 
     /// Divides a 2D unit-vector by a scalar, also called dividing/scaling a vector. Returns a new (non-unitized) 2D vector.
     static member inline ( / ) (v:UnitVc, f:float) : Vc =
@@ -152,7 +150,6 @@ type UnitVc =
         if isTooTiny l then failUnit2 "UnitVc.create" x y
         UnitVc.createUnchecked(x/l, y/l)
 
-
     /// Create 2D unit-vector. Does the unitizing too. Includes the provided string message if it fails.
     static member inline createWithErrorMessage (msg:string) (x:float) (y:float) : UnitVc =
         let l = sqrt(x*x  + y*y)
@@ -164,6 +161,7 @@ type UnitVc =
     // static member inline DivideByInt (v:UnitVc, i:int) = v / float i  // needed by  'Array.average'
 
 #if !FABLE_COMPILER
+
 /// Serializes a UnitVc as its X and Y components with System.Text.Json.
 and internal UnitVcJsonConverter() =
     inherit JsonConverter<UnitVc>()
@@ -181,3 +179,4 @@ and internal UnitVcJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.UnitVc"
         UnitVc.create x y
 #endif
+

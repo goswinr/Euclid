@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes:
 // The structs types in this file only have the constructors, ToString override and operators defined in this file.
@@ -163,7 +163,6 @@ type Pt =
         let d = float i
         Pt(pt.X/d, pt.Y/d)
 
-
     /// Same as Pt.Origin.
     static member inline Zero : Pt =
         Pt (0., 0. )  // needed by 'Array.sum' .
@@ -173,6 +172,7 @@ type Pt =
         Pt (0., 0. )
 
 #if !FABLE_COMPILER
+
 /// Serializes a Pt as its X and Y coordinates with System.Text.Json.
 and internal PtJsonConverter() =
     inherit JsonConverter<Pt>()
@@ -190,3 +190,4 @@ and internal PtJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Pt"
         Pt(x, y)
 #endif
+

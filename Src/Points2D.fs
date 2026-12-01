@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -37,7 +37,6 @@ type Points2D   =
             t <- n
         area * 0.5
 
-
     /// Returns the closest 2D point index from a 2D point list to a given 2D point.
     static member closestPointIndex (pt:Pt) (pts:IList<Pt>) : int =
         if pts.Count = 0 then fail "Points2D.closestPoint: empty List of Points: pts"
@@ -54,7 +53,6 @@ type Points2D   =
     /// Returns the closest 2D point from a point list to a given 2D point.
     static member closestPoint (pt:Pt) (pts:IList<Pt>) : Pt =
         pts.[Points2D.closestPointIndex pt pts]
-
 
     /// Returns the indices of the 2D points that are closest to each other.
     static member closestPointsIndices (xs:IList<Pt>) (ys:IList<Pt>) : int*int =
@@ -81,16 +79,12 @@ type Points2D   =
                     yj <- j
         xi, yj
 
-
-
     /// Given two lists of 2D points finds the pair that are closest to each other and returns their distance.
     static member minDistanceBetweenPointSets (xs:IList<Pt>) (ys:IList<Pt>) : float =
         if xs.Count = 0 then fail "Points2D.minDistanceBetweenPointSets: empty List of Points: xs"
         if ys.Count = 0 then fail "Points2D.minDistanceBetweenPointSets: empty List of Points: ys"
         let i, j = Points2D.closestPointsIndices xs ys
         Pt.distance xs.[i]  ys.[j]
-
-
 
     /// Find the index of the 2D point that has the biggest distance to any 2D point from the other set.
     /// Basically the most lonely point in 'findPointFrom' list with respect to 'checkAgainst' list.
@@ -117,9 +111,9 @@ type Points2D   =
                 checkAgainstIdx <-checkAgainstTempIdx
         findPointFromIdx, checkAgainstIdx
 
-
     /// Find the 2D point in 'findPointFrom' that has the biggest distance to any 2D point in 'checkAgainst'.
     /// The list to check against comes first, the list to find the point from comes last.
     static member mostDistantPoint (checkAgainst:IList<Pt>) (findPointFrom:IList<Pt>) : Pt =
         let i, _ = Points2D.mostDistantPointIndices checkAgainst findPointFrom
         findPointFrom.[i]
+

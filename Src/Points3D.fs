@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -46,15 +46,12 @@ type Points3D   =
                     yj <- j
         xi, yj
 
-
     /// Given two lists of 3D points finds the pair that are closest to each other and returns their distance.
     static member minDistanceBetweenPointSets (xs:IList<Pnt>) (ys:IList<Pnt>) : float =
         if xs.Count = 0 then fail "Points3D.minDistanceBetweenPointSets: empty List of Points: xs"
         if ys.Count = 0 then fail "Points3D.minDistanceBetweenPointSets: empty List of Points: ys"
         let (i, j) = Points3D.closestPointsIndices xs ys
         Pnt.distance xs.[i]  ys.[j]
-
-
 
     /// Find the index of the 3D point that has the biggest distance to any 3D point from the other set.
     /// Basically the most lonely point in 'findPointFrom' list with respect to 'checkAgainst' list.
@@ -81,13 +78,11 @@ type Points3D   =
                 checkAgainstIdx <-checkAgainstTempIdx
         findPointFromIdx, checkAgainstIdx
 
-
     /// Find the 3D point in 'findPointFrom' that has the biggest distance to any 3D point in 'checkAgainst'.
     /// The list to check against comes first, the list to find the point from comes last.
     static member mostDistantPoint (checkAgainst:IList<Pnt>) (findPointFrom:IList<Pnt>) : Pnt =
         let i, _ = Points3D.mostDistantPointIndices checkAgainst findPointFrom
         findPointFrom.[i]
-
 
     /// Finds the center, mean, or average point.
     static member center (pts: IList<Pnt>) : Pnt =
@@ -170,5 +165,4 @@ type Points3D   =
             Vec(vx, vy, vz)
 
 // #endregion
-
 

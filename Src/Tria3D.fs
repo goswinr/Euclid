@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -28,7 +28,6 @@ type Tria3D =
     static member inline area (a:Pnt) (b:Pnt) (c:Pnt) : float =
         Tria3D.areaDouble a b c *  0.5
 
-
     /// Checks if three points are in one line.
     /// This is a very fast check, but it is hard to find an appropriate tolerance.
     /// The tolerance maxAreaParallelogram is the area of the parallelogram described by two vectors created from the 3 points.
@@ -49,7 +48,6 @@ type Tria3D =
     /// Uses the default maxAreaParallelogram of 0.001. Use Tria3D.isLinearFastWithin to set it.
     static member inline isLinearFast (a:Pnt) (b:Pnt) (c:Pnt) : bool =
         Tria3D.isLinearFastWithin 0.001 a b c
-
 
     /// Checks if three points are in one line.
     /// By finding the biggest angle in the triangle.
@@ -111,13 +109,11 @@ type Tria3D =
     static member isLinear (a:Pnt) (b:Pnt) (c:Pnt) : bool =
         Tria3D.isLinearWithin 1e-6 a b c
 
-
     /// Returns the offset point based on the previous and next normals, the distance and the precomputed cosine (= dot product of nPrev * nNext).
     /// Returns Infinity if the cosine is -1.0 (normals in opposite directions at a 180-degree U-turn).
     static member inline private offsetPntCore (pnt:Pnt) (dist:float) (nPrev:UnitVec) (nNext:UnitVec) (cosine:float) : Pnt =
         // based on https://www.angusj.com/clipper2/Docs/Trigonometry.htm
         pnt + (nPrev + nNext) * (dist / (1.0 + cosine)) // offset point
-
 
     /// Returns the capped offset point for a near-180-degree U-turn corner, in the triangle plane around 'perp'.
     /// The exact miter would shoot towards infinity, so the corner is capped at the 179-degree
@@ -130,7 +126,6 @@ type Tria3D =
         let dirNext = Vec.cross (nNext, perp) |> Vec.withLength f // 90-degree rotation of nNext in the triangle plane
         pnt + dirPrev + dirNext
 
-
     /// Returns the offset point based on the previous and next normals, the distance and the precomputed cosine (= dot product of nPrev * nNext).
     /// Checks for 180 degrees U-turns and caps them at 179 degrees.
     static member inline private offsetPntCoreSafe (pnt:Pnt) (dist:float) (nPrev:UnitVec) (nNext:UnitVec) (perp:Vec) (cosine:float) : Pnt =
@@ -138,7 +133,6 @@ type Tria3D =
             Tria3D.offsetPntUTurn pnt dist nPrev nNext perp
         else
             Tria3D.offsetPntCore pnt dist nPrev nNext cosine
-
 
     /// Offsets one point by a given distance.
     /// If the points 'prev', 'this' and 'next' are in counter-clockwise order, the offset is inwards.
@@ -160,7 +154,6 @@ type Tria3D =
         else
             Tria3D.offsetPntCore pntToOffset dist nPrev nNext cosine
 
-
     /// Offsets all points by a given distance.
     /// The offset is inwards for positive distance and outwards for negative distance.
     static member offset (dist:float) (a:Pnt) (b:Pnt) (c:Pnt) : Pnt*Pnt*Pnt =
@@ -179,7 +172,6 @@ type Tria3D =
         (Tria3D.offsetPntCoreSafe a dist na nc perp cosineA,
          Tria3D.offsetPntCoreSafe b dist na nb perp cosineB,
          Tria3D.offsetPntCoreSafe c dist nb nc perp cosineC)
-
 
     /// Finds the offset point based on
     /// the previous and next points,
@@ -244,7 +236,6 @@ type Tria3D =
         match Tria3D.tryOffsetPntVariable distPrev distNext prev next pntToOffset with
         | ValueSome pnt -> pnt
         | ValueNone -> fail $"Tria3D.offsetPntVariable: the points are collinear or too close: prev {prev}, pntToOffset {pntToOffset}, next {next}"
-
 
     /// Finds the intersection parameter on the infinite Line3D with a 3D triangle.
     /// Returns ValueNone if
@@ -407,7 +398,6 @@ type Tria3D =
         | ValueSome t -> t
         | ValueNone -> fail $"Tria3D.intersectRay: the ray does not intersect the triangle:{nl}{line}{nl}{p1}{nl}{p2}{nl}{p3}"
 
-
     /// Calculates the intersection point on the finite Line3D with a 3D triangle.
     /// Returns:
     /// ValueSome with the intersection point.
@@ -430,3 +420,4 @@ type Tria3D =
         match Tria3D.tryIntersectLine p1 p2 p3 line with
         | ValueSome pnt -> pnt
         | ValueNone -> fail $"Tria3D.intersectLine: the line does not intersect the triangle:{nl}{line}{nl}{p1}{nl}{p2}{nl}{p3}"
+

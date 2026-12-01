@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open EuclidErrors
@@ -41,10 +41,22 @@ module AutoOpenUnitVec =
         member inline v.AsPt : Pt =
             Pt(v.X, v.Y)
 
+        /// Convert 3D unit-vector to 2D point by ignoring Z value.
+        static member inline asPt(v:UnitVec) : Pt =
+            Pt(v.X, v.Y)
+
         /// Convert 3D unit-vector to 2D unit-vector by ignoring Z value and unitizing again.
         /// Fails if the projection into the X-Y plane is too short.
         member inline v.AsUnitVc : UnitVc =
             UnitVc.create v.X v.Y
+
+        /// Convert 3D unit-vector to 2D unit-vector by ignoring Z value and unitizing again.
+        static member inline asUnitVc(v:UnitVec) : UnitVc =
+            UnitVc.create v.X v.Y
+
+        //static member inline cross (a:UnitVec, b:UnitVec)  moved to Vec type declaration
+
+        //static member inline dot (a:UnitVec, b:UnitVec)  //moved to UnitVec type declaration
 
         /// Returns the length of the 3D vector projected into World X-Y plane.
         member inline v.LengthInXY : float =
@@ -516,14 +528,11 @@ module AutoOpenUnitVec =
         static member inline arePerpendicular maxCosine (a:UnitVec) (b:UnitVec) : bool =
             a.IsPerpendicularTo(b, maxCosine)
 
-
-
         /// Multiplies (or applies) a RigidMatrix to a 3D unit-vector.
         /// Since a 3D vector represents a direction or translation in space, but not a location,
         /// all translations are ignored. (Homogeneous Vector)
         member inline v.TransformRigid (m:RigidMatrix) : UnitVec =
             v *** m // operator * is defined in RigidMatrix.fs
-
 
         /// Multiplies (or applies) a RigidMatrix to a 3D unit-vector.
         /// Since a 3D vector represents a direction or translation in space, but not a location,
@@ -653,18 +662,6 @@ module AutoOpenUnitVec =
         /// <returns>The cross-product magnitude divided by the dot product.</returns>
         static member inline tangent (a:UnitVec) (b:UnitVec) : float =
             UnitVec.sine a b / (a.X*b.X + a.Y*b.Y + a.Z*b.Z)
-
-        /// Convert 3D unit-vector to 2D point by ignoring Z value.
-        static member inline asPt(v:UnitVec) : Pt =
-            Pt(v.X, v.Y)
-
-        /// Convert 3D unit-vector to 2D unit-vector by ignoring Z value and unitizing again.
-        static member inline asUnitVc(v:UnitVec) : UnitVc =
-            UnitVc.create v.X v.Y
-
-        //static member inline cross (a:UnitVec, b:UnitVec)  moved to Vec type declaration
-
-        //static member inline dot (a:UnitVec, b:UnitVec)  //moved to UnitVec type declaration
 
         /// Gets the X part of this 3D unit-vector.
         static member inline getX (v:UnitVec) : float =
@@ -920,3 +917,4 @@ module AutoOpenUnitVec =
         // #endregion
 
         #nowarn "44" //obsolete
+

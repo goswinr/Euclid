@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open UtilEuclid
@@ -33,7 +33,6 @@ type Tria2D =
     static member inline area (a:Pt) (b:Pt) (c:Pt) : float =
         Tria2D.areaDouble a b c *  0.5
 
-
     /// Checks if three points are in one line.
     /// This is a very fast check, but it is hard to find an appropriate tolerance.
     /// The tolerance maxAreaParallelogram is the area of the parallelogram described by two vectors created from the 3 points.
@@ -54,7 +53,6 @@ type Tria2D =
     /// Uses the default maxAreaParallelogram of 0.001. Use Tria2D.isLinearFastWithin to set it.
     static member inline isLinearFast (a:Pt) (b:Pt) (c:Pt) : bool =
         Tria2D.isLinearFastWithin 0.001 a b c
-
 
     /// Checks if three points are in one line.
     /// By finding the biggest angle in the triangle.
@@ -114,13 +112,11 @@ type Tria2D =
     static member isLinear (a:Pt) (b:Pt) (c:Pt) : bool =
         Tria2D.isLinearWithin 1e-6 a b c
 
-
     /// Returns the offset point based on the previous and next normals, the distance and the precomputed cosine (= dot product of nPrev * nNext).
     /// Returns Infinity if the cosine is -1.0 (normals in opposite directions at a 180-degree U-turn).
     static member inline private offsetPtCore (pt:Pt) (dist:float) (nPrev:UnitVc) (nNext:UnitVc) (cosine:float) : Pt =
         // based on https://www.angusj.com/clipper2/Docs/Trigonometry.htm
         pt + (nPrev + nNext) * (dist / (1.0 + cosine)) // offset point
-
 
     /// Returns the capped offset point for a near-180-degree U-turn corner.
     /// The exact miter would shoot towards infinity, so the corner is capped at the 179-degree
@@ -131,7 +127,6 @@ type Tria2D =
         let cosHalf = sqrt ((1.0 + float Cosine.``179.0``) / 2.0) // cosine of half the threshold angle = cosine of 89.5 degrees
         pt + v * (0.5 * dist / cosHalf) // hypotenuse = adjacent / cos(angle); *0.5 because v length is almost 2.0
 
-
     /// Returns the offset point based on the previous and next normals, the distance and the precomputed cosine (= dot product of nPrev * nNext).
     /// Checks for 180 degrees U-turns and caps them at 179 degrees.
     static member inline private offsetPtCoreSafe (pt:Pt) (dist:float) (nPrev:UnitVc) (nNext:UnitVc) (cosine:float) : Pt =
@@ -139,7 +134,6 @@ type Tria2D =
             Tria2D.offsetPtUTurn pt dist nPrev nNext
         else
             Tria2D.offsetPtCore pt dist nPrev nNext cosine
-
 
     /// Offsets one point by a given distance.
     /// If the points 'prev', 'this' and 'next' are in counter-clockwise order, the offset is inwards.
@@ -158,7 +152,6 @@ type Tria2D =
         else
             Tria2D.offsetPtCore ptToOffset dist nPrev nNext cosine
 
-
     /// Offsets all points by a given distance.
     /// If the points are in counter-clockwise order, the offset is inwards.
     /// Otherwise it is outwards.
@@ -173,7 +166,6 @@ type Tria2D =
         (Tria2D.offsetPtCoreSafe a dist na nc cosineA,
          Tria2D.offsetPtCoreSafe b dist na nb cosineB,
          Tria2D.offsetPtCoreSafe c dist nb nc cosineC)
-
 
     /// Finds the offset point based on
     /// the previous and next unit normals (= offset direction),

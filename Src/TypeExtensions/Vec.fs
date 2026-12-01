@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 open System
 open UtilEuclid
 open EuclidErrors
@@ -746,7 +746,6 @@ module AutoOpenVec =
     // #endregion
     // #region Static members
 
-
         /// Returns the World X-axis with length one: Vec(1, 0, 0)
         static member inline XAxis : Vec =
             Vec(1, 0, 0)
@@ -1038,7 +1037,6 @@ module AutoOpenVec =
         static member inline rotateOnZDegrees (angDegree) (v:Vec) : Vec =
             Vec.rotateOnZ (Rotation2D.createFromDegrees angDegree) v
 
-
         /// Linearly interpolates between two vectors as if they were points.
         /// e.g. rel=0.5 will return the middle vector, rel=1.0 the end vector,
         /// rel=1.5 a vector half the distance beyond the end vector.
@@ -1159,3 +1157,4 @@ module AutoOpenVec =
         // #endregion
 
         #nowarn "44" //obsolete
+

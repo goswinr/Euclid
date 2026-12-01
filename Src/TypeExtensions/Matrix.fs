@@ -127,6 +127,20 @@ module AutoOpenMatrix =
     static member createFromDecomposition (d:MatrixDecomposition) : Matrix =
         d.ToMatrix
 
+    /// <summary>Interpolates from this matrix to finish for animations,
+    /// by decomposing both into translation, rotation, scale and shear and interpolating these.
+    /// The translation, scale and shear are interpolated linearly.
+    /// The rotation is interpolated with Quaternion.slerp along the shortest rotation, at a constant angular speed.
+    /// Factor 0 returns this matrix and factor 1 returns finish.
+    /// The factor is not clamped: negative factors and factors above one extrapolate.
+    /// If only one of the matrices is mirroring, the interpolated matrix collapses on the way, when its X scale passes zero.
+    /// Fails if the factor is not finite, or if this matrix or finish is projecting or singular.</summary>
+    /// <param name="finish">The matrix at factor 1.</param>
+    /// <param name="factor">The finite interpolation factor.</param>
+    /// <returns>A new interpolated affine Matrix.</returns>
+    member m.Interpolate (finish:Matrix, factor:float) : Matrix =
+        Matrix.interpolate m finish factor
+
     /// <summary>Interpolates from start to finish for animations,
     /// by decomposing both into translation, rotation, scale and shear and interpolating these.
     /// The translation, scale and shear are interpolated linearly.
@@ -156,18 +170,4 @@ module AutoOpenMatrix =
                 else
                     let d = a.Interpolate(b, factor)
                     d.ToMatrix
-
-    /// <summary>Interpolates from this matrix to finish for animations,
-    /// by decomposing both into translation, rotation, scale and shear and interpolating these.
-    /// The translation, scale and shear are interpolated linearly.
-    /// The rotation is interpolated with Quaternion.slerp along the shortest rotation, at a constant angular speed.
-    /// Factor 0 returns this matrix and factor 1 returns finish.
-    /// The factor is not clamped: negative factors and factors above one extrapolate.
-    /// If only one of the matrices is mirroring, the interpolated matrix collapses on the way, when its X scale passes zero.
-    /// Fails if the factor is not finite, or if this matrix or finish is projecting or singular.</summary>
-    /// <param name="finish">The matrix at factor 1.</param>
-    /// <param name="factor">The finite interpolation factor.</param>
-    /// <returns>A new interpolated affine Matrix.</returns>
-    member m.Interpolate (finish:Matrix, factor:float) : Matrix =
-        Matrix.interpolate m finish factor
 

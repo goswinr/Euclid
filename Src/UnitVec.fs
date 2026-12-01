@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes:
 // The structs types in this file only have the constructors, the ToString override and operators defined in this file.
@@ -61,7 +61,6 @@ type UnitVec =
         #nowarn "44"
         UnitVec(x, y, z)
         #warnon "44" // re-enable warning for obsolete usage
-
 
     /// Format 3D unit-vector into string including type name and nice floating point number formatting.
     override p.ToString() : string =
@@ -141,7 +140,6 @@ type UnitVec =
         a.Y * b.Y +
         a.Z * b.Z
 
-
     /// The Cross Product.
     /// It is also known as the Determinant, Wedge Product or Outer Product.
     /// The resulting vector is perpendicular to both input vectors.
@@ -153,7 +151,6 @@ type UnitVec =
                 a.Z * b.X - a.X * b.Z,
                 a.X * b.Y - a.Y * b.X)
 
-
     /// Create 3D unit-vector. Does the unitizing too.
     static member inline create (x:float) (y:float) (z:float) : UnitVec =
         // this member cant be an extension method because it is used with SRTP.
@@ -161,7 +158,6 @@ type UnitVec =
         if isTooTiny l then failUnit3 "UnitVec.create" x y z
         let li = 1. / l
         UnitVec.createUnchecked(li*x, li*y, li*z)
-
 
     /// Create 3D unit-vector. Does the unitizing too. Includes the provided string message if it fails.
     static member inline createWithErrorMessage (msg:string) (x:float) (y:float) (z:float) : UnitVec =
@@ -176,6 +172,7 @@ type UnitVec =
     // static member inline DivideByInt (v:UnitVec, i:int) = v / float i  // needed by  'Array.average'
 
 #if !FABLE_COMPILER
+
 /// Serializes a UnitVec as its X, Y, and Z coordinates with System.Text.Json.
 and internal UnitVecJsonConverter() =
     inherit JsonConverter<UnitVec>()
@@ -195,3 +192,4 @@ and internal UnitVecJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.UnitVec"
         UnitVec.create x y z
 #endif
+

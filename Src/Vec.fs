@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 // Design notes:
 // The structs types in this file only have the constructors, the ToString override and operators defined in this file.
@@ -109,7 +109,6 @@ type Vec =
     static member inline ( *** ) (a:Vec, b:Vec) : float =
         a.X * b.X + a.Y * b.Y + a.Z * b.Z
 
-
     /// Divides a 3D vector by a scalar, also called dividing/scaling a vector. Returns a new 3D vector.
     static member inline ( / ) (v:Vec, f:float) : Vec =
         if isTooTiny (abs f) then failDivide "'/' operator" f v // don't compose error msg directly here to keep inlined code small. // https://github.com/dotnet/runtime/issues/24626#issuecomment-356736809
@@ -148,6 +147,7 @@ type Vec =
         Vec(0, 0, 0)  // this member is needed by Seq.sum, so that it doesn't fail on empty seq.
 
 #if !FABLE_COMPILER
+
 /// Serializes a Vec as its X, Y, and Z coordinates with System.Text.Json.
 and internal VecJsonConverter() =
     inherit JsonConverter<Vec>()
@@ -167,3 +167,4 @@ and internal VecJsonConverter() =
         JsonConvert.readEndObject &reader "Euclid.Vec"
         Vec(x, y, z)
 #endif
+

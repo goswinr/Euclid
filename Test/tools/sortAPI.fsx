@@ -11,15 +11,13 @@ open ResizeArrayT
 
 let files =
     [|
-    // // ("EuclidErrors.fs")
-    // // ("UtilEuclid.fs")
-    // // ("Format.fs")
-    // // ("Vc.fs")
-    // // ("UnitVc.fs")
-    // // ("Pt.fs")
-    // // ("Vec.fs")
-    // // ("UnitVec.fs")
-    // // ("Pnt.fs")
+
+    "Vc.fs"
+    "UnitVc.fs"
+    "Pt.fs"
+    "Vec.fs"
+    "UnitVec.fs"
+    "Pnt.fs"
     "Rotation2D.fs"
     "Quaternion.fs"
     "PPlane.fs"
@@ -28,17 +26,15 @@ let files =
     "Line2D.fs"
     "Line3D.fs"
 
-    // // ("XLine2D.fs")
-    // // ("XLine3D.fs")
-
-    // "TypeExtensions/UnitVc.fs"
-    // "TypeExtensions/Vc.fs"
-    // "TypeExtensions/Pt.fs"
-    // "TypeExtensions/UnitVec.fs"
-    // "TypeExtensions/Vec.fs"
-    // "TypeExtensions/Pnt.fs"
+    "TypeExtensions/UnitVc.fs"
+    "TypeExtensions/Vc.fs"
+    "TypeExtensions/Pt.fs"
+    "TypeExtensions/UnitVec.fs"
+    "TypeExtensions/Vec.fs"
+    "TypeExtensions/Pnt.fs"
+    
     "TypeExtensions/PPlane.fs"
-    // // ("TypeExtensions/Matrix.fs")
+    "TypeExtensions/Matrix.fs"
     "TypeExtensions/Quaternion.fs"
     "TypeExtensions/Line2D.fs"
     "TypeExtensions/Line3D.fs"
@@ -50,21 +46,33 @@ let files =
     "Rect3D.fs"
     "Box.fs"
     "FreeBox.fs"
-    // // ("Tria2D.fs")
-    // // ("Tria3D.fs")
-
-    // // ("ResizeArr.fs")
-
-    // // ("Points2D.fs")
-    // // ("Points3D.fs")
-    // // ("Offset2D.fs")
-    // // ("Offset3D.fs")
-    // // ("PolyLabel.fs")
+    
     "Polyline2D.fs"
     "Polyline3D.fs"
-    // // ("Topology2D.fs")
-    // // ("Topology3D.fs")
-    // // ("Similarity2D.fs")
+    
+    // ---- no instance members: ----
+
+    "XLine2D.fs"
+    "XLine3D.fs"
+    "Tria2D.fs" 
+    "Tria3D.fs"
+
+    "ResizeArr.fs" 
+
+    "Points2D.fs"
+    "Points3D.fs"
+    "Topology2D.fs"
+    "Topology3D.fs"
+    
+    
+    // -- fails on : --------
+    // "EuclidErrors.fs" //fails
+    // "UtilEuclid.fs"
+    // "Format.fs"
+    // "Offset2D.fs"
+    // "Offset3D.fs"
+    // "PolyLabel.fs"
+    // "Similarity2D.fs"
     |]
     |> Array.map (fun f -> $"D:/Git/_Euclid_/Euclid/Src/{f}")
 

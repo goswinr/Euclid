@@ -1,4 +1,4 @@
-
+﻿
 namespace Euclid
 
 open System
@@ -1614,7 +1614,6 @@ type XLine3D =
                                lineA.VectorX, lineA.VectorY, lineA.VectorZ, lineB.VectorX, lineB.VectorY, lineB.VectorZ,
                                maxSkewDistance, minParameterA, maxParameterA, minParameterB, maxParameterB)
 
-
     /// <summary> Returns the closest approach parameter on the first ray (A) where ray A and ray B come closest.
     /// Returns NaN or Infinity for zero length or parallel lines.</summary>
     /// <param name="lineA"> First ray.</param>
@@ -1626,7 +1625,6 @@ type XLine3D =
         XLineXYZ.parameterA (lineA.FromX, lineA.FromY, lineA.FromZ, lineB.FromX, lineB.FromY, lineB.FromZ,
                             lineA.VectorX, lineA.VectorY, lineA.VectorZ,
                             lineB.VectorX, lineB.VectorY, lineB.VectorZ)
-
 
     /// <summary> Returns the closest approach parameters on both rays.
     /// Returns NaN or Infinity for zero length or parallel lines.</summary>
@@ -1670,9 +1668,6 @@ type XLine3D =
     static member inline doIntersect (lineA:Line3D) (lineB:Line3D) : bool =
         XLine3D.doIntersectCustom(lineA, lineB)
 
-
-
-
     /// <summary> Checks if 3D lines are not only parallel and coincident but are also overlapping or at least touching at their ends.
     /// Use XLine3D.doOverlap for the default tolerance of 1e-6.</summary>
     /// <param name="tolerance" > A distance tolerance (compared against the squared distance internally).
@@ -1693,8 +1688,6 @@ type XLine3D =
     ///  FALSE if the lines are not coincident or do not overlap nor touch.</returns>
     static member inline doOverlap (lineA:Line3D) (lineB:Line3D) : bool =
         XLine3D.doOverlapWithin 1e-6 lineA lineB
-
-
 
     /// <summary> Checks if two 3D-rays actually intersect within a given maximum skew distance.
     /// Returns FALSE if rays are parallel or even identical, or if input lines are of zero length.
@@ -1726,7 +1719,6 @@ type XLine3D =
     // #endregion
     // #region Option
 
-
     /// <summary> Returns the closest approach parameter on the first ray (A) where ray A and ray B come closest.</summary>
     /// <param name="lineA"> First ray.</param>
     /// <param name="lineB"> Second ray.</param>
@@ -1736,8 +1728,6 @@ type XLine3D =
         XLineXYZ.tryClosestParameterRayA (lineA.FromX, lineA.FromY, lineA.FromZ, lineB.FromX, lineB.FromY, lineB.FromZ,
                                           lineA.VectorX, lineA.VectorY, lineA.VectorZ, lineB.VectorX, lineB.VectorY, lineB.VectorZ)
 
-
-
     /// <summary> Tries to get closest approach point of two rays (rays are 3D lines extended infinitely).</summary>
     /// <param name="lineA"> First line.</param>
     /// <param name="lineB"> Second line.</param>
@@ -1746,8 +1736,6 @@ type XLine3D =
     static member inline tryClosestPntRayA (lineA:Line3D) (lineB:Line3D) : Pnt voption =
         XLineXYZ.tryClosestPntRayA (lineA.FromX, lineA.FromY, lineA.FromZ, lineB.FromX, lineB.FromY, lineB.FromZ,
                                     lineA.VectorX, lineA.VectorY, lineA.VectorZ, lineB.VectorX, lineB.VectorY, lineB.VectorZ)
-
-
 
     /// <summary> Tries to get an actual intersection point of two rays (3D lines treated as infinite).
     /// The optional parameters can be given by name. Use XLine3D.tryIntersectRays for the defaults.</summary>
@@ -1784,9 +1772,6 @@ type XLine3D =
         XLineXYZ.intersectRays(lineA.FromX, lineA.FromY, lineA.FromZ, lineB.FromX, lineB.FromY, lineB.FromZ,
                                lineA.VectorX, lineA.VectorY, lineA.VectorZ, lineB.VectorX, lineB.VectorY, lineB.VectorZ, 1e-6, Tangent.``0.25``, 1e-6)
 
-
-
-
     /// <summary> Tries to get an actual intersection point of two finite 3D lines.
     /// The optional parameters can be given by name. Use XLine3D.tryIntersect for the defaults.</summary>
     /// <param name="lineA"> First line.</param>
@@ -1817,7 +1802,6 @@ type XLine3D =
 
     // #endregion
     // #region Discriminated Unions
-
 
     /// <summary> Tries to get closest approach parameters of two rays (rays are 3D lines extended infinitely).
     /// The optional parameters can be given by name. Use XLine3D.classifyRayClosestParameters for the defaults.</summary>
@@ -2043,8 +2027,6 @@ type XLine3D =
     static member inline distanceSq (lineA:Line3D) (lineB:Line3D) : float =
         XLineXYZ.distanceSq (lineA.FromX, lineA.FromY, lineA.FromZ, lineB.FromX, lineB.FromY, lineB.FromZ, lineA.VectorX, lineA.VectorY, lineA.VectorZ, lineB.VectorX, lineB.VectorY, lineB.VectorZ)
 
-
-
     /// <summary>Checks if the two finite 3D lines are touching each other at exactly one of their end points
     /// within the given tolerance.
     /// This will return a separate case (5 or 6) if the lines are touching on both points.
@@ -2263,3 +2245,4 @@ type XLine3D =
     //                 XLine3D.XCone.Touching ((u+v)*0.5)
     //             else
     //                 XLine3D.XCone.Intersecting (u, v)
+

@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open EuclidErrors
@@ -127,7 +127,6 @@ module AutoOpenPt =
         static member inline distanceToXY (x:float) (y:float) (p:Pt) : float =
             p.DistanceToXY (x, y)
 
-
         /// Returns the squared distance between two 2D points.
         /// This operation is slightly faster than the distance function, and sufficient for many algorithms like finding closest points.
         /// The static counterpart is Pt.distanceSq.
@@ -142,7 +141,6 @@ module AutoOpenPt =
         static member inline distanceSq (a:Pt) (b:Pt) : float =
             a.DistanceToSq b
 
-
         /// Returns the squared distance between a 2D point and given x, y coordinates.
         member inline p.DistanceToXYSq (x:float, y:float) : float =
             let dx = p.X - x
@@ -152,7 +150,6 @@ module AutoOpenPt =
         /// Returns the squared distance between a 2D point and given x, y coordinates.
         static member inline distanceToXYSq (x:float) (y:float) (p:Pt) : float =
             p.DistanceToXYSq (x, y)
-
 
         /// Returns the distance from Origin (0, 0)
         member inline pt.DistanceFromOrigin : float =
@@ -363,8 +360,6 @@ module AutoOpenPt =
         // #endregion
         // #region Static members
 
-
-
         /// Checks if two 2D points are equal within tolerance.
         /// The tolerance applies to the X and Y coordinates separately, not to the Euclidean distance between the points.
         /// Use Pt.equalsExact to check for an exact match.
@@ -403,7 +398,6 @@ module AutoOpenPt =
                 Pt(float x, float y)
             with e ->
                 fail2 "Pt.createFromMembersxy" pt e |> unbox // unbox to make type checker happy
-
 
         /// Create a 2D point from X and Y components.
         static member inline create (x:float) (y:float) : Pt =
@@ -486,6 +480,13 @@ module AutoOpenPt =
             if isTooTiny lb then failTooSmall "Pt.bisector: ptNext to ptThis" (Vc(bx, by))
             Vc(ax/la + bx/lb, ay/la + by/lb)
 
+        /// <summary>Rotate the 2D point counter-clockwise around a center point by a 2D Rotation (that has cos and sin precomputed).</summary>
+        /// <param name="cen">The center point of the rotation.</param>
+        /// <param name="r">The rotation to apply.</param>
+        /// <returns>The rotated 2D point.</returns>
+        member inline pt.RotateAround (cen:Pt) (r:Rotation2D) : Pt =
+            Pt.rotateAround cen r pt
+
         /// <summary>Rotate a 2D point counter-clockwise around a center point by a 2D Rotation (that has cos and sin precomputed).</summary>
         /// <param name="cen">The center point of the rotation.</param>
         /// <param name="r">The rotation to apply.</param>
@@ -496,13 +497,6 @@ module AutoOpenPt =
             let y = pt.Y - cen.Y
             Pt (r.Cos*x - r.Sin*y + cen.X,
                 r.Sin*x + r.Cos*y + cen.Y)
-
-        /// <summary>Rotate the 2D point counter-clockwise around a center point by a 2D Rotation (that has cos and sin precomputed).</summary>
-        /// <param name="cen">The center point of the rotation.</param>
-        /// <param name="r">The rotation to apply.</param>
-        /// <returns>The rotated 2D point.</returns>
-        member inline pt.RotateAround (cen:Pt) (r:Rotation2D) : Pt =
-            Pt.rotateAround cen r pt
 
         /// <summary>Rotate the 2D point counter-clockwise around a center point by an angle in degrees.</summary>
         /// <param name="cen">The center point of the rotation.</param>
@@ -622,3 +616,4 @@ module AutoOpenPt =
                 pt2
 
         // #endregion
+

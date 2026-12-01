@@ -118,8 +118,6 @@ type Topology2D  =
             let minIdx = ts |> minIndexByFrom (fun c -> let l = getLine c in sqDist2 l.FromX l.FromY tx ty) (i+1)
             ts |> swap (i+1) minIdx
 
-
-
     /// <summary>Sorts elements in place to be in a circular structure.
     /// For each line end it finds the next closest start point or end point.
     /// This does NOT recognize if there are actually several loops.
@@ -147,7 +145,6 @@ type Topology2D  =
             if sqDist2 minLn.FromX minLn.FromY tx ty > sqDist2 minLn.ToX minLn.ToY tx ty then
                 reverseInPlace minIdx ts.[minIdx]
             ts |> swap (i+1) minIdx
-
 
     /// <summary>Returns the groups of consecutive elements, loops or polylines.
     /// They are split where the distance between the end point of one element and the start point of the next element is greater than 'splitDistance'.

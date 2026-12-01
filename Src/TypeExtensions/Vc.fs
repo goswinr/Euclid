@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 open System
 open UtilEuclid
 open EuclidErrors
@@ -965,3 +965,4 @@ module AutoOpenVc =
                 Vc (start.X*c - start.Y*s, start.X*s + start.Y*c)
 
         // #endregion
+

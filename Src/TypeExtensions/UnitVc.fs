@@ -1,4 +1,4 @@
-namespace Euclid
+﻿namespace Euclid
 
 open System
 open EuclidErrors
@@ -473,8 +473,6 @@ module AutoOpenUnitVc =
         // #endregion
         // #region Static members
 
-
-
         /// Checks if two 2D unit-vectors are equal within tolerance.
         /// Identical unit-vectors in opposite directions are not considered equal.
         /// The tolerance applies to the X and Y components separately, not to the Euclidean distance between the tips.
@@ -615,7 +613,6 @@ module AutoOpenUnitVc =
         static member inline anglePi (a:UnitVc) (b:UnitVc) : float =
             XY.anglePiOfUnit a.X a.Y b.X b.Y
 
-
         /// Returns positive angle between two 2D unit-vectors in radians.
         /// Ignores orientation.
         /// Ignores order of input vectors. angleHalfPi(a, b) = angleHalfPi(b, a) = angleHalfPi(-b, a) = angleHalfPi(-b, -a)
@@ -623,7 +620,6 @@ module AutoOpenUnitVc =
         static member inline angleHalfPi (a:UnitVc) (b:UnitVc) : float =
             XY.angleHalfPiOfUnit a.X a.Y b.X b.Y
             
-
         /// Returns positive angle for rotating counter-clockwise from vector 'a' to vector 'b'.
         /// In radians.
         /// Range: 0.0 to 2 Pi ( = 360 degrees)
@@ -733,3 +729,4 @@ module AutoOpenUnitVc =
                 UnitVc.createUnchecked (start.X*c - start.Y*s, start.X*s + start.Y*c)
 
         // #endregion
+
